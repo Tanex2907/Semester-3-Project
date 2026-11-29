@@ -4,6 +4,7 @@
 #include "i2c_mutex.h"
 
 extern TaskHandle_t taskReadGyroDataHandler;
+VL53L0X sensor;
 
-void setupGToF();
+void setupi2c();
 void taskReadToFData(void *params);
