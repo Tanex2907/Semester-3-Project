@@ -1,10 +1,10 @@
 import 'dart:async';
 
+import 'package:app/PreferenceHandler.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../widgets/BatteryIndicator.dart';
 import '../dto/LiveData.dart';
-import '../controller/LiveDataController.dart';
 import 'package:app/MQTTManager.dart';
 
 class HomePage extends StatefulWidget {
@@ -27,6 +27,7 @@ class _HomePageState extends State<HomePage> {
   late String _elapsedTimeString;
   late Timer timer;
   Livedata? livedata;
+  StreamSubscription<Livedata>? _livedataSub;
 
 
   @override
@@ -37,7 +38,16 @@ class _HomePageState extends State<HomePage> {
     _elapsedTimeString = _formatElapsedTime(_elapsedTime);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fetchLiveData();
+      livedata = widget.manager.latestLivedata;
+      
+      _livedataSub = widget.manager.livedataStream.listen(
+        (data) {
+          if(!mounted) return;
+          setState(() {
+            livedata = data;
+          });
+        }
+      );
     });
 
     timer = Timer.periodic(Duration(seconds: 1), (timer) {
@@ -49,37 +59,31 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-    Future<void> _fetchLiveData() async {
-    try {
-      final data = await LiveDataController.fetchLiveData();
-      if (!mounted) return;
-      setState(() {
-        livedata = data;
-      });
-    } catch (e) {
-      debugPrint('Error fetching live data: $e');
+
+  Future<void> _startStopwatch() async {
+    final clientId = (await PreferenceHandler.getClientID())?.trim();
+    if (!mounted) return;
+
+    if (clientId == null || clientId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Set the Robot ID in Settings first.')),
+      );
+      return;
     }
-  }
 
-
-  void _startStopwatch() async
-  {
-    if(!stopwatch.isRunning){
+    if (!stopwatch.isRunning) {
       stopwatch.start();
       _updateElapsedTime();
-      setState(() {
-        isPlaying = true;
-        widget.manager.publishMessage('app/test', 'start');
-      });
+      setState(() => isPlaying = true);
+      widget.manager.publishMessage('cmd/$clientId/start', '');
     } else {
       stopwatch.stop();
-      setState(() {
-        isPlaying = false;
-        widget.manager.publishMessage('app/test', 'stop');
-      });
+      setState(() => isPlaying = false);
+      widget.manager.publishMessage('cmd/$clientId/stop', '');
+
       final elapsedToSave = stopwatch.elapsed;
       _resetStopwatch();
-      if(elapsedToSave.inSeconds > 10) {
+      if (elapsedToSave.inSeconds > 10) {
         await _saveRuntime(elapsedToSave);
         await _increaseTimesStarted();
       }
@@ -125,6 +129,7 @@ class _HomePageState extends State<HomePage> {
   void dispose() {
     timer.cancel();
     super.dispose();
+    _livedataSub?.cancel();
   }
 
   Future showTimerStopAlert(BuildContext context) {
