@@ -1,3 +1,81 @@
 \section{Risk Analysis}
-Identify technical, project, safety, cost, schedule, 
-and implementation risks. Explain practical mitigation measures.
+
+\todo[inline]{Identify technical, project, safety, cost, schedule, 
+and implementation risks. Explain practical mitigation measures.}
+
+We decided to categorize the potential risks our project might face into organizational
+risks and technical risks.\\
+In the following, the risks are listed, sorted by their category as well as the chance that
+the risk might happen.\\
+If possible, we are not going into specific issues (like a battery malfunction), since often
+times, these issues can be grouped together and have a similar solution or prevention
+method for them.\\
+The risk level is as follows:
+\begin{itemize}
+    \item \textcolor{red}{High}:High chance of the risk occurring. If it occurs it brings significant issues with it.
+    \item \textcolor{yellow}{Medium}: Moderately likely to occur or a roadblock in the prototype that is not
+        completely cancelling the success of the project.
+    \item \textcolor{green}{Low}: Low chance of occurring or will likely not change much on the outcome of the
+project.
+\end {itemize}
+In the last section we are explaining for each risk how we plan to mitigate it.
+
+\subsection{Organizational risks}
+
+\begin {table} [H]
+ \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
+    \hline
+    ID & Name & Description & Level\\
+    \hline
+    R1 & Missing deadlines & The project is not in the state where it should be, given a deadline (like TEK-Expo) or documents are not handed in in due time. & \textcolor{red}{High} \\ \hline
+    R2 & Miscalculation & The time we expect to be necessary to complete a certain task is miscalculated and therefore allocated either too little or too much time. & \textcolor{yellow}{Medium}\\\hline
+    R3 & Uneven Workload & The workload is not evenly spread between group members. & \textcolor{green}{Low}\\\hline
+    R4 & Knowledge Gaps & There is a substantial knowledge gap between the members, causing the project to fail. & \textcolor{yellow}{Medium}\\ \hline
+    R5 & Scope too big &The expectations towards the prototype are too unrealistic and cannot be achieved either due to time limitations or complexity. & \textcolor{red}{High} \\\hline
+    R6 & Group altercations & Communication between group members is lacking and creating conflict. & \textcolor{green}{Low} \\\hline
+    \end{tabular}
+    \caption{Organizational risks}
+    \label{tab:orga_risks}
+\end{table}
+
+\subsection{Technical risks}
+
+\begin {table} [H]
+ \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
+    \hline
+    ID & Name & Description & Level\\
+    \hline
+    R7 & Part Failure & Critical parts that are limited in quantity are failing. & \textcolor{yellow}{Medium} \\ \hline
+    R8 & Missing Parts & Parts that are necessary for the prototype to function are missing & \textcolor{green}{Low}\\\hline
+    R9 & Misalignment    & Different parts cannot be put together.  & \textcolor{green}{Low}\\\hline
+    R10 & Failure under Load & Under load conditions, the prototype is failing. & \textcolor{yellow}{Medium}\\ \hline
+    R11 & Critical Bugs  &Bugs in software cause the prototype to misbehave, therefore leading to issues while testing. & \textcolor{red}{High} \\\hline
+    R12 & Wrong Parts & Parts that have been ordered are not actually useful for our prototype, or, for some reason, cannot be used. & \textcolor{green}{Low} \\\hline
+    \end{tabular}
+    \caption{Technical risks}
+    \label{tab:tech_risks}    
+\end{table}
+
+\subsection{Risk mitigation strategy}
+
+\begin {table} [H]
+ \begin{tabular} { | m{1cm} | m{15cm} |}
+    \hline
+    \textbf{ID} & \textbf{Solution}\\
+    \hline
+    R1 &We are planning out all tasks thoroughly and are setting soft deadlines in advance of the real deadlines to mitigate the risk of missing the crucial ones. \\ \hline
+    R2 &Plenty of time is taken for researching the size of a task. It is discussed in the group how much time each member thinks it will take, so that the risk is reduced.\\\hline
+    R3 &We have weekly meetings, where we will also discuss the amount of work each person gets and how they feel with it. If necessary, we will reallocate the tasks so that the workload is evenly spread.   \\\hline
+    R4 & In our weekly meetings we will discuss the progress made on all the tasks and share the knowledge gained and required so that all tasks can potentially be done by every member of the group.\\ \hline
+    R5 & As with R3, plenty of time is given not just how much time a task takes, but also the potential complexity of it. If it is unclear how complex a task will be, it will be discussed in the group.\\\hline
+    R6 & We are making it an active mission to always talk about indifferences directly and honestly as to mitigate potential conflicts. \\\hline
+    R7 & While ordering the parts, we will try to order more than one, so that we have spares in case of a failure. Before using any given limited part, we double check to make sure that there is no risk of failure.\\ \hline
+    R8 & The parts list gets discussed multiple times in detail, so that no part is missing that is potentially needed for the prototype. \\\hline
+    R9 & If two tasks are dependent on each other, we will make sure that everyone working on these tasks is communicating regularly, so that dimensions fit and the prototype will work seamlessly together. \\\hline
+    R10 & We are allocating extra time for testing our prototype all the way through from the earlier stages up to the finished state, to ensure that under load conditions while demoing, the prototype will still work. \\ \hline
+    R11 & While writing the software, we will, if possible, Unit and Integration test in a test-driven approach. This allows us to have a big test suite at the end where we can see before shipping the software, that there are no critical flaws in the system. \\\hline
+    R12 & The parts we want to order are double checked to make sure that the specifications are meetng our expectations. While morphologizing we are taking special care, to make sure that all important parameters are taken care of and are planned for accordingly.\\\hline
+    \end{tabular}
+    \caption{Risk mitigation strategy}
+    \label{tab:mitigation}    
+\end{table}

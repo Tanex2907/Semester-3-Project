@@ -1,0 +1,4 @@
+- BMI Footprint is wrong (flipped around)
+- Terminal for battery connector is needed instead of JST
+- DRI0044 Footprint is wrong (flipped and too narrow)
+- J6 JST Footprint is eh instead of xh
