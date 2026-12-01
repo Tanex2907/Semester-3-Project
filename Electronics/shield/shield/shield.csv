@@ -1,0 +1,30 @@
+Reference	Qty	Value	DNP	Exclude from BOM	Exclude from Board	Exclude from Simulation	Exclude from Position Files	Footprint	Datasheet
+U10	1	ESP32					${EXCLUDE_FROM_POS_FILES}	shield-footprint-lib:esp32-38p	https://docs.rs-online.com/7729/A700000011181234.pdf
+U9	1	LM317_TO-220					${EXCLUDE_FROM_POS_FILES}	Package_TO_SOT_THT:TO-220-3_Vertical	http://www.ti.com/lit/ds/symlink/lm317.pdf
+U8	1	VL53L1X					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical	https://cdn-learn.adafruit.com/downloads/pdf/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout.pdf
+U7	1	GP2Y0A41SKOF					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical	https://docs.rs-online.com/118b/0900766b80d1bdcc.pdf
+U6	1	LM35-LP					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical	http://www.ti.com/lit/ds/symlink/lm35.pdf
+U5	1	TSC214ICT					${EXCLUDE_FROM_POS_FILES}	Package_TO_SOT_SMD:SOT-363_SC-70-6	https://www.farnell.com/datasheets/3214805.pdf
+U4	1	DRI0044					${EXCLUDE_FROM_POS_FILES}	shield-footprint-lib:DRI0044	https://www.farnell.com/datasheets/3708802.pdf
+U3	1	BMI270					${EXCLUDE_FROM_POS_FILES}	shield-footprint-lib:BMI270	https://docs.rs-online.com/1e1c/A700000009000831.pdf
+U2	1	L298N			Excluded from board		${EXCLUDE_FROM_POS_FILES}	Package_TO_SOT_THT:TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical	http://www.st.com/st-web-ui/static/active/en/resource/technical/document/datasheet/CD00000240.pdf
+R7	1	1k					${EXCLUDE_FROM_POS_FILES}	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	
+R5,R6,R8	3	10k					${EXCLUDE_FROM_POS_FILES}	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	
+R4,R9	2	100					${EXCLUDE_FROM_POS_FILES}	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	
+R3	1	240					${EXCLUDE_FROM_POS_FILES}	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	
+R2	1	430					${EXCLUDE_FROM_POS_FILES}	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	
+R1	1	0R33					${EXCLUDE_FROM_POS_FILES}	Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	
+Q2	1	Q_PMOS_GDS					${EXCLUDE_FROM_POS_FILES}	Package_TO_SOT_THT:TO-220-3_Vertical	https://www.infineon.com/assets/row/public/documents/24/49/infineon-spp15p10pl-h-datasheet-en.pdf
+Q1	1	BS170					${EXCLUDE_FROM_POS_FILES}	Package_TO_SOT_THT:TO-92_HandSolder	https://www.onsemi.com/pub/Collateral/BS170-D.PDF
+M3,M4	2	Motor_DC					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical	
+M2,M5	2	Motor_DC			Excluded from board		${EXCLUDE_FROM_POS_FILES}		https://docs.rs-online.com/eedd/0900766b8172fc1d.pdf
+M1	1	Motor_Servo					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical	http://forums.parallax.com/uploads/attachments/46831/74481.png
+J6	1	Conn_01x03					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical	
+J5	1	Conn_01x04					${EXCLUDE_FROM_POS_FILES}	Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical	
+J4	1	Conn_01x04					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical	
+J3	1	Conn_01x02					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical	
+J2,J7	2	Conn_01x06					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical	
+J1	1	Conn_01x03					${EXCLUDE_FROM_POS_FILES}	Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical	
+C4	1	100n					${EXCLUDE_FROM_POS_FILES}	Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm	
+C3	1	100u					${EXCLUDE_FROM_POS_FILES}	Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm	
+C1,C2	2	10u					${EXCLUDE_FROM_POS_FILES}	Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm	
