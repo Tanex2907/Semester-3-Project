@@ -14,7 +14,9 @@ extern EventGroupHandle_t eventGroupLocomotionEvent;
 
 extern TaskHandle_t taskForwardHandler;
 extern TaskHandle_t taskBackwardHandler;
+extern TaskHandle_t taskRotateHandler;
 
 void setupLocomotion();
 void taskForward(void *params);
 void taskBackward(void *params);
+void taskRotate(void *params);
