@@ -3,7 +3,7 @@
 TaskHandle_t taskReadGyroDataHandler = NULL;
 BMI270 imu;
 
-
+uint8_t i2cAddress = BMI2_I2C_PRIM_ADDR;
 
 void taskReadGyroData(void *params)
 {

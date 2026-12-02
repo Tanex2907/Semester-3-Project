@@ -3,8 +3,7 @@
 
 
 TaskHandle_t taskReadToFDataHandler = NULL;
-
-
+VL53L0X sensor;
 
 void taskReadToFData(void *params){
   while(true){
