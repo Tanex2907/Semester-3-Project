@@ -5,7 +5,9 @@ TaskHandle_t taskVacuumStartHandler;
 TaskHandle_t taskVacuumStopHandler;
 
 void setupVacuum(){
-    pinMode(DIRVAC, OUTPUT);
+    pinMode(ENVAC, OUTPUT);
+    pinMode(INVAC1, OUTPUT);
+    pinMode(INVAC2, OUTPUT);
 }
 
 void taskVacuumStart(void *params){
@@ -13,8 +15,9 @@ void taskVacuumStart(void *params){
     vTaskSuspend(NULL); 
 
     while(true){
-        digitalWrite(DIRVAC, HIGH);
-        analogWrite(PWMVAC, VACSPEED);
+        analogWrite(ENVAC, 180);
+        digitalWrite(INVAC1, HIGH);
+        digitalWrite(INVAC2, LOW);
         vTaskSuspend(NULL);
     }
 }
@@ -24,8 +27,10 @@ void taskVacuumStop(void *params){
     vTaskSuspend(NULL); 
 
     while(true){
-        digitalWrite(DIRVAC, HIGH);
-        analogWrite(PWMVAC, 0);
+        analogWrite(ENVAC, 0);
+        digitalWrite(INVAC1, HIGH);
+        digitalWrite(INVAC2, LOW);
+
         vTaskSuspend(NULL);
     }
 }

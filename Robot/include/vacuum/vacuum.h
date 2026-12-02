@@ -1,10 +1,11 @@
 #pragma once
 #include <Arduino.h>
 
-#define DIRVAC          11 //temporary value
-#define PWMVAC          12 //temporary value
+#define ENVAC           12
+#define INVAC1          13 
+#define INVAC2          14
 
-#define VACSPEED        67 //temporary value
+#define VACSPEED        67
 
 extern TaskHandle_t taskVacuumStartHandler;
 extern TaskHandle_t taskVacuumStopHandler;

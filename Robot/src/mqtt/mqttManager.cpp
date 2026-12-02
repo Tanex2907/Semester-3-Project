@@ -108,9 +108,6 @@ void taskPublishData(void *params){
     serializeJson(doc, buffer);
     mqtt.publish("telemetry/livedata", buffer, true);
 
-                UBaseType_t highWater = uxTaskGetStackHighWaterMark(NULL);
-    Serial.printf("Min free stack: %u\n", (unsigned int)highWater);
-
     vTaskDelay(pdMS_TO_TICKS(5000));
   }
 }
