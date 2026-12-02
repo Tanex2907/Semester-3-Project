@@ -2,6 +2,8 @@
 
 TaskHandle_t taskForwardHandler = NULL;
 TaskHandle_t taskBackwardHandler = NULL;
+TaskHandle_t taskRotateHandler = NULL;
+
 EventGroupHandle_t eventGroupLocomotionEvent;
 
 void setupLocomotion()
@@ -50,5 +52,16 @@ void taskBackward(void *params)
         }
 
         xEventGroupClearBits(eventGroupLocomotionEvent, BITHIT);
+    }
+}
+void taskRotate(void *params){
+    while(true){
+
+        //TODO: create methods for left/right, implement task
+        digitalWrite(DIR1, HIGH);
+        digitalWrite(DIR2, LOW);
+        analogWrite(PWM1, SPEED);
+        analogWrite(PWM2, SPEED);
+        vTaskDelay(pdMS_TO_TICKS(500));
     }
 }
