@@ -8,7 +8,9 @@
 #include "locomotion/locomotion.h"
 #include "limitSwitch/limit.h"
 #include "gate.h"
-
+#include "i2c/i2cManager.h"
+#include "sensors/gyro.h"
+#include "sensors/ToF.h"
 
 #define NETWORK_CORE      0
 #define APP_CORE          1
@@ -22,16 +24,20 @@ static StatusData data = {
 void setup()
 {
   Serial.begin(115200);
+  //setup_i2c();
+
   //Event Groups
   eventGroupStartEvent = xEventGroupCreate();
   eventGroupLocomotionEvent = xEventGroupCreate();
 
   //Setting up interrupts
   setupLimitSwitches();
-
   setupLocomotion();
-
   setupGate();
+
+  //Sensors
+  //setupGyro();
+  //setupToF();
 
   //Networking tasks
   xTaskCreatePinnedToCore(taskInitMqtt, "INIT MQTT", 4096, NULL, 1, &taskInitMqttHandler, NETWORK_CORE);

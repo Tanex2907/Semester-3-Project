@@ -1,9 +1,16 @@
 #include "sensors/ToF.h"
 
-
-
 TaskHandle_t taskReadToFDataHandler = NULL;
 VL53L0X sensor;
+
+void setupToF()
+{
+    sensor.setTimeout(500);
+    if (!sensor.init()) {
+        Serial.println("Can't find VL53L0X");
+    }
+    sensor.startContinuous();
+}
 
 void taskReadToFData(void *params){
   while(true){

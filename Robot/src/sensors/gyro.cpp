@@ -5,6 +5,14 @@ BMI270 imu;
 
 uint8_t i2cAddress = BMI2_I2C_PRIM_ADDR;
 
+void setupGyro()
+{
+    while(imu.beginI2C(i2cAddress) != BMI2_OK)
+    {
+        delay(1000);
+    }
+}
+
 void taskReadGyroData(void *params)
 {
     while (true){
