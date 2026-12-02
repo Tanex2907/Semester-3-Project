@@ -11,6 +11,7 @@
 #include "i2c/i2cManager.h"
 #include "sensors/gyro.h"
 #include "sensors/ToF.h"
+#include "vacuum/vacuum.h"
 
 #define NETWORK_CORE      0
 #define APP_CORE          1
@@ -33,6 +34,7 @@ void setup()
   //Setting up interrupts
   setupLimitSwitches();
   setupLocomotion();
+  setupVacuum();
   setupGate();
 
   //Sensors
@@ -55,6 +57,10 @@ void setup()
   //Locomotion Tasks
   xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 24, &taskBackwardHandler, APP_CORE);
+
+  //Vacuum Tasks
+  xTaskCreatePinnedToCore(taskVacuumStart,"Starts Vacuum", 1048,NULL,10, &taskVacuumStartHandler,APP_CORE);
+  xTaskCreatePinnedToCore(taskVacuumStop,"Stops Vacuum", 1048,NULL,10, &taskVacuumStopHandler,APP_CORE);
 }
 
 void loop()

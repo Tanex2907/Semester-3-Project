@@ -23,18 +23,16 @@ void taskForward(void *params)
         {
             TickType_t xLastWakeTime = xTaskGetTickCount();
 
-            //Enable pins set direction for Motors
             digitalWrite(DIR1, HIGH);
             digitalWrite(DIR2, HIGH);
-            analogWrite(PWM1, 50);
-            analogWrite(PWM2, 50);
+            analogWrite(PWM1, SPEED);
+            analogWrite(PWM2, SPEED);
 
             vTaskDelayUntil( &xLastWakeTime, xFrequency );
         }
     }  
 }
 
-//Executed when the limit switch is pressed
 void taskBackward(void *params)
 {
     while (true)
@@ -46,8 +44,8 @@ void taskBackward(void *params)
         {
             digitalWrite(DIR1, LOW);
             digitalWrite(DIR2, LOW);
-            analogWrite(PWM1, 50);
-            analogWrite(PWM2, 50);
+            analogWrite(PWM1, SPEED);
+            analogWrite(PWM2, SPEED);
             vTaskDelay(pdMS_TO_TICKS(500));
         }
 
