@@ -44,7 +44,10 @@ void taskBackward(void *params)
         TickType_t xStartTick = xTaskGetTickCount();
         while ((xTaskGetTickCount() - xStartTick) < xDuration)
         {
-            Serial.print("Woah that was the limit switch! \n");
+            digitalWrite(DIR1, LOW);
+            digitalWrite(DIR2, LOW);
+            analogWrite(PWM1, 50);
+            analogWrite(PWM2, 50);
             vTaskDelay(pdMS_TO_TICKS(500));
         }
 
