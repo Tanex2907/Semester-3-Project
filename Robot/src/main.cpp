@@ -7,6 +7,7 @@
 #include "sensors/capacity.h"
 #include "locomotion/locomotion.h"
 #include "limitSwitch/limit.h"
+#include "gate.h"
 
 
 #define NETWORK_CORE      0
@@ -27,6 +28,10 @@ void setup()
 
   //Setting up interrupts
   setupLimitSwitches();
+
+  setupLocomotion();
+
+  setupGate();
 
   //Networking tasks
   xTaskCreatePinnedToCore(taskInitMqtt, "INIT MQTT", 4096, NULL, 1, &taskInitMqttHandler, NETWORK_CORE);

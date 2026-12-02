@@ -4,18 +4,29 @@ TaskHandle_t taskForwardHandler = NULL;
 TaskHandle_t taskBackwardHandler = NULL;
 EventGroupHandle_t eventGroupLocomotionEvent;
 
+void setupLocomotion()
+{
+    pinMode(DIR1, OUTPUT);
+    pinMode(DIR2, OUTPUT);
+}
+
 void taskForward(void *params)
 {
     const TickType_t xFrequency = pdMS_TO_TICKS(1000);
 
     while (true)
     {
+        analogWrite(PWM1, 0);
+        analogWrite(PWM2, 0);
         EventBits_t uxBits = xEventGroupWaitBits(eventGroupLocomotionEvent, BITSTART, pdFALSE, pdTRUE, portMAX_DELAY);
         if ((uxBits & BITHIT) == 0)
         {
             TickType_t xLastWakeTime = xTaskGetTickCount();
 
-            Serial.println("Going forwards! \n");
+            digitalWrite(DIR1, HIGH);
+            digitalWrite(DIR2, HIGH);
+            analogWrite(PWM1, 50);
+            analogWrite(PWM2, 50);
 
             vTaskDelayUntil( &xLastWakeTime, xFrequency );
         }
