@@ -24,8 +24,8 @@ void taskForward(void *params)
 
         Serial.println("Forwards");
 
-        digitalWrite(DIR1, HIGH);
-        digitalWrite(DIR2, HIGH);
+        digitalWrite(DIR1, LOW);
+        digitalWrite(DIR2, LOW);
         analogWrite(PWM1, SPEED);
         analogWrite(PWM2, SPEED);
 
@@ -44,8 +44,8 @@ void taskBackward(void *params)
         {
             Serial.println("Backwards");
 
-            digitalWrite(DIR1, LOW);
-            digitalWrite(DIR2, LOW);
+            digitalWrite(DIR1, HIGH);
+            digitalWrite(DIR2, HIGH);
             analogWrite(PWM1, SPEED);
             analogWrite(PWM2, SPEED);
             vTaskDelay(pdMS_TO_TICKS(500));
@@ -60,15 +60,19 @@ void taskRotate(void *params)
     while (true)
     {
         xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
-        // TODO: create methods for left/right, implement task
-        Serial.println("Turning");
+        const TickType_t xDuration = pdMS_TO_TICKS(2000);
+        TickType_t xStartTick = xTaskGetTickCount();
+        while ((xTaskGetTickCount() - xStartTick) < xDuration){
+            // TODO: create methods for left/right, implement task
+            Serial.println("Turning");
 
-        digitalWrite(DIR1, HIGH);
-        digitalWrite(DIR2, LOW);
-        analogWrite(PWM1, SPEED);
-        analogWrite(PWM2, SPEED);
-        vTaskDelay(pdMS_TO_TICKS(500));
-
+            //Turns right
+            digitalWrite(DIR1, HIGH);
+            digitalWrite(DIR2, LOW);
+            analogWrite(PWM1, SPEED);
+            analogWrite(PWM2, SPEED);
+            vTaskDelay(pdMS_TO_TICKS(500));
+        }
         //AFter turning is done we want to return back to the homeland
         xEventGroupClearBits(eventGroupLocomotionEvent, TURNING);
         xEventGroupSetBits(eventGroupLocomotionEvent, FORWARDS);
