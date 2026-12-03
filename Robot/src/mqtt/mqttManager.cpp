@@ -48,12 +48,14 @@ void cmdProcessor(char* topic, byte* payload, unsigned int len)
 {
   if (strcmp(topic, startCmd.c_str()) == 0)
   {
-    xEventGroupSetBits(eventGroupLocomotionEvent, BITSTART);
+    xEventGroupClearBits(eventGroupLocomotionEvent, (TURNING | BACKWARDS | FULLSTOP));
+    xEventGroupSetBits(eventGroupLocomotionEvent, FORWARDS);
     vTaskResume(taskVacuumStartHandler);
   }
   else if (strcmp(topic, stopCmd.c_str()) == 0)
   {
-    xEventGroupClearBits(eventGroupLocomotionEvent, BITSTART);
+    xEventGroupClearBits(eventGroupLocomotionEvent, (TURNING | BACKWARDS | FORWARDS));
+    xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
     vTaskResume(taskVacuumStopHandler);
   }
 }

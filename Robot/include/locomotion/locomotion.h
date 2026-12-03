@@ -1,8 +1,10 @@
 #pragma once
 #include <Arduino.h>
 
-#define BITSTART            BIT0
-#define BITHIT              BIT1
+#define FORWARDS            BIT0
+#define BACKWARDS           BIT1
+#define TURNING             BIT2
+#define FULLSTOP            BIT3
 
 #define DIR1                26
 #define DIR2                27
@@ -15,8 +17,18 @@ extern EventGroupHandle_t eventGroupLocomotionEvent;
 extern TaskHandle_t taskForwardHandler;
 extern TaskHandle_t taskBackwardHandler;
 extern TaskHandle_t taskRotateHandler;
+extern TaskHandle_t taskFullstopHandler;
 
 void setupLocomotion();
+
+//Run when forwards
 void taskForward(void *params);
+
+//Run when backwards
 void taskBackward(void *params);
+
+//Run when turning
 void taskRotate(void *params);
+
+//run when fullstop
+void taskFullstop(void *params);

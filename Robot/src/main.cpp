@@ -56,8 +56,10 @@ void setup()
 
   //Locomotion Tasks
   xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);
-  xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 24, &taskBackwardHandler, APP_CORE);
-
+  xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 5, &taskBackwardHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskRotate, "Rotate", 1048, NULL, 5, &taskRotateHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskFullstop, "Full Stop", 1048, NULL, 24, &taskFullstopHandler, APP_CORE);
+  
   //Vacuum Tasks
   xTaskCreatePinnedToCore(taskVacuumStart,"Starts Vacuum", 1048,NULL,10, &taskVacuumStartHandler,APP_CORE);
   xTaskCreatePinnedToCore(taskVacuumStop,"Stops Vacuum", 1048,NULL,10, &taskVacuumStopHandler,APP_CORE);
