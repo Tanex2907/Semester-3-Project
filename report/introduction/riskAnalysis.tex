@@ -18,6 +18,7 @@ project.
 \end {itemize}
 In the last section we are explaining for each risk how we plan to mitigate it.
 \subsection{Organizational risks}
+\todo{This involves project and schedule risks}
 \begin {table} [H]
  \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
     \hline
@@ -32,6 +33,7 @@ In the last section we are explaining for each risk how we plan to mitigate it.
     \end{tabular}
 \end{table}
 \subsection{Technical risks}
+\todo{Add some introduction text such as we faced this risks}
 \begin {table} [H]
  \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
     \hline
@@ -45,7 +47,57 @@ In the last section we are explaining for each risk how we plan to mitigate it.
     R12 & Wrong Parts & Parts that have been ordered are not actually useful for our prototype, or, for some reason, cannot be used. & \textcolor{green}{Low} \\\hline
     \end{tabular}
 \end{table}
+
+\subsection{Safety risks}
+    We need our robot to be safe but thoughout the development of it we had to take some risks:
+\begin {table} [H]
+ \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
+    \hline
+    ID & Name & Description & Level\\
+    \hline
+    R13 & Electrical Hazards & Short circuits, overheating or incorrect wiring could damage components or cause burns. & \textcolor{yellow}{Medium} \\ \hline
+    R14 & Battery Failure & Improper battery handling, charging or discharging could result in overheating or fire. & \textcolor{red}{High}\\\hline
+    R15 & Mechanical Hazards    & Moving parts could cause injuries during operation or testing.      & \textcolor{green}{low}\\\hline
+    R16 & Unsafe Testing & Testing the prototype without appropriate precautions could cause damage or injury. & \textcolor{yellow}{Medium}\\ \hline
+   \end{tabular}
+\end{table}
+
+\subsection{Financial risks}
+With an initial budget of 2000 $DKK$ we planned the development of the prototype.
+ Nevertheless we had to take some risks.
+ These financial risks are related to unexpected expenses that could affect the development of the vehicle.
+These are the risks:\\
+\begin {table} [H]
+ \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
+    \hline
+    ID & Name & Description & Level\\
+    \hline
+    R17 & Budget Overrun & The total project expenses exceed the initially allocated budget. & \textcolor{yellow}{Medium} \\ \hline
+    R18 & Unexpected Expenses & Additional components, replacements or materials are required during development. & \textcolor{yellow}{Medium}\\\hline
+    R19 & Component Price Changes    &Component prices or shipping costs increase unexpectedly.    & \textcolor{green}{Low}\\\hline
+   \end{tabular}
+\end{table}
+
+\subsection{Implementation risks}
+
+\begin {table} [H]
+ \begin{tabular} { | m{2cm} | m{3cm}| m{7cm} | m{2cm}| }
+    \hline
+    ID & Name & Description & Level\\
+    \hline
+    R20 & Integration Issues & 	Individually functional subsystems might not work correctly when integrated into the complete prototype. & \textcolor{red}{High} \\ \hline
+    R21 & Hardware Limitations & Selected components might not meet the actual electrical or mechanical requirements. & \textcolor{yellow}{Medium}\\\hline
+    R22 & Performance Limitations & The prototype might not achieve the expected performance during operation. & \textcolor{yellow}{Medium}\\\hline
+   \end{tabular}
+\end{table}
+
 \subsection{Risk Mitigation Strategy}
+\todo{Actually explain the mitigation}
+After identifying all of the previous risks, the chance of them ocurring can be reduced by creating a strategy.
+ For each risk preventive contingency plans have been established.
+   These strategies focus on addressing the risks before they become significant problems,
+    while ensuring that the project can continue progressing if unexpected situations arise.
+The following table summarizes the mitigation strategies for each identified risk.
 \begin {table} [H]
  \begin{tabular} { | m{1cm} | m{15cm} |}
     \hline
@@ -63,5 +115,15 @@ In the last section we are explaining for each risk how we plan to mitigate it.
     R10 & We are allocating extra time for testing our prototype all the way through from the earlier stages up to the finished state, to ensure that under load conditions while demoing, the prototype will still work. \\ \hline
     R11 & While writing the software, we will, if possible, Unit and Integration test in a test-driven approach. This allows us to have a big test suite at the end where we can see before shipping the software, that there are no critical flaws in the system. \\\hline
     R12 & The parts we want to order are double checked to make sure that the specifications are meetng our expectations. While morphologizing we are taking special care, to make sure that all important parameters are taken care of and are planned for accordingly.\\\hline
+    R13 & Use appropriate fuses, insulation and current protection. Double-check wiring before powering the system.\\\hline
+    R14 & Follow battery manufacturer specifications and implement appropriate voltage and current monitoring.\\\hline
+    R15 & Ensure moving components are adequately protected and avoid contact during operation.\\\hline
+    R16 & Establish safe testing procedures, including an emergency power-disconnection method.\\\hline
+    R17 & Maintain a budget overview and track all purchases against the allocated budget.\\\hline
+    R18 & Reserve part of the budget for unexpected expenses and replacement components.\\\hline
+    R19 & Research prices from multiple suppliers and order critical components early when appropriate.\\\hline
+    R20 & Test individual subsystems before integrating them and perform integration tests progressively.\\\hline
+    R21 & Verify component datasheets and operating conditions before ordering and implementing components.\\\hline
+    R22 & Define measurable performance requirements and validate them throughout development.\\\hline
     \end{tabular}
 \end{table}
