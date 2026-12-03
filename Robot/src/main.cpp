@@ -25,7 +25,7 @@ static StatusData data = {
 void setup()
 {
   Serial.begin(115200);
-  //setup_i2c();
+  setup_i2c();
 
   //Event Groups
   eventGroupStartEvent = xEventGroupCreate();
@@ -39,7 +39,7 @@ void setup()
 
   //Sensors
   //setupGyro();
-  //setupToF();
+  setupToF();
 
   //Networking tasks
   xTaskCreatePinnedToCore(taskInitMqtt, "INIT MQTT", 4096, NULL, 1, &taskInitMqttHandler, NETWORK_CORE);
@@ -53,6 +53,9 @@ void setup()
   xTaskCreatePinnedToCore(taskReadTemperature, "TEMP READ", 1048, &data, 10, &taskReadTemperatureHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadBattery, "TEMP READ", 1048, &data, 10, &taskReadBatteryHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadCapacity, "TEMP READ", 1048, &data, 10, &taskReadCapacityHandler, APP_CORE);
+
+  //ToF
+  xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 7, &taskReadToFDataHandler, APP_CORE);
 
   //Locomotion Tasks
   xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);

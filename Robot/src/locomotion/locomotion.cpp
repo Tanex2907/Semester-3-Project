@@ -86,6 +86,5 @@ void taskFullstop(void *params)
         analogWrite(PWM2, 0);
 
         vTaskDelay(pdMS_TO_TICKS(5000));
-    }
-    
+    }   
 }
