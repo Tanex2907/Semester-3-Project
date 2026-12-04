@@ -6,6 +6,9 @@ VL53L0X sensor;
 #define DRIFT               35
 //CAUTION: MIN DISTANCE IS 40mm
 #define THRESHHOLD          100
+
+float speed = 0.0;
+
 int prevDistance;
 int currentDistance;
 int iterationTime=100;
@@ -36,6 +39,8 @@ void taskReadToFData(void *params){
       if ((currentDistance < THRESHHOLD) & ((bits & FORWARDS) == 1) )
       {
         xEventGroupClearBits(eventGroupLocomotionEvent, FORWARDS);
+        angle = 0;
+        randomAngle = random(30, 90);
         xEventGroupSetBits(eventGroupLocomotionEvent, TURNING);
       }
     }

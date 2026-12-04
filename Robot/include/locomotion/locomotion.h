@@ -1,5 +1,6 @@
 #pragma once
 #include <Arduino.h>
+#include "sensors/gyro.h"
 
 #define FORWARDS            BIT0
 #define BACKWARDS           BIT1
@@ -12,6 +13,7 @@
 #define PWM2                32
 
 #define SPEED               69
+extern int randomAngle;
 extern EventGroupHandle_t eventGroupLocomotionEvent;
 
 extern TaskHandle_t taskForwardHandler;

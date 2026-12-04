@@ -7,6 +7,8 @@ TaskHandle_t taskFullstopHandler = NULL;
 
 EventGroupHandle_t eventGroupLocomotionEvent;
 
+int randomAngle;
+
 void setupLocomotion()
 {
     pinMode(DIR1, OUTPUT);
@@ -52,6 +54,8 @@ void taskBackward(void *params)
         }
 
         xEventGroupClearBits(eventGroupLocomotionEvent, BACKWARDS);
+        angle = 0;
+        randomAngle = random(30, 90);
         xEventGroupSetBits(eventGroupLocomotionEvent, TURNING);
     }
 }
@@ -59,10 +63,8 @@ void taskRotate(void *params)
 {
     while (true)
     {
-        xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
-        const TickType_t xDuration = pdMS_TO_TICKS(2000);
-        TickType_t xStartTick = xTaskGetTickCount();
-        while ((xTaskGetTickCount() - xStartTick) < xDuration){
+        while (angle < randomAngle){
+            xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
             // TODO: create methods for left/right, implement task
             Serial.println("Turning");
 

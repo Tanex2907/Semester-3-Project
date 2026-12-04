@@ -38,7 +38,7 @@ void setup()
   setupGate();
 
   //Sensors
-  //setupGyro();
+  setupGyro();
   setupToF();
 
   //Networking tasks
@@ -56,6 +56,10 @@ void setup()
 
   //ToF
   xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 17, &taskReadToFDataHandler, APP_CORE);
+
+
+  //BMI
+  xTaskCreatePinnedToCore(taskReadGyroData, "Gyro((s) kebab)", 2048, NULL, 17, &taskReadGyroDataHandler, APP_CORE);
 
   //Locomotion Tasks
   xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);

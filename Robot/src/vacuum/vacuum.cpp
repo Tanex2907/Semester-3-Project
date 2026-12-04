@@ -8,6 +8,9 @@ void setupVacuum(){
     pinMode(ENVAC, OUTPUT);
     pinMode(INVAC1, OUTPUT);
     pinMode(INVAC2, OUTPUT);
+    pinMode(18, OUTPUT);
+    pinMode(19, OUTPUT);
+    pinMode(23, OUTPUT);
 }
 
 void taskVacuumStart(void *params){
@@ -16,8 +19,11 @@ void taskVacuumStart(void *params){
 
     while(true){
         analogWrite(ENVAC, 180);
-        digitalWrite(INVAC1, HIGH);
-        digitalWrite(INVAC2, LOW);
+        analogWrite(18, 180);
+        digitalWrite(INVAC1, LOW);
+        digitalWrite(INVAC2, HIGH);
+        digitalWrite(19, LOW);
+        digitalWrite(23, HIGH);
         vTaskSuspend(NULL);
     }
 }
@@ -28,8 +34,11 @@ void taskVacuumStop(void *params){
 
     while(true){
         analogWrite(ENVAC, 0);
-        digitalWrite(INVAC1, HIGH);
-        digitalWrite(INVAC2, LOW);
+        analogWrite(18, 0);
+        digitalWrite(INVAC1, LOW);
+        digitalWrite(INVAC2, HIGH);
+        digitalWrite(19, LOW);
+        digitalWrite(23, HIGH);
 
         vTaskSuspend(NULL);
     }
