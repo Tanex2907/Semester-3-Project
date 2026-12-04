@@ -6,6 +6,9 @@ VL53L0X sensor;
 #define DRIFT               35
 //CAUTION: MIN DISTANCE IS 40mm
 #define THRESHHOLD          100
+int prevDistance;
+int currentDistance;
+int iterationTime=100;
 
 void setupToF()
 {
@@ -19,8 +22,10 @@ void setupToF()
 void taskReadToFData(void *params){
   while(true){
     if (xSemaphoreTake(i2cMutex,portMAX_DELAY) == pdTRUE) {
-      uint16_t mm = sensor.readRangeContinuousMillimeters() -DRIFT;
+      prevDistance=currentDistance;
+      currentDistance = sensor.readRangeContinuousMillimeters() -DRIFT;
       xSemaphoreGive(i2cMutex);
+      
       if (sensor.timeoutOccurred()) {
         Serial.println("TIMEOUT");
       }
@@ -28,12 +33,17 @@ void taskReadToFData(void *params){
       //if running and below threshold
       // we go into turning task
       EventBits_t bits = xEventGroupGetBits(eventGroupLocomotionEvent);
-      if ((mm < THRESHHOLD) & ((bits & FORWARDS) == 1) )
+      if ((currentDistance < THRESHHOLD) & ((bits & FORWARDS) == 1) )
       {
         xEventGroupClearBits(eventGroupLocomotionEvent, FORWARDS);
         xEventGroupSetBits(eventGroupLocomotionEvent, TURNING);
       }
     }
-    vTaskDelay(pdMS_TO_TICKS(100));
+    calculateSpeed(currentDistance,prevDistance,iterationTime);
+    vTaskDelay(pdMS_TO_TICKS(iterationTime));
   }
+}
+
+void calculateSpeed(uint16_t current, uint16_t past, uint16_t time){
+  speed=((current-past))/time;//100 ms
 }
