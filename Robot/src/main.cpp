@@ -55,7 +55,7 @@ void setup()
   xTaskCreatePinnedToCore(taskReadCapacity, "TEMP READ", 1048, &data, 10, &taskReadCapacityHandler, APP_CORE);
 
   //ToF
-  xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 7, &taskReadToFDataHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 17, &taskReadToFDataHandler, APP_CORE);
 
   //Locomotion Tasks
   xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);
