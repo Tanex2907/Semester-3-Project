@@ -1,30 +1,54 @@
 #include "sensors/ToF.h"
 
-
-VL53L0X sensor;
 TaskHandle_t taskReadToFDataHandler = NULL;
+VL53L0X sensor;
 
-void setupToF() {
-  //Wire.begin(); I dont know whether to begin wire again if the gyroscope already called it
-  sensor.setTimeout(500);
-  if (!sensor.init()) {
-    Serial.println("Can't find VL53L0X");
-  }
-  sensor.startContinuous();
+#define DRIFT               35
+//CAUTION: MIN DISTANCE IS 40mm
+#define THRESHHOLD          100
+
+float speed = 0.0;
+
+int prevDistance;
+int currentDistance;
+int iterationTime=100;
+
+void setupToF()
+{
+    sensor.setTimeout(500);
+    if (!sensor.init()) {
+        Serial.println("Can't find VL53L0X");
+    }
+    sensor.startContinuous();
 }
 
-void taskReadToFData(void *params); {
+void taskReadToFData(void *params){
   while(true){
     if (xSemaphoreTake(i2cMutex,portMAX_DELAY) == pdTRUE) {
-      uint16_t mm = sensor.readRangeContinuousMillimeters() -35;
-
+      prevDistance=currentDistance;
+      currentDistance = sensor.readRangeContinuousMillimeters() -DRIFT;
+      xSemaphoreGive(i2cMutex);
+      
       if (sensor.timeoutOccurred()) {
         Serial.println("TIMEOUT");
-      }else {
-      Serial.printf("%u mm\n", mm);
       }
-      xSemaphoreGive(i2cMutex);
+
+      //if running and below threshold
+      // we go into turning task
+      EventBits_t bits = xEventGroupGetBits(eventGroupLocomotionEvent);
+      if ((currentDistance < THRESHHOLD) & ((bits & FORWARDS) == 1) )
+      {
+        xEventGroupClearBits(eventGroupLocomotionEvent, FORWARDS);
+        angle = 0;
+        randomAngle = random(30, 90);
+        xEventGroupSetBits(eventGroupLocomotionEvent, TURNING);
+      }
     }
-    vTaskDelay(pdMS_TO_TICKS(100));//random number idk what it should be but I assume we want to check the tof often enough
+    calculateSpeed(currentDistance,prevDistance,iterationTime);
+    vTaskDelay(pdMS_TO_TICKS(iterationTime));
   }
+}
+
+void calculateSpeed(uint16_t current, uint16_t past, uint16_t time){
+  speed=((current-past))/time;//100 ms
 }

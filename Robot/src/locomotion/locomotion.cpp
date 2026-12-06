@@ -2,7 +2,18 @@
 
 TaskHandle_t taskForwardHandler = NULL;
 TaskHandle_t taskBackwardHandler = NULL;
+TaskHandle_t taskRotateHandler = NULL;
+TaskHandle_t taskFullstopHandler = NULL;
+
 EventGroupHandle_t eventGroupLocomotionEvent;
+
+int randomAngle;
+
+void setupLocomotion()
+{
+    pinMode(DIR1, OUTPUT);
+    pinMode(DIR2, OUTPUT);
+}
 
 void taskForward(void *params)
 {
@@ -10,31 +21,76 @@ void taskForward(void *params)
 
     while (true)
     {
-        EventBits_t uxBits = xEventGroupWaitBits(eventGroupLocomotionEvent, BITSTART, pdFALSE, pdTRUE, portMAX_DELAY);
-        if ((uxBits & BITHIT) == 0)
-        {
-            TickType_t xLastWakeTime = xTaskGetTickCount();
+        EventBits_t uxBits = xEventGroupWaitBits(eventGroupLocomotionEvent, FORWARDS, pdFALSE, pdFALSE, portMAX_DELAY);
+        TickType_t xLastWakeTime = xTaskGetTickCount();
 
-            Serial.println("Going forwards! \n");
+        Serial.println("Forwards");
 
-            vTaskDelayUntil( &xLastWakeTime, xFrequency );
-        }
-    }  
+        digitalWrite(DIR1, LOW);
+        digitalWrite(DIR2, LOW);
+        analogWrite(PWM1, SPEED);
+        analogWrite(PWM2, SPEED);
+
+        vTaskDelayUntil(&xLastWakeTime, xFrequency);
+    }
 }
 
 void taskBackward(void *params)
 {
     while (true)
     {
-        xEventGroupWaitBits(eventGroupLocomotionEvent, BITHIT, pdFALSE, pdTRUE, portMAX_DELAY);
+        xEventGroupWaitBits(eventGroupLocomotionEvent, BACKWARDS, pdFALSE, pdFALSE, portMAX_DELAY);
         const TickType_t xDuration = pdMS_TO_TICKS(2000);
         TickType_t xStartTick = xTaskGetTickCount();
         while ((xTaskGetTickCount() - xStartTick) < xDuration)
         {
-            Serial.print("Woah that was the limit switch! \n");
+            Serial.println("Backwards");
+
+            digitalWrite(DIR1, HIGH);
+            digitalWrite(DIR2, HIGH);
+            analogWrite(PWM1, SPEED);
+            analogWrite(PWM2, SPEED);
             vTaskDelay(pdMS_TO_TICKS(500));
         }
 
-        xEventGroupClearBits(eventGroupLocomotionEvent, BITHIT);
+        xEventGroupClearBits(eventGroupLocomotionEvent, BACKWARDS);
+        angle = 0;
+        randomAngle = random(30, 90);
+        xEventGroupSetBits(eventGroupLocomotionEvent, TURNING);
     }
+}
+void taskRotate(void *params)
+{
+    while (true)
+    {
+        while (angle < randomAngle){
+            xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
+            // TODO: create methods for left/right, implement task
+            Serial.println("Turning");
+
+            //Turns right
+            digitalWrite(DIR1, HIGH);
+            digitalWrite(DIR2, LOW);
+            analogWrite(PWM1, SPEED);
+            analogWrite(PWM2, SPEED);
+            vTaskDelay(pdMS_TO_TICKS(500));
+        }
+        //AFter turning is done we want to return back to the homeland
+        xEventGroupClearBits(eventGroupLocomotionEvent, TURNING);
+        xEventGroupSetBits(eventGroupLocomotionEvent, FORWARDS);
+    }
+}
+
+void taskFullstop(void *params)
+{
+    while (true)
+    {
+        xEventGroupWaitBits(eventGroupLocomotionEvent, FULLSTOP, pdFALSE, pdFALSE, portMAX_DELAY);
+
+        Serial.println("Stopped");
+        analogWrite(PWM1, 0);
+        analogWrite(PWM2, 0);
+
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }   
 }

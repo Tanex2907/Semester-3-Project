@@ -3,29 +3,47 @@
 TaskHandle_t taskReadGyroDataHandler = NULL;
 BMI270 imu;
 
+float currentSpeed, prevSpeed;
+float angle = 0;
+int iterTime = 10;
+float offset = 0.061;
+
+#define ERROR           1.28
+
+uint8_t i2cAddress = BMI2_I2C_PRIM_ADDR;
+
 void setupGyro()
 {
-    Wire.begin(); 
-
     while(imu.beginI2C(i2cAddress) != BMI2_OK)
     {
         delay(1000);
     }
+    
+    while (imu.performGyroOffsetCalibration() != BMI2_OK)
+    {
+        delay(10);
+    } 
 }
 
 void taskReadGyroData(void *params)
 {
     while (true){
+        xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE, pdFALSE, portMAX_DELAY);
         if (xSemaphoreTake(i2cMutex,portMAX_DELAY) == pdTRUE) {
+            prevSpeed = currentSpeed;
             imu.getSensorData();
-            Serial.print(imu.data.accelX, 3);
-            Serial.print(imu.data.accelY, 3);
-            Serial.print(imu.data.accelZ, 3);
-            Serial.print(imu.data.gyroX, 3);
-            Serial.print(imu.data.gyroY, 3);
-            Serial.println(imu.data.gyroZ, 3);
+            currentSpeed = imu.data.gyroZ + offset;
             xSemaphoreGive(i2cMutex);
+
+            currentSpeed = (fabsf(currentSpeed) > 0.100) ? currentSpeed : 0.0;
+            calcAngle(currentSpeed, prevSpeed, iterTime);
         } 
-    vTaskDelay(pdMS_TO_TICKS(1000));
+    vTaskDelay(pdMS_TO_TICKS(iterTime));
     }   
+}
+
+void calcAngle(float current,float prev, uint8_t time)
+{
+    //If we ever turn another direction then remove abs
+    angle += abs(ERROR * 0.5 * (current + prev) * time / 1000);
 }

@@ -1,4 +1,6 @@
 #include "mqtt/mqttManager.h"
+#include "vacuum/vacuum.h"
+#include "sensors/ToF.h"
 
 PubSubClient mqtt(client);
 String clientId = "esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
@@ -47,11 +49,15 @@ void cmdProcessor(char* topic, byte* payload, unsigned int len)
 {
   if (strcmp(topic, startCmd.c_str()) == 0)
   {
-    xEventGroupSetBits(eventGroupLocomotionEvent, BITSTART);
+    xEventGroupClearBits(eventGroupLocomotionEvent, (TURNING | BACKWARDS | FULLSTOP));
+    xEventGroupSetBits(eventGroupLocomotionEvent, FORWARDS);
+    vTaskResume(taskVacuumStartHandler);
   }
   else if (strcmp(topic, stopCmd.c_str()) == 0)
   {
-    xEventGroupClearBits(eventGroupLocomotionEvent, BITSTART);
+    xEventGroupClearBits(eventGroupLocomotionEvent, (TURNING | BACKWARDS | FORWARDS));
+    xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
+    vTaskResume(taskVacuumStopHandler);
   }
 }
 
@@ -99,15 +105,12 @@ void taskPublishData(void *params){
     doc["battery"] = data->battery;
     doc["temperature"] = data->temp;
     doc["fullness"] = data->fullness;
-
+    doc["speed"] = speed;
     char buffer[256];
 
     serializeJson(doc, buffer);
     mqtt.publish("telemetry/livedata", buffer, true);
 
-                UBaseType_t highWater = uxTaskGetStackHighWaterMark(NULL);
-    Serial.printf("Min free stack: %u\n", (unsigned int)highWater);
-
-    vTaskDelay(pdMS_TO_TICKS(5000));
+    vTaskDelay(pdMS_TO_TICKS(500));
   }
 }

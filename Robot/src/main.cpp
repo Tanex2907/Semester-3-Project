@@ -7,7 +7,11 @@
 #include "sensors/capacity.h"
 #include "locomotion/locomotion.h"
 #include "limitSwitch/limit.h"
-
+#include "gate.h"
+#include "i2c/i2cManager.h"
+#include "sensors/gyro.h"
+#include "sensors/ToF.h"
+#include "vacuum/vacuum.h"
 
 #define NETWORK_CORE      0
 #define APP_CORE          1
@@ -21,12 +25,21 @@ static StatusData data = {
 void setup()
 {
   Serial.begin(115200);
+  setup_i2c();
+
   //Event Groups
   eventGroupStartEvent = xEventGroupCreate();
   eventGroupLocomotionEvent = xEventGroupCreate();
 
   //Setting up interrupts
   setupLimitSwitches();
+  setupLocomotion();
+  setupVacuum();
+  setupGate();
+
+  //Sensors
+  setupGyro();
+  setupToF();
 
   //Networking tasks
   xTaskCreatePinnedToCore(taskInitMqtt, "INIT MQTT", 4096, NULL, 1, &taskInitMqttHandler, NETWORK_CORE);
@@ -41,9 +54,22 @@ void setup()
   xTaskCreatePinnedToCore(taskReadBattery, "TEMP READ", 1048, &data, 10, &taskReadBatteryHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadCapacity, "TEMP READ", 1048, &data, 10, &taskReadCapacityHandler, APP_CORE);
 
+  //ToF
+  xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 17, &taskReadToFDataHandler, APP_CORE);
+
+
+  //BMI
+  xTaskCreatePinnedToCore(taskReadGyroData, "Gyro((s) kebab)", 2048, NULL, 17, &taskReadGyroDataHandler, APP_CORE);
+
   //Locomotion Tasks
   xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);
-  xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 24, &taskBackwardHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 5, &taskBackwardHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskRotate, "Rotate", 1048, NULL, 5, &taskRotateHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskFullstop, "Full Stop", 1048, NULL, 24, &taskFullstopHandler, APP_CORE);
+  
+  //Vacuum Tasks
+  xTaskCreatePinnedToCore(taskVacuumStart,"Starts Vacuum", 1048,NULL,10, &taskVacuumStartHandler,APP_CORE);
+  xTaskCreatePinnedToCore(taskVacuumStop,"Stops Vacuum", 1048,NULL,10, &taskVacuumStopHandler,APP_CORE);
 }
 
 void loop()
