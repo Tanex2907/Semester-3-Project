@@ -6,6 +6,7 @@ PubSubClient mqtt(client);
 String clientId = "esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
 TaskHandle_t taskInitMqttHandler = NULL;
 TaskHandle_t taskPublishDataHandler = NULL;
+TaskHandle_t taskSendNotificationHandler = NULL;
 
 static String startCmd = "cmd/"+ clientId + "/start";
 static String stopCmd = "cmd/" + clientId + "/stop";
@@ -111,6 +112,25 @@ void taskPublishData(void *params){
     serializeJson(doc, buffer);
     mqtt.publish("telemetry/livedata", buffer, true);
 
-    vTaskDelay(pdMS_TO_TICKS(500));
+    vTaskDelay(pdMS_TO_TICKS(2000));
+  }
+}
+
+void taskSendNotification(void *params)
+{
+  waitForStart();
+  Notification buff;
+  while (true)
+  {
+      if(xQueueReceive(notificationQueue, &buff, portMAX_DELAY))
+      {
+          JsonDocument doc;
+          doc["msg"] = buff.msg;
+          char buffer[256];
+
+          serializeJson(doc, buffer);
+          mqtt.publish(buff.topic, buffer, true);
+      }
+      vTaskDelay(pdMS_TO_TICKS(1000));
   }
 }

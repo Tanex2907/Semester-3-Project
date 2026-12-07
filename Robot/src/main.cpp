@@ -46,6 +46,7 @@ void setup()
   xTaskCreatePinnedToCore(taskInitWifi, "INIT WIFI", 4096, NULL, 1, &taskInitWifiHandler, NETWORK_CORE);
   xTaskCreatePinnedToCore(taskPublishData, "PUB DATA", 3096, &data, 3, &taskPublishDataHandler, NETWORK_CORE);
   xTaskCreatePinnedToCore(taskMqtt, "Timer for mqttt", 2048, NULL, 2, NULL, NETWORK_CORE);
+  xTaskCreatePinnedToCore(taskSendNotification, "Notify", 3096, NULL, 20,&taskSendNotificationHandler, NETWORK_CORE);
   
   //App tasks
 

@@ -63,8 +63,9 @@ void taskRotate(void *params)
 {
     while (true)
     {
+        xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
         while (angle < randomAngle){
-            xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
+            
             // TODO: create methods for left/right, implement task
             Serial.println("Turning");
 
