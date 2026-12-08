@@ -12,7 +12,7 @@
 #define PWM1                25
 #define PWM2                32
 
-#define SPEED               69
+#define SPEED               150
 extern int randomAngle;
 extern EventGroupHandle_t eventGroupLocomotionEvent;
 
