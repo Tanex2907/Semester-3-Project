@@ -5,7 +5,7 @@ VL53L0X sensor;
 
 #define DRIFT               35
 //CAUTION: MIN DISTANCE IS 40mm
-#define THRESHHOLD          100
+#define THRESHHOLD          150
 
 float speed = 0.0;
 
@@ -40,7 +40,7 @@ void taskReadToFData(void *params){
       {
         xEventGroupClearBits(eventGroupLocomotionEvent, FORWARDS);
         angle = 0;
-        randomAngle = random(30, 90);
+        randomAngle = random(60, 90);
         xEventGroupSetBits(eventGroupLocomotionEvent, TURNING);
       }
     }

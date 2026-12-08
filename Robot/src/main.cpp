@@ -12,6 +12,7 @@
 #include "sensors/gyro.h"
 #include "sensors/ToF.h"
 #include "vacuum/vacuum.h"
+#include "sensors/collector.h"
 
 #define NETWORK_CORE      0
 #define APP_CORE          1
@@ -31,11 +32,15 @@ void setup()
   eventGroupStartEvent = xEventGroupCreate();
   eventGroupLocomotionEvent = xEventGroupCreate();
 
+  String clientId = "esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
+  Serial.println(clientId);
+
   //Setting up interrupts
   setupLimitSwitches();
   setupLocomotion();
   setupVacuum();
   setupGate();
+  setupCollector();
 
   //Sensors
   setupGyro();
@@ -46,6 +51,7 @@ void setup()
   xTaskCreatePinnedToCore(taskInitWifi, "INIT WIFI", 4096, NULL, 1, &taskInitWifiHandler, NETWORK_CORE);
   xTaskCreatePinnedToCore(taskPublishData, "PUB DATA", 3096, &data, 3, &taskPublishDataHandler, NETWORK_CORE);
   xTaskCreatePinnedToCore(taskMqtt, "Timer for mqttt", 2048, NULL, 2, NULL, NETWORK_CORE);
+  xTaskCreatePinnedToCore(taskSendNotification, "Notify", 3096, NULL, 20,&taskSendNotificationHandler, NETWORK_CORE);
   
   //App tasks
 
@@ -53,6 +59,7 @@ void setup()
   xTaskCreatePinnedToCore(taskReadTemperature, "TEMP READ", 1048, &data, 10, &taskReadTemperatureHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadBattery, "TEMP READ", 1048, &data, 10, &taskReadBatteryHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadCapacity, "TEMP READ", 1048, &data, 10, &taskReadCapacityHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskReadCollector, "Collector IR", 3048, NULL, 10, &taskReadCollectorHandler, APP_CORE);
 
   //ToF
   xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 17, &taskReadToFDataHandler, APP_CORE);

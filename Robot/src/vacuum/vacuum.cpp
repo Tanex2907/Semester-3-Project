@@ -18,8 +18,8 @@ void taskVacuumStart(void *params){
     vTaskSuspend(NULL); 
 
     while(true){
-        analogWrite(ENVAC, 180);
-        analogWrite(18, 180);
+        analogWrite(ENVAC, 250);
+        analogWrite(18, 250);
         digitalWrite(INVAC1, LOW);
         digitalWrite(INVAC2, HIGH);
         digitalWrite(19, LOW);
