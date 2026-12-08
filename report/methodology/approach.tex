@@ -5,3 +5,107 @@ topologies and electrical/electronic techniques are identified, evaluated, and
 selected. Describe how interactions, dependencies, and trade-offs between the different 
 domains (e.g., mechanical and electronics) are considered when developing the integrated 
 mechatronic system. 
+\subsection{Initial Research}
+First and foremost, the project started with an investigation to gain a better understanding of the problem we aimed to solve.
+To cover the different aspects of the project, we divided the research into several areas of expertise. These included the software and electronics required to control the robot's movement, the mechanical design and shape of the robot, among other aspects.
+\\The purpose of this approach was to explore a wide range of possible solutions rather than committing to a specific design too early. Each group member investigated different alternatives for the components and subsystems within their respective areas.
+All proposed solutions had to comply with the requirements established by the supervisors while also considering the limitations and scope of the project.
+\\Once the initial research was completed, the different alternatives were presented and discussed within the group. 
+The proposed solutions were evaluated based on their suitability for the project requirements, technical feasibility and available resources.
+This allowed us to compare different approaches, identify potential limitations and select the solutions that best suited the overall project. 
+Furthermore, the interactions between the different subsystems were considered to ensure that the selected components could eventually be integrated into a functional prototype.
+\subsection{Concept Development}
+After completing the initial research, the next step was to develop a concept that could combine the different solutions investigated by the group into a single, functional system.
+Several alternatives were considered for the different subsystems, taking into account the requirements established at the formulation of the problems.
+ These alternatives were compared based on their technical feasibility, but specially  suitability for the intended application. 
+ \\The objective was to find a solution that not only fulfilled the individual requirements but also allowed the different mechanical, electrical and software components to work together as an integrated system.\\
+  \subsubsection{Mechanical concept}
+An essential requirement for the vacuum robot was the ability to move while carrying its different components.
+ Therefore, selecting suitable motors was one of the first considerations during the mechanical concept development.\\
+
+The motor selection was based on the estimated torque required to move the robot at the speed established in the problem formulation.
+ Calculations were performed to determine the approximate torque requirements and identify suitable motors for the application.\\
+
+Another important aspect was the vacuum generation system.
+ To collect debris from the floor, a centrifugal blower was selected to generate the airflow required for suction and transport the collected material into the dust container.\\
+ \subsubsection{Electrical concept}
+For the vacuum robot to operate, an electronic system capable of controlling its different components was required.
+ One of the first decisions concerned the selection of a microcontroller.\\
+
+Since the project included the development of an application to control the robot,
+ wireless communication was an important requirement. 
+ After researching different alternatives, the ESP32-WROOM-32 was selected due to its integrated Wi-Fi capabilities,
+  relatively low power consumption and available GPIO\nomenclature{GPIO}{General-Purpose Input/Output} pins.
+   These characteristics made it suitable for controlling the different electronic components while maintaining communication with the application.\\
+
+For autonomous movement, the robot also required sensors to detect its surroundings and determine its relative position.
+ Initially, LiDAR\nomenclature{LiDAR}{Light Detection and Ranging} sensors were considered as a possible solution.
+  However, their cost would have placed considerable pressure on the project budget.
+  Therefore, alternative sensing technologies were investigated.\\
+
+ToF\nomenclature{ToF}{Time of Flight} sensors were identified as a suitable alternative due to their ability to measure distances.
+ Ultrasonic sensors were also considered, but their potential limitations for the intended application and the possibility of requiring multiple units made them less attractive.\\
+
+Consequently, we decided to develop a low-cost scanning distance measurement system using a ToF sensor mounted on a servo motor.
+ By rotating the sensor, the system could measure distances in different directions and obtain information about the robot's surroundings.\\
+
+ Additionally, an infrared (IR) sensor was incorporated to monitor the fill level of the dust container, allowing us to determine when it needed to be emptied.
+
+ \subsubsection{Software Concept}
+
+ The software was divided into two main functionalities: manual control and autonomous movement.\\
+
+For manual operation, an application was planned to allow the user to control the robot remotely through a wireless connection.
+ This requirement also influenced the selection of the ESP32 microcontroller, as previously discussed.\\
+
+For autonomous operation, different movement algorithms were considered. 
+To investigate their behaviour and compare their performance, we developed a simulation based on the movement of a vacuuming robot. 
+This allowed us to evaluate the different algorithms and collect performance statistics before implementing the selected approach on the physical prototype.\\
+
+\subsection{Design and Implementation}
+
+Once the overall concept and the main components had been selected, the next step was to translate these decisions into a detailed system design.
+ This involved developing the mechanical structure, designing the electronic circuits and implementing the software required to operate the robot.\\
+
+Although these areas were developed separately, their interdependencies were considered throughout the process to ensure compatibility between the different subsystems.
+ The objective was to transform the initial concept into a functional prototype while ensuring that the established project requirements were maintained.\\
+ \subsubsection{Mechanical Design}
+ The mechanical design process focused on developing the individual components and assembling them into a complete robot as early as possible.
+  Each component was designed with the objective of ensuring that all parts could fit together correctly.\\
+
+Most of the structural components were manufactured using 3D printing,
+ while the baseplate and top plate were produced using laser cutting.
+  Additionally, specific holders were designed to secure the electronic components and keep them properly positioned within the robot.\\
+
+The outer structure also incorporated a bumper surface to help protect the robot and detect physical collisions with obstacles.\\
+ \subsubsection{Electrical Design}
+The electrical system was designed around a dedicated PCB\nomenclature{PCB}{Printed Circuit Board} intended to act as the central connection point for the robot's 3.3 V components.
+ This board served as the main interface between the different electronic components, allowing their connections to be organized and centralized.\\
+
+Furthermore, a protection system was designed to reduce the risk of short circuits and prevent damage to the electronic components.
+ A dedicated charging port was also incorporated into the design to allow the robot's battery to be recharged.\\
+
+ \subsubsection{Software Design}
+ The software was developed to provide both manual control and autonomous operation through a mobile application.\\
+
+During autonomous operation, the robot uses its sensors to detect nearby obstacles.
+ When an object is detected within a predefined distance, the robot changes its direction to avoid a collision.\\
+
+If a collision occurs despite this detection, the robot follows a recovery procedure:
+ it moves backwards and then turns to change its direction.
+ This allows it to continue navigating its surroundings.\\
+
+ \subsection{Integration}
+
+Once the individual mechanical components and electronic systems had been tested, including the corresponding software, the integration process began.
+ The different subsystems were progressively assembled and connected to form a complete robot.\\
+
+The first stage involved assembling the mechanical structure and installing the electronic components in their designated positions. 
+Once the hardware was in place, the different electronic systems were connected and integrated with the software one by one.\\
+
+Afterwards, the individual software functionalities were combined to allow the robot to operate as a complete system. 
+This included communication between the mobile application and the robot, sensor readings, motor control and autonomous navigation.\\
+
+Finally, the complete prototype was tested to identify potential problems arising from the interaction between subsystems. 
+Whenever an issue was identified, the necessary modifications were made and the affected functionalities were tested again. 
+This iterative process helped improve the overall operation of the robot.\\

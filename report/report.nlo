@@ -1,2 +1,6 @@
 \nomenclatureentry{a$USD$@[{$USD$}]\begingroup  United States Dollar\nomeqref {1.0}|nompageref}{2}
 \nomenclatureentry{a$DKK$@[{$DKK$}]\begingroup Danish Crowns\nomeqref {1.0}|nompageref}{3}
+\nomenclatureentry{aGPIO@[{GPIO}]\begingroup General-Purpose Input/Output\nomeqref {2.0}|nompageref}{10}
+\nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {2.0}|nompageref}{10}
+\nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {2.0}|nompageref}{10}
+\nomenclatureentry{aPCB@[{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}|nompageref}{12}
