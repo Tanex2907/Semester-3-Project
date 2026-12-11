@@ -1,2 +1,28 @@
 \section{Concept Generation}
 Present the concepts or technical approaches considered.
+\subsection{Obstacle detection}
+
+There are several approaches to obstacle detection and avoidance in robotic vacuum cleaners.
+ Through our market research, we found that many modern models use \nomenclature{SLAM}{Simultaneous Localisation and Mapping} SLAM.
+  This technique allows a robot to build a map of its surroundings while simultaneously determining its position within that environment. 
+  By continuously gathering information from its sensors, the robot can update this map and identify changes or obstacles in its surroundings.\\
+
+Several sensing technologies can be used to provide the information required for this process.\\
+
+One common approach is LiDAR\nomenclature{LiDAR}{Light Detection and Ranging}. 
+This technology emits laser beams and measures the time they take to return after reflecting off surrounding objects. 
+By performing measurements in multiple directions, the sensor can determine distances and create a representation of the surrounding environment.\\
+
+Another approach uses IR\nomenclature{IR}{Infrared} sensors, including ToF\nomenclature{ToF}{Time of Flight} sensors. 
+These measure distance by emitting infrared light and calculating the time required for the reflected light to return. 
+Unlike scanning LiDAR systems, which can measure distances across multiple directions, a typical ToF sensor measures distance within a limited field of view. 
+However, it can also be mounted on a rotating mechanism to scan different directions.\\
+
+Ultrasonic sensors are another alternative found in some robotic vacuum cleaners.
+Instead of light, they use sound waves to measure the distance to nearby objects. 
+This allows the robot to detect obstacles in its surroundings and adjust its movement accordingly.\\
+
+Finally, some robotic vacuum cleaners use a simpler approach based on physical bumper sensors. 
+These systems do not actively detect obstacles before contact. 
+Instead, the robot detects a collision through mechanical switches, typically buttons, integrated into the outer structure. 
+Once an obstacle is contacted, the robot changes its direction to avoid remaining blocked.\\
