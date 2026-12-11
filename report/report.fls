@@ -1,8 +1,8 @@
-PWD c:/Users/bpoqa/OneDrive - Syddansk Universitet/Dokumenter/Clase/SDU/3ºSemester/SPRO 3/Semester-3-Project/report
+PWD c:/Users/alain/OneDrive/Escritorio/SemesterProject3/Semester-3-Project/report
 INPUT c:/texlive/2026/texmf.cnf
 INPUT c:/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT c:/Users/bpoqa/OneDrive - Syddansk Universitet/Dokumenter/Clase/SDU/3ºSemester/SPRO 3/Semester-3-Project/report/report.tex
+INPUT c:/Users/alain/OneDrive/Escritorio/SemesterProject3/Semester-3-Project/report/report.tex
 OUTPUT report.log
 INPUT c:/texlive/2026/texmf-dist/tex/latex/base/report.cls
 INPUT c:/texlive/2026/texmf-dist/tex/latex/base/report.cls
