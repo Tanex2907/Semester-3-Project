@@ -424,6 +424,11 @@ INPUT designAndDevelopment/evaluation.tex
 INPUT ./designAndDevelopment/systemDesign.tex
 INPUT ./designAndDevelopment/systemDesign.tex
 INPUT designAndDevelopment/systemDesign.tex
+INPUT ./images/lm317-circuit.png
+INPUT ./images/lm317-circuit.png
+INPUT ./images/lm317-circuit.png
+INPUT ./images/lm317-circuit.png
+INPUT ./images/lm317-circuit.png
 INPUT ./designAndDevelopment/engineeringAnalysis.tex
 INPUT ./designAndDevelopment/engineeringAnalysis.tex
 INPUT designAndDevelopment/engineeringAnalysis.tex
@@ -459,6 +464,7 @@ INPUT report.aux
 INPUT ./report.out
 INPUT ./report.out
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb

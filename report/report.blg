@@ -14,45 +14,49 @@ Warning--entry type for "market_analysis_2" isn't style-file defined
 --line 15 of file refs/refs.bib
 Warning--entry type for "market_analysis_3" isn't style-file defined
 --line 31 of file refs/refs.bib
-You've used 3 entries,
+Warning--entry type for "LM317T" isn't style-file defined
+--line 47 of file refs/refs.bib
+Warning--entry type for "buck_converter" isn't style-file defined
+--line 59 of file refs/refs.bib
+You've used 5 entries,
             2616 wiz_defined-function locations,
-            593 strings with 5184 characters,
-and the built_in function-call counts, 790 in all, are:
-= -- 72
-> -- 15
+            601 strings with 5452 characters,
+and the built_in function-call counts, 1275 in all, are:
+= -- 117
+> -- 25
 < -- 0
-+ -- 6
-- -- 3
-* -- 14
-:= -- 113
-add.period$ -- 9
-call.type$ -- 3
-change.case$ -- 3
++ -- 10
+- -- 5
+* -- 21
+:= -- 165
+add.period$ -- 15
+call.type$ -- 5
+change.case$ -- 5
 chr.to.int$ -- 0
-cite$ -- 3
-duplicate$ -- 21
-empty$ -- 112
-format.name$ -- 3
-if$ -- 238
+cite$ -- 5
+duplicate$ -- 35
+empty$ -- 185
+format.name$ -- 5
+if$ -- 392
 int.to.chr$ -- 0
-int.to.str$ -- 3
+int.to.str$ -- 5
 missing$ -- 0
-newline$ -- 18
-num.names$ -- 3
-pop$ -- 36
+newline$ -- 28
+num.names$ -- 5
+pop$ -- 58
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 72
+skip$ -- 121
 stack$ -- 0
 substring$ -- 0
-swap$ -- 3
+swap$ -- 5
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 3
-width$ -- 4
-write$ -- 32
-(There were 3 warnings)
+while$ -- 5
+width$ -- 6
+write$ -- 51
+(There were 5 warnings)
