@@ -1,2 +1,22 @@
 \section{Concept Evaluation and Selection}
 Explain trade-offs and justify the final selection. 
+\begin{table}[H]
+ \begin{tabular}{ |m{0.5cm}|m{4cm}| m{3cm} | m{6cm}| m{2cm} | }
+    \hline
+    ID & Area & Option name & Requirements & Budgeting \\
+    \hline
+    1 & Object    Detection & ToF + Servo motor + Bumpers & It can detect obstacles in many directions  and it is adapted to the budget. In case of collision it can detect it and redirect the robot & 75+32+50 DKK\\\hline
+ \end{tabular}
+ \caption{Concept selection}
+ \label{tab:concept_selection}
+\end{table}
+
+
+\subsection{Object Detection}
+As shown in \autoref{tab:concept_selection}, a ToF sensor was selected for obstacle detection.
+ This decision was mainly based on the cost of the components and the complexity involved in implementing the different sensing technologies.\\
+
+Nevertheless, we decided not to implement a SLAM-based navigation system. 
+During our research, we concluded that developing such a system would require a considerable amount of time and effort, which exceeded the scope of our project. 
+Instead, we opted for a simpler approach based on movement algorithms that use the ToF sensor readings together with a physical bumper system to guide the robot. 
+These algorithms and the selection of the final approach are explained in \todo{Add reference to the explanation of the algorithms and the choice of the final one}.\\

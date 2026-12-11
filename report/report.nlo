@@ -4,3 +4,7 @@
 \nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {2.0}|nompageref}{10}
 \nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {2.0}|nompageref}{10}
 \nomenclatureentry{aPCB@[{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}|nompageref}{12}
+\nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}|nompageref}{17}
+\nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{17}
+\nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{17}
+\nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{17}
