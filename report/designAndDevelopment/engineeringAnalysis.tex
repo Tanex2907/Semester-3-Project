@@ -2,3 +2,19 @@
 Include the calculations, modelling, simulation, dimensioning, 
 component selection, control analysis, and uncertainty analysis that 
 support the design. 
+
+\subsection{Power Analysis}
+The output voltage of the LM317T is determined by the following equation:
+
+\begin{equation}
+V_{\text{out}} = V_{\text{ref}}\left(1+\frac{R_2}{R_1}\right)+I_{\text{adj}}R_2
+\end{equation}
+
+where $V_{\text{ref}}$ is approximately $1.25,\text{V}$ and $I_{\text{adj}}$ is the adjustment pin current. Since the adjustment current is relatively small, it can be neglected for an approximate calculation. Substituting the selected resistor values gives:
+
+\begin{equation}
+V_{\text{out}} \approx 1.25\left(1+\frac{390}{240}\right)
+\approx 3.28,\text{V}
+\end{equation}
+
+This provides an output voltage close to the required 3.3 V.

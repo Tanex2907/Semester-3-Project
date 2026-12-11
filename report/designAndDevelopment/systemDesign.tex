@@ -15,20 +15,16 @@ The main reasons for this choice were component availability and cost. Since the
 
 Regarding the implementation, the TO-220 package was selected due to its availability and ease of soldering. The output voltage was set using two resistors: $R_1 = 240\,\Omega$ and $R_2 = 390\,\Omega$, as shown in \autoref{fig:LM317T}. 
 
-The output voltage of the LM317T is determined by the following equation:
+Additionally, two capacitors were connected between the input and GND\nomenclature{GND}{Ground}, and between the output and GND, respectively. These capacitors help improve regulator stability and reduce voltage fluctuations.
 
-\begin{equation}
-V_{\text{out}} = V_{\text{ref}}\left(1+\frac{R_2}{R_1}\right)+I_{\text{adj}}R_2
-\end{equation}
+Finally, the voltage regulation circuit was integrated directly into the PCB, downstream of the shunt resistor used in the current measurement circuit.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/lm317-circuit.png}
+     \caption{LM317T setup}
+    \label{fig:LM317T}
+\end{figure}
 
-where $V_{\text{ref}}$ is approximately $1.25,\text{V}$ and $I_{\text{adj}}$ is the adjustment pin current. Since the adjustment current is relatively small, it can be neglected for an approximate calculation. Substituting the selected resistor values gives:
-
-\begin{equation}
-V_{\text{out}} \approx 1.25\left(1+\frac{390}{240}\right)
-\approx 3.28,\text{V}
-\end{equation}
-
-This provides an output voltage close to the required 3.3 V.
 
 Additionally, two capacitors were connected between the input and GND\nomenclature{GND}{Ground}, and between the output and GND, respectively. These capacitors help improve regulator stability and reduce voltage fluctuations.
 
@@ -39,20 +35,38 @@ Finally, the voltage regulation circuit was integrated directly into the PCB, do
      \caption{LM317T setup}
     \label{fig:LM317T}
 \end{figure}
+
 \subsubsection{12 to 5V Regulation}
-Some of the electronic components required a 5 V supply instead of 3.3 V. For these components, we selected a buck converter \cite{buck_converter}. This solution was chosen due to its compact size and its ability to provide an output current of up to $0.6\,\text{A}$, which was considered sufficient for the expected power consumption of the 5 V components.
+Some of the electronic components required a 5 V supply instead of 3.3 V. For these components, we selected a buck converter \cite{buck_converter}. This solution was chosen due to its compact size and its ability to provide an output current of up to 0.6$A$\nomenclature{A}{Ampere, unit from SI for current}, which was considered sufficient for the expected power consumption of the 5 V components.
 
 Unlike the LM317T voltage regulator, the buck converter was not integrated into the main PCB. This decision was made to minimise potential electromagnetic interference caused by the switching operation and inductive components of the converter, which could affect nearby electronic circuits.
+
 \subsubsection{Circuit Safety}
-The electronics of the robot need to be safe from shortcircuits and fires. Therefore we designed a system to prevent the electronics to go to waste. It has four steps.
 
-The first one is a mechanical switch that will turn on or off the power so in case of emergency it will disconnect the battery form the rest of the electronics devices. Also it is an element for comodity as it is an easy way yo switch on or off the robot.
+The robot's electronic system must be protected against short circuits, excessive current and potential damage to its components. To achieve this, we designed a protection system consisting of four main stages, each serving a different purpose.
 
-\subsubsection{Current Sensing}
-\subsubsection{Temperature sensing}
+The first stage is a mechanical power switch that allows the battery to be connected or disconnected from the rest of the electronic system. In case of an emergency, this switch provides a simple way to disconnect the power supply. It also serves as the main power switch, allowing the user to easily turn the robot on and off.
+
+The second stage consists of a 3.1$A$ fuse. Its purpose is to interrupt the power supply if the current exceeds its rated limit, protecting the electronic components and wiring against excessive current.
+
+The third stage is a current-sensing circuit. It consists of a current sensor that measures the voltage difference across a shunt resistor connected in series with the load. Since the resistance of the shunt is very small, the resulting voltage drop is also small. The current sensor amplifies this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} pin of the microcontroller. This allows the software to monitor the current flowing through the system. Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the quality of the measured signal.
+
+Finally, the fourth stage is an electronic switch controlled by the microcontroller. This allows the power supply to the motors and other non-3.3 V loads to be disconnected while keeping the 3.3 V electronics powered. By monitoring the system and applying predefined conditions in the software, the microcontroller can activate this switch to stop the motors in situations such as an emergency or excessive current consumption.
 
 \subsubsection{Battery Charging}
+
+Charging the battery was designed to be a straightforward process while maintaining the safety of the electronic system. Before connecting the charger, the main power switch (kill switch) must be turned off to disconnect the battery from the rest of the system and prevent power from being supplied to the robot's electronics during charging.
+
+To avoid having to disassemble the robot whenever the battery needs to be recharged, a dedicated charging port was integrated into the robot's structure. The charging connection consists of an external male power jack connector and a female connector mounted directly into the robot's structure. This allows the charger to be connected externally, making the battery easier to access and recharge without opening the robot.
+
+\subsubsection{Temperature sensing}
+
+Monitoring the battery temperature is important to prevent overheating, which could potentially damage the battery and pose a safety risk. Excessive temperatures could also affect nearby components and materials, such as the PLA used in the robot's structure.
+
+To address this, a temperature sensor was installed near the battery to continuously monitor its temperature. This allows the system to keep track of the battery's thermal conditions and provides the possibility of detecting excessive temperatures during operation.
+
 \subsubsection{Collector Capacity}
 \subsubsection{Object Detection Electronics}
 \subsubsection{Locomotion}
 \subsubsection{PCB Design}
+
