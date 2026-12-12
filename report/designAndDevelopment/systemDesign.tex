@@ -71,7 +71,9 @@ To monitor how full the debris collector is, an IR sensor\cite{collector_IR} was
 
 The emitter continuously sends an infrared signal towards the receiver. When the collected debris reaches a certain level and interrupts the signal, the receiver detects the change and sends a signal to the microcontroller. This allows the system to notify the user when the debris collector needs to be emptied.
 
-\subsubsection{Object Detection Electronics}
+\subsubsection{Vacumming}
+
+The vacuum system uses a centrifugal blower\cite{blower} powered by a 12$V$ supply to generate the required suction. It is controlled by an L298N\cite{L298N} dual H-bridge motor driver, which regulates the power delivered to the blower through PWM \nomenclature{PWM}{Pulse Width Modulation}. The driver also controls a 5$V$ DC motor\cite{brush}. Since the motor operates at a lower rated voltage than the blower, its PWM duty cycle is limited to reduce the average voltage applied to the motor and prevent overvoltage damage.\subsubsection{Object Detection Electronics}
 As previously explained, the object detection system consists of a servo motor carrying a ToF sensor\cite{ToF} and three limit switches. The servo motor\cite{Servo} is mounted at the front of the robot, extending through the upper base to allow the ToF sensor to scan the surrounding area. Its rotation is limited to 180 degrees, allowing the sensor to measure distances across the front of the robot.
 
 The three limit switches are integrated into the bumpers described in \autoref{subsubsec:Mechanical Bumpers}. These switches detect physical contact with obstacles and provide the controller with the signals required to initiate the corresponding recovery manoeuvre.
@@ -85,3 +87,8 @@ The DRI0044\cite{DRI0044} acts as an interface between the microcontroller and t
 Additionally,  the BMI270 gyroscope\cite{gyroscope} was integrated into the main PCB to measure the robot's rotational movement. It also operates at 3.3 $V$ and communicates with the microcontroller through the PCB. This sensor provides angular velocity measurements that can be used by the control system to monitor the robot's rotation.
 
 \subsubsection{PCB Design}
+The PCB was designed using KiCad, as mentioned in \autoref{sec:Methods and Tools}. It includes a connector to the battery, which is connected through the fuse and the killswitch. From there, the current flows through the current sensing circuit. Afterwards, it is divided into two paths: one leading to the electronic switch and the other to the 12$V$ to 3.3$V$ regulator.
+
+From the electronic switch, the power is distributed to the buck converter and the motors through their respective drivers. The buck converter then supplies power to all the 5$V$ lines.
+
+Regarding the 3.3$V$ line, it supplies the microcontroller, an ESP32-WROOM32 module\cite{ESP}, as well as the other 3.3$V$ components. The PCB includes connections for every ESP32 pin used in the system, as well as connectors for all external electronic components.

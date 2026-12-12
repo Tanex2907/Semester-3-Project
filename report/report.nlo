@@ -13,3 +13,4 @@
 \nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{19}
 \nomenclatureentry{aA@[{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}|nompageref}{20}
 \nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{21}
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{22}
