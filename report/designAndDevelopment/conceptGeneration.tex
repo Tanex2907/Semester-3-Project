@@ -26,3 +26,73 @@ Finally, some robotic vacuum cleaners use a simpler approach based on physical b
 These systems do not actively detect obstacles before contact. 
 Instead, the robot detects a collision through mechanical switches, typically buttons, integrated into the outer structure. 
 Once an obstacle is contacted, the robot changes its direction to avoid remaining blocked.\\
+
+\subsection{Locomotion System}
+
+To figure out how to move the robot around indoor floors, we broke the locomotion system down into smaller sub-functions. \autoref{tab:locomotion_morphology} shows the main options we considered for each part.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{3.3cm}|>{\raggedright\arraybackslash}m{3.6cm}|>{\raggedright\arraybackslash}m{3.6cm}|>{\raggedright\arraybackslash}m{3.6cm}|}
+    \hline
+    \textbf{Sub-function} & \textbf{Option 1} & \textbf{Option 2} & \textbf{Option 3} \\
+    \hline
+    Torque transmission & Direct drive hub & Timing belt and pulley & Spur gearbox train \\
+    \hline
+    Steering mechanism & Differential drive & Tricycle (single steering caster) & Omnidirectional drive \\
+    \hline
+    Wheel configuration & 3-wheel setup (2 driven, 1 caster) & 4-wheel setup (2 driven, 2 casters) & 4-wheel steer \\
+    \hline
+    Drive motors & Brushed DC geared motor & Stepper motor (NEMA 17) & Continuous rotation servo \\
+    \hline
+    Motor drivers & TB6612FNG dual H-bridge & L298N dual H-bridge & DRV8833 dual H-bridge \\
+    \hline
+    Wheel type & Treaded rubber wheels & Smooth silicone wheels & Omni / Mecanum wheels \\
+    \hline
+    Wheel-to-shaft coupling & 3D-printed wheel adapter & Brass hex hub coupler & Set-screw shaft adapter \\
+    \hline
+\end{tabular}
+\caption{Morphological chart of the locomotion subsystem concepts.}
+\label{tab:locomotion_morphology}
+\end{table}
+
+For transferring torque from the motors to the wheels, a direct drive hub connects the motor shaft straight to the wheel to keep the layout simple. A timing belt and pulley or a spur gearbox train lets us offset the motor position and add extra gear reduction if needed.
+
+For steering and wheel layout, differential drive uses two independent drive wheels together with one or two passive casters (a 3-wheel or 4-wheel setup). This allows the robot to spin in place without needing a dedicated steering motor. Another option is a tricycle layout, where a servo turns a single steering wheel, while omnidirectional and 4-wheel steer setups drive all four wheels directly.
+
+For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox and can be speed-controlled using PWM\nomenclature{PWM}{Pulse-Width Modulation}. Stepper motors (like NEMA 17) move in discrete steps without needing external encoders, while continuous rotation servos come with simple built-in drive electronics.
+
+To control the drive motors from the microcontroller, we looked at dual H-bridge drivers. The L298N is a common general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional speed and direction control in a more compact footprint.
+
+For the wheels, treaded rubber wheels give better grip on different floor surfaces, smooth silicone wheels are quieter and collect less hair, and omni or Mecanum wheels use angled rollers to allow sideways movement. To mount the wheels onto the shafts, we considered standard brass hex hubs and set-screw adapters, as well as custom 3D-printed wheel adapters made to match our shaft and wheel dimensions. When connecting a motor shaft to a separate support axle, a flexible shaft coupling can also be used to compensate for small alignment errors.
+
+\subsection{Debris Collection and Vacuuming}
+
+To collect dust and light debris from the floor, the main concept considered is a centrifugal blower connected to an intake channel and a removable dust container. The airflow pulls debris into the bin, which can then be detached manually for emptying.
+
+We also considered ways to detect when the dust container is full. An IR sensor mounted inside the bin can trigger a notification once debris reaches a set height, while other options include an ultrasonic sensor or an optical break-beam sensor placed across the container.
+
+\todo[inline]{Ask Gabriele if he considered other options for sucking.}
+
+\subsection{Chassis and Manufacturing}
+
+The chassis needs to hold all the mechanical and electronic parts together while staying within our size and weight limits. Based on our budget and the equipment available in the workshop, we considered two main manufacturing methods:
+
+\begin{itemize}
+    \item \textbf{3D printing:} Used for the curved outer body and custom holders for internal components, as it was the most budget-friendly way available to produce a curved structure.
+    \item \textbf{Laser-cut acrylic:} Used for the flat baseplate where most of the mounting holes are placed. Laser cutting gives better dimensional accuracy for screw hole patterns and helps avoid the tolerance issues that often happen when 3D printing small holes.
+\end{itemize}
+
+\subsection{Control, Electronics, and User Interface}
+
+The electronics need to handle sensor readings, motor control, power management, and wireless communication. For the main controller, a board with built-in Wi-Fi (such as an ESP32) keeps the hardware simpler than combining a standard microcontroller (like an Arduino) with a separate wireless module. 
+
+For user interaction, the robot is controlled remotely through an app instead of using physical buttons on the body. Power is supplied by a rechargeable battery pack with voltage monitoring so the user can be notified when the battery gets low.
+
+\todo[inline]{interface and control concepts with Lukas.}
+
+\subsection{Navigation Algorithms}
+\label{subsec:navigation_algorithms}
+
+\todo[inline]{Would be nice to know here the algorithms that we considered, or perhaps in 3.4 in Engineering Analysis.}

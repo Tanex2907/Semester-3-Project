@@ -8,3 +8,5 @@
 \nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{17}
 \nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{17}
 \nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{17}
+\nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{18}
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse-Width Modulation\nomeqref {3.0}|nompageref}{18}
