@@ -5,13 +5,25 @@
 \nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {2.0}|nompageref}{10}
 \nomenclatureentry{aPCB@[{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}|nompageref}{12}
 \nomenclatureentry{aNX@[{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}|nompageref}{13}
+<<<<<<< HEAD
 \nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}|nompageref}{17}
 \nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{17}
 \nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{17}
 \nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{17}
 \nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{18}
 \nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse-Width Modulation\nomeqref {3.0}|nompageref}{18}
+=======
+\nomenclatureentry{aWAVE@[{WAVE}]\begingroup What-if Alternative Value Engineering\nomeqref {2.0}|nompageref}{13}
+\nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}|nompageref}{19}
+\nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{19}
+\nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{19}
+\nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{19}
+>>>>>>> bcf420121e0d1247aa72c7df2f2f93993fcd19c8
 \nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{21}
 \nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{21}
 \nomenclatureentry{aA@[{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}|nompageref}{22}
 \nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{23}
+<<<<<<< HEAD
+=======
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{24}
+>>>>>>> bcf420121e0d1247aa72c7df2f2f93993fcd19c8
