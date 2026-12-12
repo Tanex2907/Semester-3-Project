@@ -65,4 +65,17 @@
 \newblock Bmi270.
 \newblock URL: \url{https://docs.rs-online.com/1e1c/A700000009000831.pdf}.
 
+\bibitem{flutter}
+Flutter landing page, 2026.
+\newblock URL: \url{https://flutter.dev/}.
+
+\bibitem{freertos}
+Freertos documentation overview, 2026.
+\newblock URL: \url{https://www.freertos.org/Documentation/00-Overview}.
+
+\bibitem{mqtt}
+{Steve Cope}.
+\newblock Overview of mqtt - protocoll explanation, 2018.
+\newblock URL: \url{http://www.steves-internet-guide.com/mqtt/}.
+
 \end{thebibliography}

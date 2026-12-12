@@ -1,13 +1,18 @@
 \section{System Design}
-Present the overall architecture and the relevant mechanical, 
-electronic, software, control, interface, material, and component design. 
+\todo[inline]{Present the overall architecture and the relevant mechanical, 
+electronic, software, control, interface, material, and component design. }
+
 \subsection{Electronic Design}
 
-The electrical system was designed around a dedicated PCB intended to act as the central connection point for the robot's 3.3 V components.
- This board served as the main interface between the different electronic components, allowing their connections to be organized and centralized.\\
+The electrical system was designed around a dedicated PCB intended to act as the central 
+connection point for the robot's 3.3 V components.
+This board served as the main interface between the different electronic components, 
+allowing their connections to be organized and centralized.
 
-Furthermore, a protection system was designed to reduce the risk of short circuits and prevent damage to the electronic components.
- A dedicated charging port was also incorporated into the design to allow the robot's battery to be recharged.\\
+Furthermore, a protection system was designed to reduce the risk of short circuits and prevent 
+damage to the electronic components.
+A dedicated charging port was also incorporated into the design to allow the robot's battery to be recharged.
+
 \subsubsection{12 to 3.3V Regulation}
 Several components, including the main control electronics on the PCB, required a stable 3.3 $V$ supply. After considering different voltage regulation options, such as a buck converter, we decided to use an LM317T adjustable linear voltage regulator \cite{LM317T}.
 
@@ -85,3 +90,49 @@ The DRI0044\cite{DRI0044} acts as an interface between the microcontroller and t
 Additionally,  the BMI270 gyroscope\cite{gyroscope} was integrated into the main PCB to measure the robot's rotational movement. It also operates at 3.3 $V$ and communicates with the microcontroller through the PCB. This sensor provides angular velocity measurements that can be used by the control system to monitor the robot's rotation.
 
 \subsubsection{PCB Design}
+
+\subsection{Software Design}
+\subsubsection{App Architecture}
+
+For controlling and monitoring the vacuum, it was chosen to develop a mobile application using 
+the \nomenclature{Flutter}{Framework for building cross-platform applications}Flutter. \cite{flutter} 
+This decision was made to ensure compatibility with both iOS and Android platforms, 
+as the team members use devices from both ecosystems.
+This also allowed us to view the state of the robot in a more user-friendly manner than a command line 
+interface would provide.
+
+\subsubsection{Vacuum Architecture}
+
+As was previously mentioned, the ESP32 microcontroller was selected to control the robot's movement, sensors,
+and actuators.
+Since the ESP32 is a dual-core microcontroller, it was decided to use 
+\nomenclature{FreeRTOS}{Real Time Operating System} FreeRTOS \cite{freertos} to manage the different tasks and 
+ensure efficient resource management.
+This also has the benefit of allowing the robot to perform multiple tasks simultaneously, such as moving while 
+monitoring its sensors and communicating with the app.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/VacuumArchitecture.png}
+     \caption{Architecture of the Vacuum Robot}
+    \label{fig:vacuumarchitecture}
+\end{figure}
+
+\subsubsection{Connecting App and Vacuum as a whole System}
+
+To enable communication between the app and the vacuum, a 
+\nomenclature{MQTT}{Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications} 
+MQTT server \cite{mqtt} was implemented to act as a bridge between the two 
+components.
+The server is an MQTT broker, which allows for efficient and reliable message passing between the app and the vacuum.
+The app sends commands to the vacuum through the server, and the vacuum sends status updates back to
+the app through the server.
+The App and the vacuum are merely nodes that communicate through the server, which is the central point of the system.
+For this to work, both the app and the vacuum must be connected to wifi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/NetworkArcitecture.png}
+     \caption{Network Architecture of the system}
+    \label{fig:networkarchitecture}
+\end{figure}

@@ -1,3 +1,143 @@
 \section{Prototype / Implementation}
 Describe manufacturing, software implementation, 
 assembly, integration, and the realised prototype.
+
+
+\subsection{Software Implementation}
+
+The way the Software was tested is by implementing each Task one by one and then testing it in the integrated system.
+This way, we could make sure that each Task was working correctly and that the system as a whole was functioning 
+as expected.
+
+\subsubsection{The central State machine}
+
+The core of our Software Implementation is the FreeRTOS Event State Machine. 
+This state machine is responsible for managing the different states of the robot and 
+ensuring that it operates correctly based on the inputs it receives from various sensors and commands from the server.
+There are 4 core states in the state machine: 
+Fullstop, 
+Forwards, 
+Backwards, and 
+Turning.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/EventLoop.png}
+     \caption{Event Loop and State Machine Architecture of the Vacuum Cleaner}
+    \label{fig:eventloop}
+\end{figure}
+
+These states are designed to handle the robot's movement and operation in a structured manner. 
+The transitions between these states are triggered by specific conditions, such as sensor readings or commands received 
+from the server.
+
+Once the App sends the Start command, the robot transitions from the Fullstop state to the Forwards state.
+In the Forward state, the Vacuum Blower is activated, and the robot begins to move forward.
+Here, the robot continues to move forward while monitoring the ToF sensor for
+the distance between the robot and any obstacles in its path. If the ToF sensor detects an obstacle within a certain range, 
+the robot transitions to the Turning state to avoid a collision.
+In the Turning state, the robot adjusts its direction based on the readings from the Gyro \nomenclature{Gyro}{Gyroscope} 
+sensor and the Limit Switches.
+Once the robot has successfully navigated around the obstacle, it transitions back to the Forwards
+state to continue its operation.
+If the Limit Switches are triggered, indicating that the robot has reached the edge of a surface or an obstacle,
+the robot transitions to the Backwards state to move away from the edge or obstacle.
+After driving backwards for a certain time, the robot transitions to the Turning state to adjust 
+its direction and then back to the Forwards state to continue its operation.
+
+In case the App is sending a cmd to stop the robot, the Vacuum enters the Fullstop state, halting the vacuum blower and stoping
+the locomotion Motors.
+This state is also entered, if the Battery is low or the Robot is stuck, which will both be discussed in further detail.
+
+\subsubsection{Gyroscope Sensor}
+One of the key aspects of our movement system is the Gyroscope sensor, which is used to measure the robot's orientation.
+The Gyroscope is polled every 50ms in order to get the speed in the Z-axis.
+The data is then integrated to get the angular position of the robot. We use this information to turn the robot
+a random degree between 60 and 90 degrees when it is in the TURNING state. 
+This allows the robot to navigate around obstacles and continue its operation without getting stuck.
+The reason we are using a random degree is to make sure that the robot does not get stuck in a loop of turning in 
+the same direction and hitting the same obstacle over and over again.
+
+\subsubsection{ToF Sensor}
+
+Another key component of our system is the ToF sensor. As this is communicating via i2c, it is polled every 50ms to get the
+distance between the robot and any obstacles that are in its path.
+If the distance is less than 15cm, then we enter the TURNING state. This allows us to avoid collisions.
+
+\subsubsection{Current Sensor}
+
+An important aspect of our vacuum is knowing how much battery is remaining. To do this, we are using a current sensor to measure
+how much current is being drawn from the battery at all times. We are integrating this current over time,
+to get the total charge that has been used. 
+This allows us to calculate the remaining battery capacity and relay this information to the server every second.
+This information is then used to display to the user how much battery is remaining and to send a 
+low battery notification when the battery capacity drops below 20\%.
+If the battery capacity drops below 20\%, the robot will transition to the FULLSTOP state and send a 
+low battery notification to the server.
+
+\subsubsection{Temperature Sensor}
+
+We are employing the use of a temperature sensor to monitor the temperature of the battery.
+The temperature much like the other sensor tasks is polled every 500ms.
+If the temperature of the battery exceeds 60 degrees Celsius, the robot will transition to the 
+FULLSTOP state and send a notification to the app, notifying the user that the battery is overheating.
+In addition to this, all motors are shut down with the use of our high side switch, so that there is no risk of anything
+still drawing current from the battery and causing it to overheat further.
+
+\subsubsection{IR Sensor}
+
+The IR Sensor is used in our collector to notify the user when the collector is full. 
+The IR Sensor is polled every 500ms to check if the collector is full.
+If the collector is full, the robot will transition to the FULLSTOP state and send a notification.
+
+\subsubsection{Handling Locomotion}
+
+Handling the Locomotion of the robot is done straight forward. For our tests, we figured out the speed we have to give the
+motors to reach a speed of 0.2 m/s. This speed is then used to drive the robot forward in the FORWARDS state.
+When the robot is in the TURNING state, we use the Gyroscope sensor to determine how much we have to turn the robot.
+The turning task will constantly poll the Gyroscope sensor to get the current angle of the robot and compare it to the target angle.
+Once the robot has reached the target angle, it will transition back to the FORWARDS state.
+The Backwards state works exactly the same way as the Forwards state, except that we are driving the motors 
+in the opposite direction.
+In the turning state, we are driving the motors in opposite directions to turn the robot.
+
+\subsubsection{Handling Connectivity}
+
+For handling the connectivity, the ESP first connects itself to a WIFI Network. As of right now,
+the credentials for that network have to be preprogrammed in.
+Once it is connected to the WIFI Network, it tries to connect to the MQTT Broker.
+If it is unable to connect, it will keep trying until it succeeds.
+The vacuum does not operate without these connections, as every other Task is waiting for these Flags to be set
+before it can receive commands from the server and send data to the server.
+
+To handle the MQTT messages, an MQTT Manager Task is created. This task is responsible for subscribing to the relevant topics and handling incoming messages.
+When a message is received, the MQTT Manager Task processes it and updates the state machine accordingly.
+Every second it sends the most vital data to the server, such as battery capacity, temperature, and sensor readings.
+If a command is incoming, the MQTT Manager Task will process it and update the state machine accordingly.
+
+To make sure that not every app can send commands to the vacuum, the unique mac adress of the esp has to be sent in
+every command. If the mac adress does not match, the command will be ignored.
+
+Once at startup of the app the adress has to be input. If there is no mac adress currently saved no command can be send
+and the user receives a popup to let them know that they have to input the mac adress of the vacuum.
+
+\subsubsection{Setup of our mqtt broker}
+
+For our Server, we are using a custom Server with mosquitto installed.
+All data that is transmitted through this server is TLS encrypted.
+The benefit of hosting our own MQTT broker is, that we can send unlimited amounts of messages
+between different nodes.
+
+\subsubsection{App implementation}
+The app has three pages the user can interact with.
+
+The home page is displaying the start and stop Button to the user and also displays a timer,
+to let the user know for how long the vacuum has been runnigng, as well as crucial data like the battery capacity
+as well as the collector capacity.
+
+The second page is the stats page, where tertiary statistics are displayed.
+There is a division between live data that is coming from the vacuum itself and Historical data that we are tracking
+for each user. Historical data includes the total runtime of the vacuum as well as the amount of times the robot has been started
+or not.
+
+The last page is the Settings page, where the Vacuum-ID can be set and the historical data can be reset.

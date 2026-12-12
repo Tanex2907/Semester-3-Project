@@ -1,0 +1,14 @@
+This is makeindex, version 2.17 [TeX Live 2025] (kpathsea + Thai support).
+Scanning style file f:/texlive/2025/texmf-dist/makeindex/nomencl/nomencl.ist........
+** Input style error (file = f:/texlive/2025/texmf-dist/makeindex/nomencl/nomencl.ist, line = 36):
+   -- Unknown specifier lethead_prefix.
+** Input style error (file = f:/texlive/2025/texmf-dist/makeindex/nomencl/nomencl.ist, line = 37):
+   -- Unknown specifier lethead_suffix.
+** Input style error (file = f:/texlive/2025/texmf-dist/makeindex/nomencl/nomencl.ist, line = 38):
+   -- Unknown specifier lethead_flag.
+....done (12 attributes redefined, 3 ignored).
+Scanning input file report.nlo....done (19 entries accepted, 0 rejected).
+Sorting entries....done (76 comparisons).
+Generating output file report.nls....done (23 lines written, 0 warnings).
+Output written in report.nls.
+Transcript written in report.ilg.
