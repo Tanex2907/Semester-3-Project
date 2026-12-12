@@ -5,8 +5,8 @@
   \item [{$USD$}]\begingroup  United States Dollar\nomeqref {1.0}\nompageref{2}
   \item [{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}\nompageref{20}
   \item [{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}\nompageref{20}
-  \item [{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}\nompageref{22}
-  \item [{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}\nompageref{22}
+  \item [{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}\nompageref{23}
+  \item [{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}\nompageref{23}
   \item [{GND}]\begingroup Ground\nomeqref {3.0}\nompageref{19}
   \item [{GPIO}]\begingroup General-Purpose Input/Output\nomeqref {2.0}\nompageref{10}
   \item [{Gyro}]\begingroup Gyroscope\nomeqref {3.2}\nompageref{25}
@@ -16,6 +16,7 @@
   \item [{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}\nompageref{23}
   \item [{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}\nompageref{13}
   \item [{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}\nompageref{12}
+  \item [{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}\nompageref{21}
   \item [{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}\nompageref{17}
   \item [{ToF}]\begingroup Time of Flight\nomeqref {2.0}\nompageref{10}
   \item [{ToF}]\begingroup Time of Flight\nomeqref {3.0}\nompageref{17}

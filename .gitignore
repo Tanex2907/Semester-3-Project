@@ -61,3 +61,11 @@ report/report.toc
 iterations/iterations.aux
 iterations/iterations.log
 Robot/include/api/secrets.h
+
+report/report.aux
+report/report.bbl
+report/report.fdb_latexmk
+report/report.fls
+report/report.ilg
+report/report.fdb_latexmk
+report/report.ilg
