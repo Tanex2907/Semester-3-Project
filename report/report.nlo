@@ -13,7 +13,8 @@
 \nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{19}
 \nomenclatureentry{aA@[{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}|nompageref}{20}
 \nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{20}
-\nomenclatureentry{aFlutter@[{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}|nompageref}{22}
-\nomenclatureentry{aFreeRTOS@[{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}|nompageref}{22}
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{21}
+\nomenclatureentry{aFlutter@[{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}|nompageref}{23}
+\nomenclatureentry{aFreeRTOS@[{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}|nompageref}{23}
 \nomenclatureentry{aMQTT@[{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}|nompageref}{23}
 \nomenclatureentry{aGyro@[{Gyro}]\begingroup Gyroscope\nomeqref {3.2}|nompageref}{25}
