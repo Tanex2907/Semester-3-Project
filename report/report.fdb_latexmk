@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex report"] 1797019432.05017 "report.aux" "report.bbl" "report" 1797019587.07676 0
-  "./refs/refs.bib" 1797008582 1427 5599a2875f158f54f79a1e80f3ba5d73 ""
+["bibtex report"] 1797071536.87484 "report.aux" "report.bbl" "report" 1797071540.3819 0
+  "./refs/refs.bib" 1797071503 2645 7099dc3ce62e20cb787f2b242574b616 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/urlbst/unsrturl.bst" 1780226773 30912 2cfc330ae0a68bbf7dc64e1666bbb15c ""
-  "report.aux" 1797019585 14054 989f18eadd13f127ac0a546c980f6305 "pdflatex"
+  "report.aux" 1797071539 14423 597c6ab05bba9c3475fbbf8b0def2feb "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1797019584.15273 "c:/Users/bpoqa/OneDrive - Syddansk Universitet/Dokumenter/Clase/SDU/3ºSemester/SPRO 3/Semester-3-Project/report/report.tex" "report.pdf" "report" 1797019587.07757 0
+["pdflatex"] 1797071537.34482 "c:/Users/bpoqa/OneDrive - Syddansk Universitet/Dokumenter/Clase/SDU/3ºSemester/SPRO 3/Semester-3-Project/report/report.tex" "report.pdf" "report" 1797071540.38267 0
   "ai/aiUseDeclaration.tex" 1795433184 228 aa236e04e771a9b6d24a92139e711f2a ""
   "c:/Users/bpoqa/OneDrive - Syddansk Universitet/Dokumenter/Clase/SDU/3ºSemester/SPRO 3/Semester-3-Project/report/report.tex" 1797002112 2413 52be24bae2acc2149793b69f9c73b131 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1780222844 2900 1537cc8184ad1792082cd229ecc269f4 ""
@@ -223,7 +223,7 @@
   "designAndDevelopment/engineeringAnalysis.tex" 1797019160 855 98cb3866075d508cb6b19de2c320c8e6 ""
   "designAndDevelopment/evaluation.tex" 1796984812 1426 bf0658b30854a210a009ff0648fe3a3e ""
   "designAndDevelopment/prototype.tex" 1796826126 139 04b277224840e8a20f0327409c37088f ""
-  "designAndDevelopment/systemDesign.tex" 1797019156 6925 06d8158c32736e952a96f97b80e48351 ""
+  "designAndDevelopment/systemDesign.tex" 1797071537 9250 310b5d102f9ab240c7b858005bd4d7f6 ""
   "images/lm317-circuit.png" 1797005963 12556 54d9c562f5992813d757cc5c332d9d7c ""
   "images/market_analysis_1.png" 1795801585 158732 a44e460f4b519cdbb879f1c77481fc5f ""
   "images/market_analysis_2.png" 1795803429 46843 195ce8533005f3886efbf054c7f3f77e ""
@@ -237,14 +237,14 @@
   "methodology/methodsTools.tex" 1797019581 1697 711a5657a6eb9d3d0102dbed50b16e8d ""
   "methodology/validationstrategy.tex" 1795433184 187 70348b89c09b063a79dae61c20d4cbac ""
   "pythontex-files-report/report.pytxmcr" 0 -1 0 ""
-  "report.aux" 1797019585 14054 989f18eadd13f127ac0a546c980f6305 "pdflatex"
-  "report.bbl" 1797019432 1250 4e793f5834e6bb8eeb2eb0f539655f81 "bibtex report"
-  "report.lof" 1797019585 538 86afd55dae5f103362075d80e585d3c1 "pdflatex"
-  "report.lot" 1797019585 991 82533fd7ce14c132c0ac9b2eae745a60 "pdflatex"
+  "report.aux" 1797071539 14423 597c6ab05bba9c3475fbbf8b0def2feb "pdflatex"
+  "report.bbl" 1797071537 2294 05135240b203efaf885bd50cee80d3ee "bibtex report"
+  "report.lof" 1797071539 538 86afd55dae5f103362075d80e585d3c1 "pdflatex"
+  "report.lot" 1797071539 991 82533fd7ce14c132c0ac9b2eae745a60 "pdflatex"
   "report.nls" 1796741549 539 38d2ee15452267b948a7adeb1b5e2206 ""
-  "report.out" 1797019585 7232 3abc7af9fb367f9c5c3e7890c96b2174 "pdflatex"
+  "report.out" 1797071539 7232 3abc7af9fb367f9c5c3e7890c96b2174 "pdflatex"
   "report.tex" 1797002112 2413 52be24bae2acc2149793b69f9c73b131 ""
-  "report.toc" 1797019585 4924 7c252a3b84ff28574097f619ee96b26b "pdflatex"
+  "report.toc" 1797071539 4936 4ccdaf2f9365a94c9e781025403470ba "pdflatex"
   "results/discussion.tex" 1795433184 212 9e19545c2e38abf8605ff6221adb04aa ""
   "results/experimentalSetup.tex" 1795433184 141 484e4174ac9ac0a922dda12a069e0a03 ""
   "results/requirementVerification.tex" 1795433184 327 d1a71ced1affb792b599da85f14bf5ee ""

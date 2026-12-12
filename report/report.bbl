@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{market_analysis_1}
 {Vidit Gite}.
@@ -24,5 +24,45 @@
 {Ardustore}.
 \newblock Dc-dc auto buck boost converter 2.5v-15v to 5v, 2026.
 \newblock URL: \url{https://ardustore.dk/produkt/dc-dc-auto-buck-boost-converter-2-5v-15v-to-5v}.
+
+\bibitem{TSC214}
+{ST Semiconductors}.
+\newblock Tsc214ict.
+\newblock URL: \url{https://www.farnell.com/datasheets/3214805.pdf}.
+
+\bibitem{LM35}
+{Texas Instruments}.
+\newblock Lm35.
+\newblock URL: \url{https://docs.rs-online.com/abdd/A700000006857169.pdf}.
+
+\bibitem{collector_IR}
+{OPTEK Technology Inc.}
+\newblock Opb100z.
+\newblock URL: \url{https://docs.rs-online.com/fbd3/0900766b813ff051.pdf}.
+
+\bibitem{ToF}
+{Ardustore}.
+\newblock Vl53l1x.
+\newblock URL: \url{https://ardustore.dk/produkt/vl53l1x-laser-tof-afstands-module}.
+
+\bibitem{Servo}
+{DFROBOT}.
+\newblock Ser0043.
+\newblock URL: \url{https://www.farnell.com/datasheets/4020685.pdf}.
+
+\bibitem{locomotion_motors}
+{Nidec Components}.
+\newblock Hg16-120-ab-00.
+\newblock URL: \url{https://www.farnell.com/datasheets/4384353.pdf}.
+
+\bibitem{DRI0044}
+{DFROBOT}.
+\newblock Dri0044.
+\newblock URL: \url{https://www.farnell.com/datasheets/3708802.pdf}.
+
+\bibitem{gyroscope}
+{MIKROELEKTRONIKA}.
+\newblock Bmi270.
+\newblock URL: \url{https://docs.rs-online.com/1e1c/A700000009000831.pdf}.
 
 \end{thebibliography}

@@ -9,7 +9,7 @@ The electrical system was designed around a dedicated PCB intended to act as the
 Furthermore, a protection system was designed to reduce the risk of short circuits and prevent damage to the electronic components.
  A dedicated charging port was also incorporated into the design to allow the robot's battery to be recharged.\\
 \subsubsection{12 to 3.3V Regulation}
-Several components, including the main control electronics on the PCB, required a stable 3.3 V supply. After considering different voltage regulation options, such as a buck converter, we decided to use an LM317T adjustable linear voltage regulator \cite{LM317T}.
+Several components, including the main control electronics on the PCB, required a stable 3.3 $V$ supply. After considering different voltage regulation options, such as a buck converter, we decided to use an LM317T adjustable linear voltage regulator \cite{LM317T}.
 
 The main reasons for this choice were component availability and cost. Since the LM317T was already available in the laboratory, it allowed us to test the voltage regulation circuit at an early stage, before integrating it into the PCB. Furthermore, its low unit cost made it a suitable option for the project, particularly when purchased in larger quantities.
 
@@ -37,7 +37,7 @@ Finally, the voltage regulation circuit was integrated directly into the PCB, do
 \end{figure}
 
 \subsubsection{12 to 5V Regulation}
-Some of the electronic components required a 5 V supply instead of 3.3 V. For these components, we selected a buck converter \cite{buck_converter}. This solution was chosen due to its compact size and its ability to provide an output current of up to 0.6$A$\nomenclature{A}{Ampere, unit from SI for current}, which was considered sufficient for the expected power consumption of the 5 V components.
+Some of the electronic components required a 5 $V$ supply instead of 3.3 $V$. For these components, we selected a buck converter \cite{buck_converter}. This solution was chosen due to its compact size and its ability to provide an output current of up to 0.6$A$\nomenclature{A}{Ampere, unit from SI for current}, which was considered sufficient for the expected power consumption of the 5 $V$ components.
 
 Unlike the LM317T voltage regulator, the buck converter was not integrated into the main PCB. This decision was made to minimise potential electromagnetic interference caused by the switching operation and inductive components of the converter, which could affect nearby electronic circuits.
 
@@ -49,9 +49,9 @@ The first stage is a mechanical power switch that allows the battery to be conne
 
 The second stage consists of a 3.1$A$ fuse. Its purpose is to interrupt the power supply if the current exceeds its rated limit, protecting the electronic components and wiring against excessive current.
 
-The third stage is a current-sensing circuit. It consists of a current sensor that measures the voltage difference across a shunt resistor connected in series with the load. Since the resistance of the shunt is very small, the resulting voltage drop is also small. The current sensor amplifies this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} pin of the microcontroller. This allows the software to monitor the current flowing through the system. Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the quality of the measured signal.
+The third stage is a current-sensing circuit. It consists of a current sensor called TSC214OICT\cite{TSC214} that measures the voltage difference across a shunt resistor connected in series with the load. Since the resistance of the shunt is very small, the resulting voltage drop is also small. The current sensor amplifies this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} pin of the microcontroller. This allows the software to monitor the current flowing through the system. Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the quality of the measured signal.
 
-Finally, the fourth stage is an electronic switch controlled by the microcontroller. This allows the power supply to the motors and other non-3.3 V loads to be disconnected while keeping the 3.3 V electronics powered. By monitoring the system and applying predefined conditions in the software, the microcontroller can activate this switch to stop the motors in situations such as an emergency or excessive current consumption.
+Finally, the fourth stage is an electronic switch controlled by the microcontroller. This allows the power supply to the motors and other non-3.3 $V$ loads to be disconnected while keeping the 3.3 $V$ electronics powered. By monitoring the system and applying predefined conditions in the software, the microcontroller can activate this switch to stop the motors in situations such as an emergency or excessive current consumption.
 
 \subsubsection{Battery Charging}
 
@@ -63,10 +63,25 @@ To avoid having to disassemble the robot whenever the battery needs to be rechar
 
 Monitoring the battery temperature is important to prevent overheating, which could potentially damage the battery and pose a safety risk. Excessive temperatures could also affect nearby components and materials, such as the PLA used in the robot's structure.
 
-To address this, a temperature sensor was installed near the battery to continuously monitor its temperature. This allows the system to keep track of the battery's thermal conditions and provides the possibility of detecting excessive temperatures during operation.
+To address this, a temperature sensor\cite{LM35}was installed near the battery to continuously monitor its temperature. This allows the system to keep track of the battery's thermal conditions and provides the possibility of detecting excessive temperatures during operation.
 
 \subsubsection{Collector Capacity}
-\subsubsection{Object Detection Electronics}
-\subsubsection{Locomotion}
-\subsubsection{PCB Design}
 
+To monitor how full the debris collector is, an IR sensor\cite{collector_IR} was installed inside the container. The sensor consists of an emitter positioned on one side of the collector and a receiver mounted on the opposite side.
+
+The emitter continuously sends an infrared signal towards the receiver. When the collected debris reaches a certain level and interrupts the signal, the receiver detects the change and sends a signal to the microcontroller. This allows the system to notify the user when the debris collector needs to be emptied.
+
+\subsubsection{Object Detection Electronics}
+As previously explained, the object detection system consists of a servo motor carrying a ToF sensor\cite{ToF} and three limit switches. The servo motor\cite{Servo} is mounted at the front of the robot, extending through the upper base to allow the ToF sensor to scan the surrounding area. Its rotation is limited to 180 degrees, allowing the sensor to measure distances across the front of the robot.
+
+The three limit switches are integrated into the bumpers described in \autoref{subsubsec:Mechanical Bumpers}. These switches detect physical contact with obstacles and provide the controller with the signals required to initiate the corresponding recovery manoeuvre.
+
+\subsubsection{Locomotion Electronics}
+
+The robot requires motors to move around its environment. For this purpose, two DC motors were selected. They model is the HG16-120-AB-00\cite{locomotion_motors}, each connected to one of the driving wheels. Both motors are connected to the main PCB and controlled by a motor driver integrated into the board.
+
+The DRI0044\cite{DRI0044} acts as an interface between the microcontroller and the motors. Its control logic operates at 3.3 $V$, making it compatible with the ESP32, while the motors are powered by the robot's 12 $V$ supply. The driver allows the two motors to be controlled independently and supports a motor supply voltage of 12 $V$ and an output current of up to 1.2 $A$.
+
+Additionally,  the BMI270 gyroscope\cite{gyroscope} was integrated into the main PCB to measure the robot's rotational movement. It also operates at 3.3 $V$ and communicates with the microcontroller through the PCB. This sensor provides angular velocity measurements that can be used by the control system to monitor the robot's rotation.
+
+\subsubsection{PCB Design}
