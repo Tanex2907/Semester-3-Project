@@ -3,17 +3,17 @@ Present the concepts or technical approaches considered.
 \subsection{Obstacle detection}
 
 There are several approaches to obstacle detection and avoidance in robotic vacuum cleaners.
- Through our market research, we found that many modern models use \nomenclature{SLAM}{Simultaneous Localisation and Mapping} SLAM.
+ Through our market research, we found that many modern models use \nomenclature{$SLAM$}{Simultaneous Localisation and Mapping} SLAM.
   This technique allows a robot to build a map of its surroundings while simultaneously determining its position within that environment. 
   By continuously gathering information from its sensors, the robot can update this map and identify changes or obstacles in its surroundings.\\
 
 Several sensing technologies can be used to provide the information required for this process.\\
 
-One common approach is LiDAR\nomenclature{LiDAR}{Light Detection and Ranging}. 
+One common approach is LiDAR\nomenclature{$LiDAR$}{Light Detection and Ranging}. 
 This technology emits laser beams and measures the time they take to return after reflecting off surrounding objects. 
 By performing measurements in multiple directions, the sensor can determine distances and create a representation of the surrounding environment.\\
 
-Another approach uses IR\nomenclature{IR}{Infrared} sensors, including ToF\nomenclature{ToF}{Time of Flight} sensors. 
+Another approach uses IR\nomenclature{$IR$}{Infrared} sensors, including ToF\nomenclature{$ToF$}{Time of Flight} sensors. 
 These measure distance by emitting infrared light and calculating the time required for the reflected light to return. 
 Unlike scanning LiDAR systems, which can measure distances across multiple directions, a typical ToF sensor measures distance within a limited field of view. 
 However, it can also be mounted on a rotating mechanism to scan different directions.\\
@@ -61,7 +61,7 @@ For transferring torque from the motors to the wheels, a direct drive hub connec
 
 For steering and wheel layout, differential drive uses two independent drive wheels together with one or two passive casters (a 3-wheel or 4-wheel setup). This allows the robot to spin in place without needing a dedicated steering motor. Another option is a tricycle layout, where a servo turns a single steering wheel, while omnidirectional and 4-wheel steer setups drive all four wheels directly.
 
-For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox and can be speed-controlled using PWM\nomenclature{PWM}{Pulse-Width Modulation}. Stepper motors (like NEMA 17) move in discrete steps without needing external encoders, while continuous rotation servos come with simple built-in drive electronics.
+For the drive motors, brushed DC\nomenclature{$DC$}{Direct Current} geared motors include an internal gearbox and can be speed-controlled using PWM\nomenclature{PWM}{Pulse-Width Modulation}. Stepper motors (like NEMA 17) move in discrete steps without needing external encoders, while continuous rotation servos come with simple built-in drive electronics.
 
 To control the drive motors from the microcontroller, we looked at dual H-bridge drivers. The L298N is a common general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional speed and direction control in a more compact footprint.
 
