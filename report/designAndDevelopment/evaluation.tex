@@ -26,7 +26,14 @@ To make sure the final prototype meets our requirements within the 2000~DKK budg
 \subsection{Object Detection}
 As shown in \autoref{tab:concept_selection}, a ToF sensor was selected for obstacle detection. This decision was mainly based on the cost of the components and the complexity involved in implementing the different sensing technologies.
 
-Nevertheless, we decided not to implement a SLAM-based navigation system. During our research, we concluded that developing such a system would require a considerable amount of time and effort, which exceeded the scope of our project. Instead, we opted for a simpler approach based on movement algorithms that use the ToF sensor readings together with a physical bumper system to guide the robot. These algorithms and the selection of the final approach are explained in \todo{Add reference to the explanation of the algorithms and the choice of the final one}.
+Nevertheless, we decided not to implement a SLAM-based navigation system. 
+During our research, we concluded that developing such a system would require a considerable amount of time and effort, 
+which exceeded the scope of our project. 
+Instead, we opted for a simpler approach based on the Boustrophedon Sweep algorithm that used the ToF sensor readings, 
+along with a physical bumper system that acted as a failsafe way to react to obstacles in case the ToF sensor missed them or was not in an angle to detect them.
+This setup was chosen because it allowed us to fall back on the "random angle algorithm", 
+in case the Sweep algorithm wasn't working as expected, wasn't ready on time or if some components had to be cut.
+
 
 \subsection{Locomotion System}
 For steering and wheel layout, we selected a 3-wheel differential drive setup with two driven wheels and a passive metal ball caster. Compared to an omnidirectional or 4-wheel steer design, differential drive only needs two motors, which saves both budget and space inside the chassis while still letting the robot spin in place around obstacles. A tricycle setup was ruled out because it needs an extra steering servo and cannot turn on the spot as easily.
