@@ -61,7 +61,7 @@ For transferring torque from the motors to the wheels, a direct drive hub connec
 
 For steering and wheel layout, differential drive uses two independent drive wheels together with one or two passive casters (a 3-wheel or 4-wheel setup). This allows the robot to spin in place without needing a dedicated steering motor. Another option is a tricycle layout, where a servo turns a single steering wheel, while omnidirectional and 4-wheel steer setups drive all four wheels directly.
 
-For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox and can be speed-controlled using PWM\nomenclature{PWM}{Pulse-Width Modulation}. Stepper motors (like NEMA 17) move in discrete steps without needing external encoders, while continuous rotation servos come with simple built-in drive electronics.
+For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox and can be speed-controlled using PWM. Stepper motors (like NEMA 17) move in discrete steps without needing external encoders, while continuous rotation servos come with simple built-in drive electronics.
 
 To control the drive motors from the microcontroller, we looked at dual H-bridge drivers. The L298N is a common general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional speed and direction control in a more compact footprint.
 
