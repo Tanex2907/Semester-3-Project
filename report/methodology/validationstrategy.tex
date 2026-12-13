@@ -1,4 +1,114 @@
 \section{Verification and Validation Strategy}
-Define how the proposed solution or investigation 
-will be evaluated against the requirements, specifications, 
-and problem formulation. 
+
+To verify that the requirements we set for the project were met, we designed a series of experiments to test the project with.
+These tests were realized once the parts or functions they would test were integrated into the robot.
+This section will describe the setup for the experiments while in the next section the data collected from the experiments will be explained in more detail.
+
+\textit{\textbf{R.1 Autonomous Driving}}
+
+Requirement: The robot should travel autonomously for more than 10 minutes.
+
+Procedure: The robot is placed in a designated area. The start button is pressed at the same time as a timer.
+For ten minutes the robot should run on its own with no intervention. Any stops or interventions in this time must be noted.
+If the robot completes three runs successfully the requirement is met.
+
+\textit{\textbf{R.2 Response to Obstacles}}
+
+Requirement: The vehicle needs to recognize a 10 x 10 cm obstacle or smaller and change its path.
+
+Procedure: A 2m flat path is prepared for the robot, an obstacle is placed on one end and the robot on the other one.
+If the robot recognizes the obstacle and changes its path, the run is successful. 
+8 out of 10 runs must be successful for the requirement.
+
+\textit{\textbf{R.3 Speed Criteria}}
+
+Requirement: The robot must accomplish a minimum speed of 0.2 m/s.
+
+Procedure: Using the internal measurements, the speed of the robot is recorded over a 2m track. 
+A timer also counts the time the robot took to traverse the 2m track. The test is successful if the average speed is above 0.2m/s 
+and if at no point did the internal measurements record a speed under 0.2m/s.
+
+\textit{\textbf{R.4 Cleaning Effectiveness}}
+
+Requirement: The robot must clean 30\% in mass of the debris it passes over.
+
+Procedure: 50 grams of rice are measured and placed along a 1m track with the width of the ramp underneath the robot. 
+The robot is set to pass over the track and collect the rice. After the run the rice inside the collector is weighted.
+The weight must be greater than 30\% of the initial weight in 5 tests for success.
+
+\textit{\textbf{R.5 Traversability}}
+
+Requirement: The vehicle should have a height smaller than 15 cm.
+
+Procedure: Identify the highest point in the vehicle and record its value. Do the same for two other high points. The values must be smaller than 15.
+
+\textit{\textbf{R.6 Course Technology}}
+
+Requirement: The robot must have at least two analog sensors, one analog filter, and one custom PCB. 
+
+Procedure: By inspection.
+
+\textit{\textbf{R.7 Area Coverage}}
+
+Requirement: The robot must clean more than 70\% of the surface of the chosen cleaning area.
+
+Procedure: A 2 x 2m cage is prepared for the robot to traverse in. The floor of that room is divided into small squares with tape,
+the squares should have a side length of one third of the robot's diameter. A recording device is held above the room. 
+The robot is set to operate for five minutes and the experiment is run three times. The videos are then reviewed and the squares that the robot visited are counted.
+If on the three tests the robot passes through 70\% of the room the requirement is ment.
+
+\textit{\textbf{R.8 Collector Accessibility}}
+
+Requirement: The user should be able to detach the collector in less than 30 seconds. 
+
+Procedure: The collector is prepared in the robot. A test user is told to detach the collector from the robot without further instructions.
+A timer is set to start when the test user begins their attempt, and it is stopped once the user finishes.
+The test is run three times and in all three the time that it took the user must be smaller than 30 seconds.
+
+\textit{\textbf{R.9 Notifying Collector Maintenance}}
+
+Requirement: When the collector reaches 90\% capacity, the robot should notify the user after 10 seconds.
+
+Procedure: Measure the weight of the full capacity of the collector in rice. 
+Connect the robot to the app that controls it. Slowly fill the robot with 90\% of the weight previously measured. 
+A timer is started, the app must receive a notification after 10 seconds have passed and at maximum under 20 seconds.
+This must happen in three tests for a successful requirement.
+
+\textit{\textbf{R.10 Notifying Vehicle Assistance}}
+
+Requirement: When stuck for 10 seconds the robot should notify the user and stop trying to move.
+
+Procedure: The robot is placed on top of a box such that its wheels cannot touch the ground.
+Through a connection to the server, the robot is set to its "forwards" driving state, its "backwards" driving state and finally the "turning" state.
+In each of those three states the robot must recognize that it is not moving, by using the gyroscope when turning or the ToF sensor when going forwards or backwards.
+If the robot notifies the server those three times the requirement is then met.
+
+\textit{\textbf{R.11 Noise Limitation}}
+
+Requirement: The robot must operate under 60 dB.
+
+Procedure: The robot is set in a quiet room, the noise level of the room is recorded and noted. 
+At 1m from the robot a sound recording device is set, and the robot is placed on a box that helps the wheels not touch the ground.
+All the motors in the robot are turned on, and the noise level is recorded, it must not exceed 60 dB. 
+This procedure is repeated at two other points in the 1m radius.
+
+\textit{\textbf{R.12 Transportability}}
+
+Requirement: The robot should not surpass 2.5 kg of weight.
+
+Procedure: The entire assembly is placed on a scale and its weight is measured, it must be less than 2.5 k.g.
+
+\textit{\textbf{R.13 Remote Activation}}
+
+Requirement: The user should be able to start and stop the autonomous vacuum via an App.
+
+Procedure: The robot is first connected to the app. The robot must be started and stopped through the app 20 times. 
+If it succeeds in 90\%of the attempts, the requirement is met.
+
+\textit{\textbf{R.14 Battery Indication}}
+
+Requirement: The vacuum should notify to the user that the battery capacity has reached 20\% ±5\%. 
+
+Procedure: The vacuum is started and left to run and the battery voltage and capacity should be logged at regular intervals.
+When the robot sends the low battery signal to the user the battery voltage at that instance should be noted and compared to the 20\% point in the battery discharge curve.
+The test is passed if the signal was given from 15\% to 25\% battery capacity.

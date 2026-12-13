@@ -4,6 +4,8 @@ component selection, control analysis, and uncertainty analysis that
 support the design.}
 
 \subsection{Power Analysis}
+
+\subsubsection{Voltage Regulation}
 The output voltage of the LM317T is determined by the following equation:
 
 \begin{equation}
@@ -17,4 +19,113 @@ V_{\text{out}} \approx 1.25\left(1+\frac{390}{240}\right)
 \approx 3.28,\text{V}
 \end{equation}
 
+This provides an output voltage close to the required 3.3 $V$.
+
+\subsubsection{Battery Analysis}
+The selected battery for the vacuum robot is the RS PRO 144-9413 lithium-ion rechargeable battery pack \cite{RSbattery}. It consists of three lithium-ion cells connected in series (3S1P), providing a nominal voltage of 11.1 $V$ and a capacity of 2.6 $Ah$. The battery was selected considering the electrical requirements of the robot, as well as the available space and maximum weight allowed by the structure.
+\paragraph{Power and Energy Requirements}
+
+The robot is designed to operate with a nominal supply voltage of 12 $V$. Based on the estimated current consumption of the different electronic components and motors, the average current consumption is approximately 1 $A$, while the maximum current consumption is estimated to reach 2.5 $A$ under worst-case conditions.
+
+The selected battery has a nominal voltage of 11.1 $V$ and a capacity of 2.6 $Ah$. Its nominal energy capacity can therefore be calculated as:
+
+\begin{equation}
+    E=V\cdot C
+\end{equation}
+
+\begin{equation}
+    E=11.1\cdot 2.6=28.86 Wh
+\end{equation}
+
+The estimated energy required for the robot to operate for 10–20 minutes is between 2 and 4 $Wh$. Consequently, the battery provides considerably more energy than the minimum required.
+
+The theoretical operating time can also be estimated using the battery capacity and the average current consumption:
+
+\begin{equation}
+    t=\frac{C}{I_{avg}}
+=\frac{2.6}{1.0}=2.6h
+\end{equation}
+
+This corresponds to approximately 156 minutes of operation. Although the actual operating time will be lower due to conversion losses, variations in current consumption and the battery's usable capacity, the result indicates that the selected battery has sufficient capacity for the required operating time.
+
+For the required operating period, the estimated energy consumption is:
+
+\begin{equation}
+    E_{10min}=11.1\cdot 1\cdot\frac{10}{60}=1.85 Wh
+\end{equation}
+
+\begin{equation}
+    E_{20min}=11.1\cdot 1\cdot\frac{20}{60}=3.7Wh
+\end{equation}
+
+Therefore, the battery has sufficient energy capacity to meet the operating requirements.
+
+\paragraph{Current and discharge rate}
+An important requirement for the battery is that it must be capable of supplying the maximum current demanded by the robot without exceeding a discharge rate of 1$C$.
+
+The maximum estimated current consumption is 2.5 $A$, while the battery has a capacity of 2.6 $Ah$. The corresponding discharge rate is:
+
+\begin{equation}
+    C_{rate}=\frac{I_{max}}{C_{battery}}
+\end{equation}
+
+\begin{equation}
+    C_{rate}=\frac{2.5}{2.6}=0.96C
+\end{equation}
+
+This value is below the maximum permitted discharge rate of 1$C$. The battery datasheet also specifies a continuous output discharge current of 4 $A$, which is higher than the estimated maximum current consumption. Therefore, the battery is capable of supplying the required current without exceeding its specified discharge limits.
+
+\paragraph{Physical constraints}
+The physical dimensions and weight of the battery are also suitable for the robot. The selected battery measures 55 · 69 · 23 $mm$ and weighs approximately 144 $g$.
+
+The maximum available space for the battery is inside the 300 $mm$ diameter robot, with a maximum permitted weight of 2.5$kg$. Therefore, the battery fits within the available space and remains well below the weight limitation.
+
+\paragraph{Voltage Compatibility}
+
+Although the battery has sufficient energy capacity and can supply the required current, its nominal voltage of 11.1 $V$ differs slightly from the original 12 $V$ system requirement. Its maximum charging voltage is 12.75 $V$, while its specified discharge cut-off voltage is 9 $V$.
+
+This means that the voltage supplied to the system will vary depending on the state of charge of the battery. Therefore, the operating voltage range of the motors and other electronic components must be considered to ensure that they can operate correctly throughout the battery's discharge cycle.
+
+In particular, the centrifugal blower and drive motors must be able to operate with the voltage variation without compromising the performance of the robot.
+
+\paragraph{Safety considerations}
+
+The selected battery includes an integrated protection circuit that provides protection against overcharging and over-discharging. 
+
+Furthermore, the charging process must follow the manufacturer's specifications. The battery requires a constant-current/constant-voltage (CC/CV) charging method, with a maximum charging voltage of 12.6 $V$. The specified standard charging current is 0.5$C$, corresponding to 1.3 $A$. Nevertheless we are using only 12 $V$ and 1 $A$ as a precaution.
+
+\todo{If needed to cut this can be}In addition to the integrated protection circuit, the robot includes a main disconnect switch and a fuse to isolate the battery and protect the electrical system. A current sensor and a temperature sensor are also implemented to monitor the battery during operation and help identify potentially unsafe conditions.
 This provides an output voltage close to the required 3.3 V.
+
+\subsection{Motor Speed and Torque Analysis}
+\label{subsec:motor_torque}
+
+To check that the drive motors can move the robot at the target speed, we calculated the minimum wheel speed and torque using our design limits: a maximum mass of $M_{\mathrm{tot}} = 2.5$~kg ($R_{12}$), 60~mm diameter wheels ($r = 0.03$~m), and a driving speed of $v_c = 0.2$~m/s.
+
+\subsubsection{Required Wheel Speed}
+From the wheel radius, the required angular velocity $\omega$ is:
+\begin{equation}
+    \omega = \frac{v_c}{r} = \frac{0.2}{0.03} \approx 6.67~\mathrm{rad/s}
+\end{equation}
+Converting this to RPM to compare with motor datasheets:
+\begin{equation}
+    \mathrm{RPM} = \frac{v_c \cdot 60}{2\pi r} = \frac{0.2 \cdot 60}{2\pi \cdot 0.03} \approx 63.7~\mathrm{RPM}
+\end{equation}
+Each motor needs to spin at least 63.7~RPM under load.
+
+\subsubsection{Required Motor Torque}
+To estimate the torque, we modeled the 3-wheel robot with the weight split equally across the three contact points. This gives a normal force on the caster of $F_R = \frac{M_{\mathrm{tot}} g}{3}$ and a center of mass at $L_g = \frac{L}{3}$ from the drive axle. Taking the sum of moments around the wheel-ground contact point gives:
+\begin{equation}
+    2T + L_g M_{\mathrm{tot}} g - L F_R = M_{\mathrm{tot}} a r
+\end{equation}
+where $T$ is the torque per motor and $a$ is the linear acceleration. Plugging in $F_R = \frac{M_{\mathrm{tot}} g}{3}$ and $L_g = \frac{L}{3}$ cancels out the gravity and caster terms, leaving:
+\begin{equation}
+    T = \frac{M_{\mathrm{tot}} r}{2} a
+\end{equation}
+Assuming the robot accelerates from 0 to $0.2$~m/s in 1~s ($a = 0.2~\mathrm{m/s}^2$), the straight-line torque needed per motor is:
+\begin{equation}
+    T = \frac{2.5 \cdot 0.03 \cdot 0.2}{2} = 0.0075~\mathrm{Nm} = 7.5~\mathrm{mNm}
+\end{equation}
+
+\subsubsection{Component Verification}
+Since 7.5~mNm only covers straight-line acceleration and does not include floor friction when turning in place, we needed a large margin. The selected 12~V MG16B-120-AB-00 geared motors (1/120 ratio) run at 100~RPM under load and provide 60~mNm of rated torque (with starting torque above 170~mNm). That is 8 times higher than our straight-line calculation, and the extra speed lets us scale the robot down to 0.2~m/s in code using PWM. The motor starting current also stays below 800~mA, which is well under the 1.2~A continuous limit per channel on the DFRobot TB6612FNG driver.
