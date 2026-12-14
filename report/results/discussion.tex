@@ -107,7 +107,7 @@ The measurement was taken with a digital caliper with uncertainty of 0.01 mm.
 Curiously, we noticed a difference in height between the physical prototype and the NX assembly. 
 The assembly was 135.5 mm at its tallest point, and comparing it to the physical 133.76 mm, it does not seem too far off. 
 Since the requirement has a great degree of freedom, having a 2 mm difference does not affect any functionality of the robot. 
-Anyway, it is still important to hypothesize where this error could come from.
+Anyway, it is still important to mention where this error could come from.
 
 Most of the error came from absent datasheet of the front caster wheel used to stabilize the front end of the robot. 
 The measurements were taken from the website of the purchase and were not described accurately. 
@@ -153,37 +153,32 @@ Furthermore, the flexion in the acrylic base of the robot created a bending mome
 
 \subsection{R9 -- Notifying collector maintenance}
 
-\paragraph{Expected and unexpected behaviour.}
+\paragraph{Expected and unexpected behaviour}
+The vehicle was expected to signal at a collector fill level of 90\%. 
+The blockage was detected at 82~g of rice out of 92~g, which is about 89\%, so the signal came slightly earlier than specified. 
+This is not necessarily a failure in terms of the requirement as it is a value of negligible significance due to lack of repeatability.
 
-\paragraph{Design strengths.}
+It is obligatory to point out that the experimentation was conducted poorly.
+Although, the reference 100\% was taken as 92 grams, we did nto include a way to standardize the amount of debris present.
+It means that the surface of the rice was not aligned relative to something but it was approximated by eye.
+This means that our 100\% may have been different from one trial to the other.
+This occurs also when controlling the IR sensor response due to signal blockage. there could have been a chance where, if misaligned,
+one side of the debris content would have been taller and block the signal, even though the experiment assumes that the debris is perfectly aligned to the base at all times.
 
-\paragraph{Design weaknesses.}
-
-\paragraph{Uncertainty.}
-
-\paragraph{Repeatability.}
-
-\paragraph{Limitations.}
-
-\paragraph{Comparison with existing solutions.}
-
+For a more professional experimental appraoch, the experimentation should be ran multiple times to lessen parallax and random error.
 
 \subsection{R10 -- Notifying vehicle assistance}
 
 \paragraph{Expected and unexpected behaviour.}
+The vehicle was expected to send a notification to the app after being stuck for at least 20~s. 
+This happened in all 5 attempts, and no unexpected behaviour occurred.
+The results indicate that the robot includes the functionality and meets the requirement stated in the problem formulation.
 
-\paragraph{Design strengths.}
-
-\paragraph{Design weaknesses.}
-
-\paragraph{Uncertainty.}
-
-\paragraph{Repeatability.}
-
-\paragraph{Limitations.}
-
-\paragraph{Comparison with existing solutions.}
-
+This implementation of the functionality is, nevertheless, specific. It is difficult to make the robot
+learn what is stuck because the definition of being stuck is not singular.
+For a driving robot, the motors could be stalling, it could be circling in the same zone or the base could be elevated and no motion is detected.
+Therefore, this requirement only takes one of the definitions and does not investigate on different conditions that may still be 
+accounted as stuck.
 
 \subsection{R11 -- Noise limitation}
 
@@ -221,19 +216,13 @@ Furthermore, the flexion in the acrylic base of the robot created a bending mome
 
 \subsection{R13 -- Remote activation}
 
-\paragraph{Expected and unexpected behaviour.}
+At least 90\% of the commands were expected to be executed. 
+All 20 commands (10 start and 10 stop commands) were executed correctly, which gives 100\%. 
+No unexpected behaviour seemed to have occurred. However, as mentioned prior in R2 Response to obstacles, the claim of 100\% outcome is only experimental
+and does not accuarately indicate the real probabilistic success rate of the system as the number of trials is low.
+A better approach would be to test hundreds of times to simulate a longer time of usage that the real product would have to endure.
+As this is merely a prototype, it will be enough to assume that the experimental data is enough to make it mostly reliable.
 
-\paragraph{Design strengths.}
-
-\paragraph{Design weaknesses.}
-
-\paragraph{Uncertainty.}
-
-\paragraph{Repeatability.}
-
-\paragraph{Limitations.}
-
-\paragraph{Comparison with existing solutions.}
 
 
 \subsection{R14 -- Battery indication}
