@@ -11,11 +11,10 @@
 \nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{20}
 \nomenclatureentry{a$PLA$@[{$PLA$}]\begingroup Polylactic Acid\nomeqref {3.0}|nompageref}{25}
 \nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{26}
-\nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{27}
 \nomenclatureentry{aA@[{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}|nompageref}{27}
-\nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{28}
-\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{29}
+\nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{27}
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{28}
 \nomenclatureentry{aFlutter@[{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}|nompageref}{30}
 \nomenclatureentry{aFreeRTOS@[{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}|nompageref}{30}
-\nomenclatureentry{aMQTT@[{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}|nompageref}{31}
-\nomenclatureentry{aGyro@[{Gyro}]\begingroup Gyroscope\nomeqref {3.14}|nompageref}{37}
+\nomenclatureentry{aMQTT@[{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}|nompageref}{30}
+\nomenclatureentry{aGyro@[{Gyro}]\begingroup Gyroscope\nomeqref {3.17}|nompageref}{36}
