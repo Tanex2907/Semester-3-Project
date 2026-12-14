@@ -33,7 +33,6 @@ void taskReadCollector(void *params)
             xEventGroupClearBits(eventGroupLocomotionEvent, (TURNING | BACKWARDS | FORWARDS));
             xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
         }
-        Serial.printf("Full counter: %d \n", blockedCounter);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }

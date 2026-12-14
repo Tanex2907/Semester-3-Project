@@ -13,6 +13,8 @@ int prevDistance;
 int currentDistance;
 int iterationTime=100;
 
+int forwardStuckCounter;
+
 void setupToF()
 {
     sensor.setTimeout(500);
@@ -28,6 +30,21 @@ void taskReadToFData(void *params){
       prevDistance=currentDistance;
       currentDistance = sensor.readRangeContinuousMillimeters() -DRIFT;
       xSemaphoreGive(i2cMutex);
+
+      //Add condition for long hallways maybe (smth like if dist is smaller than 700 fx.)
+      if((prevDistance == currentDistance) ||(currentDistance <= prevDistance + 10) ||(currentDistance >= prevDistance - 10))
+      {
+        forwardStuckCounter++;
+      }else{
+        forwardStuckCounter = 0;
+      }
+      if(forwardStuckCounter == 200)
+      {
+        forwardStuckCounter = 0;
+        notifyStuck();
+        xEventGroupClearBits(eventGroupLocomotionEvent, (FORWARDS | TURNING | BACKWARDS));
+        xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
+      }
       
       if (sensor.timeoutOccurred()) {
         Serial.println("TIMEOUT");

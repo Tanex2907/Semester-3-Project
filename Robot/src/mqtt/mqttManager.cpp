@@ -56,6 +56,12 @@ void cmdProcessor(char* topic, byte* payload, unsigned int len)
   }
   else if (strcmp(topic, stopCmd.c_str()) == 0)
   {
+            analogWrite(ENVAC, 0);
+        analogWrite(18, 0);
+        digitalWrite(INVAC1, LOW);
+        digitalWrite(INVAC2, HIGH);
+        digitalWrite(19, LOW);
+        digitalWrite(23, HIGH);
     xEventGroupClearBits(eventGroupLocomotionEvent, (TURNING | BACKWARDS | FORWARDS));
     xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
     vTaskResume(taskVacuumStopHandler);
