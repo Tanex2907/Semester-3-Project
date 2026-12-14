@@ -30,17 +30,6 @@ Finally, the voltage regulation circuit was integrated directly into the PCB, do
     \label{fig:LM317T}
 \end{figure}
 
-
-Additionally, two capacitors were connected between the input and GND\nomenclature{GND}{Ground}, and between the output and GND, respectively. These capacitors help improve regulator stability and reduce voltage fluctuations.
-
-Finally, the voltage regulation circuit was integrated directly into the PCB, downstream of the shunt resistor used in the current measurement circuit.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/lm317-circuit.png}
-     \caption{LM317T setup}
-    \label{fig:LM317T}
-\end{figure}
-
 \subsubsection{12 to 5V Regulation}
 Some of the electronic components required a 5 $V$ supply instead of 3.3 $V$. For these components, we selected a buck converter \cite{buck_converter}. This solution was chosen due to its compact size and its ability to provide an output current of up to 0.6$A$\nomenclature{A}{Ampere, unit from SI for current}, which was considered sufficient for the expected power consumption of the 5 $V$ components.
 
