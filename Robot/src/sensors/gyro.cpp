@@ -11,6 +11,7 @@ float offset = 0.061;
 #define ERROR           1.28
 
 uint8_t i2cAddress = BMI2_I2C_PRIM_ADDR;
+int gyroAccelStuckCounter;
 
 void setupGyro()
 {
@@ -38,6 +39,21 @@ void taskReadGyroData(void *params)
             currentSpeed = (fabsf(currentSpeed) > 0.100) ? currentSpeed : 0.0;
             calcAngle(currentSpeed, prevSpeed, iterTime);
         } 
+        if(imu.data.gyroZ == 0) {
+            gyroAccelStuckCounter++;
+        } else
+        {
+            gyroAccelStuckCounter = 0;
+        }
+
+        if(gyroAccelStuckCounter >= 1000)
+        {
+            gyroAccelStuckCounter = 0;
+            notifyStuck();
+            xEventGroupClearBits(eventGroupLocomotionEvent, TURNING);
+            xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
+        }
+        
     vTaskDelay(pdMS_TO_TICKS(iterTime));
     }   
 }

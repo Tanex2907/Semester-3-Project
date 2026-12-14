@@ -3,6 +3,6 @@
 typedef struct StatusData
 {
     int temp;
-    int battery;
+    float battery;
     int fullness;
 }StatusData;

@@ -12,3 +12,4 @@ typedef struct
 }Notification;
 
 void notify(char* topic, char* msg);
+void notifyStuck();
