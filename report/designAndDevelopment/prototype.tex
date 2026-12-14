@@ -141,3 +141,29 @@ for each user. Historical data includes the total runtime of the vacuum as well 
 or not.
 
 The last page is the Settings page, where the Vacuum-ID can be set and the historical data can be reset.
+
+\subsection{Mechanical Implementation}
+\label{subsec:mechanical_implementation}
+
+\subsubsection{Manufacturing and Fabrication}
+All custom plastic parts were sliced in Bambu Studio and printed in PLA on the university's 3D printers, using roughly 1~kg of filament in total. Because different parts experience different loads, we adjusted the print settings depending on their function:
+\begin{itemize}
+    \item \textbf{Outer walls and bumper segments:} Printed with 20\% gyroid infill, 4 wall loops, 0.20~mm layer height, and a 5~mm outer brim so they stay light while handling impacts.
+    \item \textbf{Internal component holders:} Printed with 25\% gyroid infill, 2 to 3 wall loops, 0.16~mm layer height, and a 5~mm outer brim to carry component weight and screw forces.
+\end{itemize}
+
+The baseplate, top cover, and front ToF mount were cut from 3~mm acrylic sheets using the workshop laser cutter. Before final assembly, M3 heated inserts were pressed into 3D-printed parts such as the motor holders. For the bumper segments, the return springs were cut to length by hand using a caliper and fixed into the PLA with a soldering iron. On the dust collector, the aluminum grids were fitted onto both the container and its cover, and thin plastic was placed over the inside IR sensor holes to reduce air leakage.
+
+\subsubsection{Design Iterations and Reprints}
+After printing the initial parts and test-fitting them with the real hardware, two main components had to be adjusted and reprinted:
+\begin{itemize}
+    \item \textbf{PCB holder (table):} Even though the mounting hole positions were taken directly from the KiCad files, the PCB manufacturing process introduced small positional offsets. Because the physical board did not line up cleanly with the first print, we updated the hole positions and reprinted the PCB table to match the actual board.
+    \item \textbf{Dust collector:} During initial testing of the vacuuming system, the opening cut into the collector turned out to be too small and partially blocked the airflow from the centrifugal blower. The collector was modified with a larger opening and reprinted to improve suction.
+\end{itemize}
+
+\subsubsection{Assembly and Realised Prototype}
+To assemble the robot, the six wall segments, motor holders, ball caster, motor drivers, dust collector, and PCB table were fastened onto the acrylic baseplate. The drive motors were clamped into their two-part holders and connected to the 60~mm Mecanum wheels through the 3D-printed adapters. The kill switch was press-fit into its bottom cutout, the charging port was secured in the rear wall, and the acrylic cover was placed on top to close the chassis.
+
+The completed prototype meets the physical requirements, measuring 30~cm in diameter, approximately 13.5~cm in height ($R_5$), and weighing 1.7~kg ($R_{12}$). While the stacked layout keeps the robot compact, the high number of screws and the placement of the battery underneath the PCB table make taking the robot apart for maintenance slower than ideal.
+
+\todo[inline]{Add photos of the finished prototype (top view with cover, internal view showing electronics and wiring, bottom view showing wheels/caster/slider, and close-up of the collector).}
