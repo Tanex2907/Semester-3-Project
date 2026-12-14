@@ -7,10 +7,14 @@
   \item [{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}\nompageref{26}
   \item [{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}\nompageref{27}
   \item [{DC}]\begingroup Direct Current\nomeqref {3.0}\nompageref{20}
-  \item [{GND}]\begingroup Ground\nomeqref {3.0}\nompageref{25, 26}
+  \item [{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}\nompageref{29}
+  \item [{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}\nompageref{29}
+  \item [{GND}]\begingroup Ground\nomeqref {3.0}\nompageref{25}
   \item [{GPIO}]\begingroup General-Purpose Input/Output\nomeqref {2.0}\nompageref{10}
+  \item [{Gyro}]\begingroup Gyroscope\nomeqref {3.14}\nompageref{35}
   \item [{IR}]\begingroup Infrared\nomeqref {3.0}\nompageref{19}
   \item [{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}\nompageref{19}
+  \item [{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}\nompageref{29}
   \item [{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}\nompageref{13}
   \item [{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}\nompageref{12}
   \item [{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}\nompageref{28}
