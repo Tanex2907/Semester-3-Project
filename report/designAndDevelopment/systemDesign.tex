@@ -132,3 +132,58 @@ For this to work, both the app and the vacuum must be connected to wifi.
      \caption{Network Architecture of the system}
     \label{fig:networkarchitecture}
 \end{figure}
+
+\subsection{Mechanical Design}
+\label{subsec:mechanical_design}
+
+\subsubsection{Chassis and Overall Layout}
+The robot has an outer diameter of 30~cm and a designed total height of 13.5~cm measured from the bottom of the wheels to the top of the ToF sensor, which keeps it within the 15~cm limit in $R_5$. The baseplate sits approximately 20~mm above the floor, and the built prototype weighs 1.7~kg, staying well under the 2.5~kg limit ($R_{12}$).
+
+\todo[inline]{Verify the 20~mm ground clearance, consider adding the estimated weight from Siemens NX, and insert a figure of the full CAD assembly.}
+
+The baseplate and top cover are laser-cut from 3~mm acrylic using the workshop laser cutter. Placing most mounting holes and cutouts on the baseplate keeps component alignment accurate. The baseplate includes rectangular cutouts for the two drive wheels, a front cutout for the ball caster, a circular intake hole at the back for the vacuum duct, and a small rectangular cutout for the kill switch. The top cover sits secured on top of the chassis and can be lifted off easily when accessing the internal electronics.
+
+Because of the build-plate size limits on our 3D printers, the circular outer wall is divided into six curved PLA segments. These wall sections are screwed together from the sides and screwed directly down onto the baseplate.
+
+\todo[inline]{Add picture of the six curved wall sections and bottom baseplate layout.}
+
+\subsubsection{Locomotion Mechanics}
+The robot uses a 3-wheel differential layout with two MG16B-120-AB-00 motors, 60~mm Mecanum wheels placed symmetrically on the left and right sides, perfectly centered on the robot, and a metal ball caster mounted in a front cutout on the baseplate for balance.
+
+Each motor is held inside a two-part 3D-printed motor holder (a bottom and top half) that works as both a casing and a clamp. The holders bolt onto the acrylic baseplate and use M3 heated inserts for stronger threads. The motors connect directly to the wheels through custom 3D-printed wheel adapters that transition from the motor D-shaft to the hexagonal hole on each wheel.
+
+\todo[inline]{Add picture of the motor holders, wheel layout, and bottom caster view.}
+
+\subsubsection{Bumper and ToF Sensor Mount}
+To detect physical collisions around the front of the robot, the outer perimeter has three separate curved 3D-printed bumper segments separated by small gaps so each piece can move on its own. Behind each segment, a limit switch sits inside a rectangular housing built into the inner wall.
+
+Each bumper segment has two cylindrical guide pins near its ends that point inward toward the wall. These guide pins stop the bumper from moving up, down, or sideways while still letting it push straight inward to trigger the limit switch. Springs mounted at each extremity push the bumper back out after a collision. Because we could not find off-the-shelf springs with the short travel distance needed (only a few millimeters), we cut the springs to length by hand using a caliper and fixed them into the PLA using a soldering iron. Cutting the springs manually introduced some human error, so the three bumper sections do not all have the exact same feel or stiffness.
+
+\todo[inline]{Add close-up picture of the bumper segment showing the guide pins and limit switch housing.}
+
+The ToF sensor and its servo motor are positioned at the front of the robot and mounted on a separate laser-cut acrylic piece at the same level as the top cover. This allows the sensor to protrude slightly above the body with a clear view of obstacles ahead.
+
+\todo[inline]{Add picture of the ToF sensor mount on the top front.}
+
+\subsubsection{Debris Collection and Vacuuming System}
+The vacuuming system sits at the back of the robot between the rear wall segments and consists of an intake pipe, a centrifugal blower, and a removable dust collector. Debris enters through a circular opening in the acrylic baseplate and travels through a curved 3D-printed pipe directly into the front side of the rectangular dust collector. The centrifugal blower is mounted against the front face of the collector housing to pull air through the container and exhaust it upward.
+
+To prevent debris ,such as the rice used during testing in $R_4$, from being sucked into the centrifugal blower, an aluminum grid is placed between the collector and the blower. A protective grid layer is included on both the collector itself and its cover so collected rice does not spill back out when the dustbin is removed. To detect when the container is full ($R_9$), IR sensors are mounted on the sides of the collector housing.
+
+For easy emptying ($R_8$), the collector sits in the rear opening of the chassis and uses a spring-loaded snapping mechanism with two springs. Pressing the collector down unlocks it so it can be lifted out freely, and placing it back in and releasing locks it into position.
+
+\todo[inline]{Add pictures of the vacuuming assembly (front blower/pipe view and rear snap-fit collector view) and expand slightly on the snapping mechanism if needed.}
+
+\subsubsection{Internal Component Holders and External Access}
+Most of the electronics are positioned from the center toward the front and right side of the baseplate. To save space, we designed a two-layer 3D-printed PLA PCB holder shaped like a small table that screws onto the baseplate:
+\begin{itemize}
+    \item \textbf{Underneath the holder:} An enclosed compartment holds the battery, secured with a 3D-printed snap-fit mount.
+    \item \textbf{First layer:} Supports the 5~V buck-boost converter using printed retaining tabs and side rails.
+    \item \textbf{Top layer:} Vertical standoffs rising from the table hold the main 3.3~V PCB above the converter.
+\end{itemize}
+
+The two motor drivers sit directly on the acrylic baseplate. The L298N driver is in a 3D-printed snap-fit holder, while the DFRobot TB6612FNG driver is fastened with screws. Across the mechanical build, we used screws ranging from M2 to M4, along with M3 heated inserts in parts that carry higher screw loads such as the motor holders.
+
+For external access, the main kill switch is press-fit into a rectangular cutout underneath the rear-left side of the baseplate. The charging port sits in a circular cutout on the rear-left outer wall so the battery can be recharged directly from outside the robot.
+
+\todo[inline]{Add pictures of the two-layer PCB/battery holder and the kill switch cutout.}
