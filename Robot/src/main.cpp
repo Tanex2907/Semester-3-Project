@@ -41,10 +41,12 @@ void setup()
   setupVacuum();
   setupGate();
   setupCollector();
+  pinMode(39, ANALOG);
+  analogSetAttenuation(ADC_2_5db);
 
   //Sensors
-  setupGyro();
-  setupToF();
+  //setupGyro();
+  //setupToF();
 
   //Networking tasks
   xTaskCreatePinnedToCore(taskInitMqtt, "INIT MQTT", 4096, NULL, 1, &taskInitMqttHandler, NETWORK_CORE);
@@ -57,22 +59,22 @@ void setup()
 
   //Sensor tasks for general telemetry
   xTaskCreatePinnedToCore(taskReadTemperature, "TEMP READ", 1048, &data, 10, &taskReadTemperatureHandler, APP_CORE);
-  xTaskCreatePinnedToCore(taskReadBattery, "TEMP READ", 1048, &data, 10, &taskReadBatteryHandler, APP_CORE);
+  xTaskCreatePinnedToCore(taskReadBattery, "TEMP READ", 3048, &data, 10, &taskReadBatteryHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadCapacity, "TEMP READ", 1048, &data, 10, &taskReadCapacityHandler, APP_CORE);
   xTaskCreatePinnedToCore(taskReadCollector, "Collector IR", 3048, NULL, 10, &taskReadCollectorHandler, APP_CORE);
 
   //ToF
-  xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 17, &taskReadToFDataHandler, APP_CORE);
+  //xTaskCreatePinnedToCore(taskReadToFData, "ToF Distance", 2048, NULL, 17, &taskReadToFDataHandler, APP_CORE);
 
 
   //BMI
-  xTaskCreatePinnedToCore(taskReadGyroData, "Gyro((s) kebab)", 2048, NULL, 17, &taskReadGyroDataHandler, APP_CORE);
+  //xTaskCreatePinnedToCore(taskReadGyroData, "Gyro((s) kebab)", 2048, NULL, 17, &taskReadGyroDataHandler, APP_CORE);
 
   //Locomotion Tasks
-  xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);
-  xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 5, &taskBackwardHandler, APP_CORE);
-  xTaskCreatePinnedToCore(taskRotate, "Rotate", 1048, NULL, 5, &taskRotateHandler, APP_CORE);
-  xTaskCreatePinnedToCore(taskFullstop, "Full Stop", 1048, NULL, 24, &taskFullstopHandler, APP_CORE);
+  //xTaskCreatePinnedToCore(taskForward, "Forwards", 1048, NULL, 5, &taskForwardHandler, APP_CORE);
+  //xTaskCreatePinnedToCore(taskBackward, "Backwards on interrupt", 1048, NULL, 5, &taskBackwardHandler, APP_CORE);
+  //xTaskCreatePinnedToCore(taskRotate, "Rotate", 1048, NULL, 5, &taskRotateHandler, APP_CORE);
+  //xTaskCreatePinnedToCore(taskFullstop, "Full Stop", 1048, NULL, 24, &taskFullstopHandler, APP_CORE);
   
   //Vacuum Tasks
   xTaskCreatePinnedToCore(taskVacuumStart,"Starts Vacuum", 1048,NULL,10, &taskVacuumStartHandler,APP_CORE);

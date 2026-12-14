@@ -1,6 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include "sensors/gyro.h"
+#include "notification/notification.h"
 
 #define FORWARDS            BIT0
 #define BACKWARDS           BIT1

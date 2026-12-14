@@ -8,6 +8,7 @@ TaskHandle_t taskFullstopHandler = NULL;
 EventGroupHandle_t eventGroupLocomotionEvent;
 
 int randomAngle;
+int rotateStuckCounter;
 
 void setupLocomotion()
 {
@@ -65,23 +66,32 @@ void taskRotate(void *params)
     {
         xEventGroupWaitBits(eventGroupLocomotionEvent, TURNING, pdFALSE,pdFALSE, portMAX_DELAY);
         while (angle < randomAngle){
-//            EventBits_t uxBits = xEventGroupWaitBits(eventGroupLocomotionEvent, FULLSTOP, pdFALSE, pdFALSE, portMAX_DELAY);
- //           if(uxBits != FULLSTOP)
-//            {
-                // TODO: create methods for left/right, implement task
-                Serial.println("Turning");
+            Serial.println("Turning");
+            digitalWrite(DIR1, LOW);
+            digitalWrite(DIR2, HIGH);
+            analogWrite(PWM1, SPEED);
+            analogWrite(PWM2, SPEED);
 
-                //Turns right
-                digitalWrite(DIR1, LOW);
-                digitalWrite(DIR2, HIGH);
-                analogWrite(PWM1, SPEED);
-                analogWrite(PWM2, SPEED);
-                vTaskDelay(pdMS_TO_TICKS(500));
-//            }
+            rotateStuckCounter++;
+            if(rotateStuckCounter == 30)
+            {
+                //FUCK THIS SHTI REFACTOR THIS IT SHOULDNT HAVE TO BE LIKE THIS
+                randomAngle = 0;
+                rotateStuckCounter = 0;
+                notifyStuck();
+                xEventGroupClearBits(eventGroupLocomotionEvent, TURNING);
+                xEventGroupSetBits(eventGroupLocomotionEvent, FULLSTOP);
+            }
+            vTaskDelay(pdMS_TO_TICKS(500));
         }
-        //AFter turning is done we want to return back to the homeland
-        xEventGroupClearBits(eventGroupLocomotionEvent, TURNING);
-        xEventGroupSetBits(eventGroupLocomotionEvent, FORWARDS);
+        EventBits_t bits = xEventGroupGetBits(eventGroupLocomotionEvent);
+        if(bits == 0x00000004)
+        {
+            rotateStuckCounter = 0;
+            //AFter turning is done we want to return back to the homeland
+            xEventGroupClearBits(eventGroupLocomotionEvent, TURNING);
+            xEventGroupSetBits(eventGroupLocomotionEvent, FORWARDS);
+        }
     }
 }
 
