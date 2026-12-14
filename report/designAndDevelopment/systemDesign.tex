@@ -1,3 +1,145 @@
 \section{System Design}
-Present the overall architecture and the relevant mechanical, 
-electronic, software, control, interface, material, and component design. 
+\todo[inline]{Present the overall architecture and the relevant mechanical, 
+electronic, software, control, interface, material, and component design. }
+
+\subsection{Electronic Design}
+
+The electrical system was designed around a dedicated PCB intended to act as the central 
+connection point for the robot's 3.3 V components.
+This board served as the main interface between the different electronic components, 
+allowing their connections to be organized and centralized.
+
+Furthermore, a protection system was designed to reduce the risk of short circuits and prevent 
+damage to the electronic components.
+A dedicated charging port was also incorporated into the design to allow the robot's battery to be recharged.
+
+\subsubsection{12 to 3.3V Regulation}
+Several components, including the main control electronics on the PCB, required a stable 3.3 $V$ supply. After considering different voltage regulation options, such as a buck converter, we decided to use an LM317T adjustable linear voltage regulator \cite{LM317T}.
+
+The main reasons for this choice were component availability and cost. Since the LM317T was already available in the laboratory, it allowed us to test the voltage regulation circuit at an early stage, before integrating it into the PCB. Furthermore, its low unit cost made it a suitable option for the project, particularly when purchased in larger quantities.
+
+Regarding the implementation, the TO-220 package was selected due to its availability and ease of soldering. The output voltage was set using two resistors: $R_1 = 240\,\Omega$ and $R_2 = 390\,\Omega$, as shown in \autoref{fig:LM317T}. 
+
+Additionally, two capacitors were connected between the input and GND\nomenclature{GND}{Ground}, and between the output and GND, respectively. These capacitors help improve regulator stability and reduce voltage fluctuations.
+
+Finally, the voltage regulation circuit was integrated directly into the PCB, downstream of the shunt resistor used in the current measurement circuit.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/lm317-circuit.png}
+     \caption{LM317T setup}
+    \label{fig:LM317T}
+\end{figure}
+
+
+Additionally, two capacitors were connected between the input and GND\nomenclature{GND}{Ground}, and between the output and GND, respectively. These capacitors help improve regulator stability and reduce voltage fluctuations.
+
+Finally, the voltage regulation circuit was integrated directly into the PCB, downstream of the shunt resistor used in the current measurement circuit.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/lm317-circuit.png}
+     \caption{LM317T setup}
+    \label{fig:LM317T}
+\end{figure}
+
+\subsubsection{12 to 5V Regulation}
+Some of the electronic components required a 5 $V$ supply instead of 3.3 $V$. For these components, we selected a buck converter \cite{buck_converter}. This solution was chosen due to its compact size and its ability to provide an output current of up to 0.6$A$\nomenclature{A}{Ampere, unit from SI for current}, which was considered sufficient for the expected power consumption of the 5 $V$ components.
+
+Unlike the LM317T voltage regulator, the buck converter was not integrated into the main PCB. This decision was made to minimise potential electromagnetic interference caused by the switching operation and inductive components of the converter, which could affect nearby electronic circuits.
+
+\subsubsection{Circuit Safety}
+
+The robot's electronic system must be protected against short circuits, excessive current and potential damage to its components. To achieve this, we designed a protection system consisting of four main stages, each serving a different purpose.
+
+The first stage is a mechanical power switch that allows the battery to be connected or disconnected from the rest of the electronic system. In case of an emergency, this switch provides a simple way to disconnect the power supply. It also serves as the main power switch, allowing the user to easily turn the robot on and off.
+
+The second stage consists of a 3.1$A$ fuse. Its purpose is to interrupt the power supply if the current exceeds its rated limit, protecting the electronic components and wiring against excessive current.
+
+The third stage is a current-sensing circuit. It consists of a current sensor called TSC214OICT\cite{TSC214} that measures the voltage difference across a shunt resistor connected in series with the load. Since the resistance of the shunt is very small, the resulting voltage drop is also small. The current sensor amplifies this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} pin of the microcontroller. This allows the software to monitor the current flowing through the system. Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the quality of the measured signal.
+
+Finally, the fourth stage is an electronic switch controlled by the microcontroller. This allows the power supply to the motors and other non-3.3 $V$ loads to be disconnected while keeping the 3.3 $V$ electronics powered. By monitoring the system and applying predefined conditions in the software, the microcontroller can activate this switch to stop the motors in situations such as an emergency or excessive current consumption.
+
+\subsubsection{Battery Charging}
+
+Charging the battery was designed to be a straightforward process while maintaining the safety of the electronic system. Before connecting the charger, the main power switch (kill switch) must be turned off to disconnect the battery from the rest of the system and prevent power from being supplied to the robot's electronics during charging.
+
+To avoid having to disassemble the robot whenever the battery needs to be recharged, a dedicated charging port was integrated into the robot's structure. The charging connection consists of an external male power jack connector and a female connector mounted directly into the robot's structure. This allows the charger to be connected externally, making the battery easier to access and recharge without opening the robot.
+
+\subsubsection{Temperature sensing}
+
+Monitoring the battery temperature is important to prevent overheating, which could potentially damage the battery and pose a safety risk. Excessive temperatures could also affect nearby components and materials, such as the PLA used in the robot's structure.
+
+To address this, a temperature sensor\cite{LM35}was installed near the battery to continuously monitor its temperature. This allows the system to keep track of the battery's thermal conditions and provides the possibility of detecting excessive temperatures during operation.
+
+\subsubsection{Collector Capacity}
+
+To monitor how full the debris collector is, an IR sensor\cite{collector_IR} was installed inside the container. The sensor consists of an emitter positioned on one side of the collector and a receiver mounted on the opposite side.
+
+The emitter continuously sends an infrared signal towards the receiver. When the collected debris reaches a certain level and interrupts the signal, the receiver detects the change and sends a signal to the microcontroller. This allows the system to notify the user when the debris collector needs to be emptied.
+
+\subsubsection{Vacumming}
+
+The vacuum system uses a centrifugal blower\cite{blower} powered by a 12$V$ supply to generate the required suction. It is controlled by an L298N\cite{L298N} dual H-bridge motor driver, which regulates the power delivered to the blower through PWM \nomenclature{PWM}{Pulse Width Modulation}. The driver also controls a 5$V$ DC motor\cite{brush}. Since the motor operates at a lower rated voltage than the blower, its PWM duty cycle is limited to reduce the average voltage applied to the motor and prevent overvoltage damage.\subsubsection{Object Detection Electronics}
+As previously explained, the object detection system consists of a servo motor carrying a ToF sensor\cite{ToF} and three limit switches. The servo motor\cite{Servo} is mounted at the front of the robot, extending through the upper base to allow the ToF sensor to scan the surrounding area. Its rotation is limited to 180 degrees, allowing the sensor to measure distances across the front of the robot.
+
+The three limit switches are integrated into the bumpers described in \autoref{subsubsec:Mechanical Bumpers}. These switches detect physical contact with obstacles and provide the controller with the signals required to initiate the corresponding recovery manoeuvre.
+
+\subsubsection{Locomotion Electronics}
+
+The robot requires motors to move around its environment. For this purpose, two DC motors were selected. They model is the HG16-120-AB-00\cite{locomotion_motors}, each connected to one of the driving wheels. Both motors are connected to the main PCB and controlled by a motor driver integrated into the board.
+
+The DRI0044\cite{DRI0044} acts as an interface between the microcontroller and the motors. Its control logic operates at 3.3 $V$, making it compatible with the ESP32, while the motors are powered by the robot's 12 $V$ supply. The driver allows the two motors to be controlled independently and supports a motor supply voltage of 12 $V$ and an output current of up to 1.2 $A$.
+
+Additionally,  the BMI270 gyroscope\cite{gyroscope} was integrated into the main PCB to measure the robot's rotational movement. It also operates at 3.3 $V$ and communicates with the microcontroller through the PCB. This sensor provides angular velocity measurements that can be used by the control system to monitor the robot's rotation.
+
+\subsubsection{PCB Design}
+The PCB was designed using KiCad, as mentioned in \autoref{sec:Methods and Tools}. It includes a connector to the battery, which is connected through the fuse and the killswitch. From there, the current flows through the current sensing circuit. Afterwards, it is divided into two paths: one leading to the electronic switch and the other to the 12$V$ to 3.3$V$ regulator.
+
+From the electronic switch, the power is distributed to the buck converter and the motors through their respective drivers. The buck converter then supplies power to all the 5$V$ lines.
+
+Regarding the 3.3$V$ line, it supplies the microcontroller, an ESP32-WROOM32 module\cite{ESP}, as well as the other 3.3$V$ components. The PCB includes connections for every ESP32 pin used in the system, as well as connectors for all external electronic components.
+
+\subsection{Software Design}
+\subsubsection{App Architecture}
+
+For controlling and monitoring the vacuum, it was chosen to develop a mobile application using 
+the \nomenclature{Flutter}{Framework for building cross-platform applications}Flutter. \cite{flutter} 
+This decision was made to ensure compatibility with both iOS and Android platforms, 
+as the team members use devices from both ecosystems.
+This also allowed us to view the state of the robot in a more user-friendly manner than a command line 
+interface would provide.
+
+\subsubsection{Vacuum Architecture}
+
+As was previously mentioned, the ESP32 microcontroller was selected to control the robot's movement, sensors,
+and actuators.
+Since the ESP32 is a dual-core microcontroller, it was decided to use 
+\nomenclature{FreeRTOS}{Real Time Operating System} FreeRTOS \cite{freertos} to manage the different tasks and 
+ensure efficient resource management.
+This also has the benefit of allowing the robot to perform multiple tasks simultaneously, such as moving while 
+monitoring its sensors and communicating with the app.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/VacuumArchitecture.png}
+     \caption{Architecture of the Vacuum Robot}
+    \label{fig:vacuumarchitecture}
+\end{figure}
+
+\subsubsection{Connecting App and Vacuum as a whole System}
+
+To enable communication between the app and the vacuum, a 
+\nomenclature{MQTT}{Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications} 
+MQTT server \cite{mqtt} was implemented to act as a bridge between the two 
+components.
+The server is an MQTT broker, which allows for efficient and reliable message passing between the app and the vacuum.
+The app sends commands to the vacuum through the server, and the vacuum sends status updates back to
+the app through the server.
+The App and the vacuum are merely nodes that communicate through the server, which is the central point of the system.
+For this to work, both the app and the vacuum must be connected to wifi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/NetworkArcitecture.png}
+     \caption{Network Architecture of the system}
+    \label{fig:networkarchitecture}
+\end{figure}
