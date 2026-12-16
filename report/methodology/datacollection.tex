@@ -1,37 +1,44 @@
 \section{Data Collection and Analysis}
 
 \subsection{Simulation data}
-With the purpose of starting work on the algorithm the robot would follow to navigate the room before it was completely put together,
-we decided on creating a simulation for testing algorithms. The simulation would measure the performance of different algorithms and allow for
+With the purpose of starting work on the algorithm the robot would follow to navigate the room before it 
+was completely put together, we decided on creating a simulation for testing algorithms. 
+The simulation would measure the performance of different algorithms and allow for
 early modifications on the needed functions of the robot to meet the requirements of a better performing algorithm. 
 
-The simulation plays out with the robot navigating a room in different conditions (with or without furniture or a larger room), 
-and the floor it has to clean is split into a gird of tiny tiles that register if the robot has passed above them and how many times it has done so.
-As the robot runs, it cleans the tiles the first time it passes over them, any subsequent time a tile is visited means the robot is not cleaning ass efficiently.
+The simulation plays out with the robot navigating a room in different conditions 
+(with or without furniture or a larger room), and the floor it has to clean is split into a gird of tiny 
+tiles that register if the robot has passed above them and how many times it has done so.
+As the robot runs, it cleans the tiles the first time it passes over them, any subsequent time a 
+tile is visited means the robot is not cleaning ass efficiently.
 Besides running efficiently, the robot has to clean 70\% of the room in the time it operates.
 
-With these objectives, the simulation program exports to an excel sheet the number of tiles it has cleaned $n_c$ and the number of tiles it has visited $n_v$ over time,
-as well as the exact time when it has cleaned 70\% of the room, or whether it even managed to clean 70\% of the room during its runtime.
-With this information we can also calculate how the efficiency of the robot decreases or not over time or what is its efficiency at the time it reaches its objective.
+With these objectives, the simulation program exports to an excel sheet the number of tiles it has cleaned $n_c$ and 
+the number of tiles it has visited $n_v$ over time,
+as well as the exact time when it has cleaned 70\% of the room, or whether it even managed to clean 70\% of the room 
+during its runtime. With this information we can also calculate how the efficiency of the robot decreases or 
+not over time or what is its efficiency at the time it reaches its objective.
 The formula for efficiency simply is:
 
 \[Efficiency=\frac{n_c}{n_v}\]
 
-We can also understand the behavior of the algorithm further with another variable: $Performance$, which is the product of Efficiency at a given time over the percentage of the room that has been cleaned:
+We can also understand the behavior of the algorithm further with another variable: $Performance$, which 
+is the product of Efficiency at a given time over the percentage of the room that has been cleaned:
 
 \[Performance=Efficiency*\frac{n_c}{n_{total}}\]
 
-Given a perfect run where Efficiency never decreases from 100\%, Perfomance will always be equal to the percentage of the room cleaned, but when efficiency drops,
+Given a perfect run where Efficiency never decreases from 100\%, Perfomance will always be equal to the percentage of 
+the room cleaned, but when efficiency drops,
 the growth of Performance will be slowed or become a downwards slope.
 
-
 \subsection{Experimental data}
+
 To make sure we met the requirements set in the problem formulation several tests were conducted.
 However, not all requirements are measured in the same way, and so, the following is a table that explains the data that is collected for each of the requirements:
 \begin {table} [H]
  \begin{tabular} { |m{1cm}| m{3cm} | m{4cm}| m{7cm} | }
     \hline
-    $R_n$ & Requirement & Data Collected & Details \\
+    $R_n$ & \textbf{Requirement} & \textbf{Data Collected} & \textbf{Details} \\
     \hline
     $R_1$ & Autonomous driving & Binary & Three runs must be successful.\\ \hline
     $R_2$ & Response to obstacles & Binary & Ten tests are run, the robot must recognize an obstacle and respond to it 80\% of the tests.\\ \hline
