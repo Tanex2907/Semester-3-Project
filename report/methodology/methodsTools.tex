@@ -12,6 +12,7 @@ We used Bambu Studio to slice the 3d models and print them.
 After the first print, the assembly was put together physically and the components whose tolerances didn't fit 
 were redesigned.
 
+\todo[inline]{Add nomencl to KiCad}
 The PCB was designed in KiCad. A prototype was built on a perfboard before ordering the PCB in order to test it. 
 Upon receiving the electronic components, they were tested to confirm their functioning in their allocated pins in the PCB. 
 
@@ -19,15 +20,19 @@ To make sure that the program that controls the robot would meet our requirement
 we decided on creating a simulation in which the algorithm that controls the robot could be tested on.
 The simulation was created on the Unity game engine. 
 An image of how the simulation looks like when running can be found in \ref{fig:Simulation} in the appendix. 
-\todo[inline]{If we go into more detail somewhere on this then please link to that}
 
 The programming of the robot was done in C++ and, since we would be using the ESP32 in our project, 
 we decided on using the already integrated FreeRTOS to control the robot. 
-\todo[inline]{Doubly explained again yay}
-The approach to the code prioritized first that a connection to a server could be made and so 
-instructions could be given to the robot. After that, we worked on implementing all of the robot's 
-functionalities one by one, starting with achieving motion.
 
-\todo[inline]{I should probably mention the whole techstack: Flutter, Github to organize, Mosquitto, then not explain later}
-\todo[inline]{Also mention Unity for The simulation software, possibly excel to extract data etc}
+We used Github \nomenclature{Github}{Cloud based collaborative Code platform} extensively to back up our work, 
+keep everyone synchronized and also for roadmap planning during the semester.
+We worked in weekly sprints and used the Projects feature github provides to plan out the work in chunks, keeping a clear
+goal visible at all times and making the work more manageable.
+
+Flutter was used to develop the App. The reason for this is the strong native cross compatibility for both IOS and
+Android. It allowed us to quickly prototype the app.
+
+Programming the Simulation was done using Unity \nomenclature{Unity}{Video Game Engine} \cite{Unity}, allowing 
+us to have a visual iteration process for the simulation and build in physics, sparing us from implementing that ourselves.
+
 \todo[inline]{Simulink afaik was used for some stuff by Gabriele so that could be added}

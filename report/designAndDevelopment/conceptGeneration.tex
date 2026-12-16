@@ -1,6 +1,7 @@
 \section{Concept Generation}
-\todo[inline]{We should maybe mention here that we are just listing things we thought of.
-It felt very confusing reading this for the first time and not knowing what was happening}
+
+In the following, we will list the options we have considered using for different parts.
+Which components we chose with the explanation follows in \autoref{sec:eval}.
 
 \subsection{Obstacle detection}
 
@@ -10,7 +11,6 @@ Through our market research, we found that many modern models use \nomenclature{
 This technique allows a robot to build a map of its surroundings while simultaneously determining its position within 
 that environment. By continuously gathering information from its sensors, the robot can update this map and identify 
 changes or obstacles in its surroundings.
-\todo[inline]{More explanation needed. We dont say if we use it or not and also not why we dont.}
 
 Several sensing technologies can be used to provide the information required for this process.
 
@@ -37,8 +37,6 @@ These systems do not actively detect obstacles before contact.
 Instead, the robot detects a collision through mechanical switches, typically buttons, integrated 
 into the outer structure. 
 Once an obstacle is contacted, the robot changes its direction to avoid remaining blocked.
-\todo[inline]{Very confusing section. I think this has to be reworded a lil because either it is already written in
-a section before where we chose the components, or we are not explaining what we even picked. It is not in the text.}
 
 \subsection{Locomotion System}
 
@@ -83,8 +81,8 @@ while omnidirectional and 4-wheel steer setups drive all four wheels directly.
 For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox 
 and can be speed-controlled using PWM. Stepper motors (like NEMA 17) move in discrete steps without needing 
 external encoders, while continuous rotation servos come with simple built-in drive electronics.
-\todo[inline]{Why are steppers and servos named here? It is not clearly mentioned which motor we picked so has to be
-rephrased a little otherwise it is confusing}
+\todo[inline]{Reads weirdly. Feels like a listing of how the motors work and not what they would bring to the table
+when it comes to the project.}
 
 To control the drive motors from the microcontroller, we looked at dual H-bridge drivers. The L298N is a common 
 general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional 
@@ -125,15 +123,12 @@ manufacturing methods:
 The electronics need to handle sensor readings, motor control, power management, and wireless communication. 
 For the main controller, a board with built-in Wi-Fi (such as an ESP32) keeps the hardware simpler than 
 combining a standard microcontroller (like an Arduino) with a separate wireless module. 
-\todo[inline]{Isnt this explained before? Without reasoning afaik but it was atleast mentioned}
 \todo[inline]{Reference missing}
 
 For user interaction, the robot is controlled remotely through an app instead of using physical 
 buttons on the body. Power is supplied by a rechargeable battery pack with voltage monitoring so the user 
 can be notified when the battery gets low.
 \todo[inline]{Voltage monitoring is technically false. We do coulomb counting which is also explained later}
-
-\todo[inline]{interface and control concepts with Lukas.}
 
 \subsection{Navigation Algorithms}
 \label{subsec:navigation_algorithms}
@@ -181,9 +176,11 @@ directions meant it would eventually clean the entire room. This approach we ref
 A small addition can be made to this model with the inclusion of an IR sensor to one of its sides, that would let 
 the robot know if it is travelling next to a wall. With this information, the robot can be ordered to "hug" the wall, 
 so it cleans the corners it was unlikely to clean going in random directions. 
-\todo[inline]{It actually cannot be ordered to hug the wall as of now.}
+
 The problem with this approach is that it can be very inefficient because the robot doesn't prioritize cleaning 
 areas it hasn't cleaned, added to that that it can easily get stuck.
 
 \todo[inline]{Very confusing section in general. Feels all over the place and Afterwards i am still confused what 
 we picked and what algorithm we chose etc.}
+\todo[inline]{Some components are just listde, while other like the esp are explained why we picked them with reasoning.
+so we should unify this.}

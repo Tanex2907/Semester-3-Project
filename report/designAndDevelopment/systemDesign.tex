@@ -1,5 +1,9 @@
 \section{System Design}
 
+\todo[inline]{This seems to be missing the current sensor. Please explain what it does that it is low side and also
+name the filter and the calculations for that in the engineering analysis then. We definetly dont wanna miss that since
+it was one of the mandatory requirements}
+
 \subsection{Electronic Design}
 
 The electrical system was designed around a dedicated PCB intended to act as the central 
@@ -104,8 +108,6 @@ such as the PLA used in the robot's structure.
 To address this, a temperature sensor\cite{LM35}was installed near the battery to continuously monitor its 
 temperature. This allows the system to keep track of the battery's thermal conditions and provides the 
 possibility of detecting excessive temperatures during operation.
-\todo[inline]{This is low side so we could mention that and also include a ref actually, since there are some caveats}
-\todo[inline]{Also maybe explain why it is a lowside sensor and not high side what are the benefits etc.}
 
 \subsubsection{Collector Capacity}
 
