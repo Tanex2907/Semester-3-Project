@@ -135,20 +135,13 @@ Furthermore, the flexion in the acrylic base of the robot created a bending mome
 
 \subsection{R8 -- Collector accessibility}
 
-\paragraph{Expected and unexpected behaviour.}
+The collector was expected to be detached in less than 30~s. 
+This was the case in all 5 attempts, However, due to poor designing, in rare occasions and due to PLA tolerances,
+the springs pushing the locking mechanism can snap out of place and make it impossible for the system to continue working.
+Therefore, some smoothing of some of the components is required.
 
-
-\paragraph{Design strengths.}
-
-\paragraph{Design weaknesses.}
-
-\paragraph{Uncertainty.}
-
-\paragraph{Repeatability.}
-
-\paragraph{Limitations.}
-
-\paragraph{Comparison with existing solutions.}
+The individual detachment times were not recorded as we decided to keep the data collection binary (either lower or greater than 30 seconds), 
+so the margin to the 30~s limit is not known.
 
 
 \subsection{R9 -- Notifying collector maintenance}
@@ -167,6 +160,7 @@ one side of the debris content would have been taller and block the signal, even
 
 For a more professional experimental appraoch, the experimentation should be ran multiple times to lessen parallax and random error.
 
+
 \subsection{R10 -- Notifying vehicle assistance}
 
 \paragraph{Expected and unexpected behaviour.}
@@ -182,36 +176,31 @@ accounted as stuck.
 
 \subsection{R11 -- Noise limitation}
 
-\paragraph{Expected and unexpected behaviour.}
+The noise of the vehicle was expected to stay at or below 60~dB at a distance of 1~m. 
+With the vehicle moving, the average level was 51.9~dB, about 8~dB below the limit, and the minimum was 41.0~dB. 
+The maximum of 61.5~dB exceeded the limit by 1.5~dB for a short moment, which was not expected. 
+At rest the background level was 42.8~dB on average, with a maximum of 48.1~dB.
 
-\paragraph{Design strengths.}
+The average noise of the moving vehicle stays clearly below the limit. 
+It is only about 9~dB above the background level, so the vehicle does not add much noise to a quiet room.
 
-\paragraph{Design weaknesses.}
+However, The noise level fluctuates considerably while the vehicle is moving (41.0~dB to 61.5~dB), and short peaks go slightly above 60~dB. 
+The recording suggests that the highest peak occurs near the start of the measurement, possibly when the motors start, but the cause was not investigated. 
+In addition, the robot may have passed through a small bump on the surface that may have caused more noise.
 
-\paragraph{Uncertainty.}
-
-\paragraph{Repeatability.}
-
-\paragraph{Limitations.}
-
-\paragraph{Comparison with existing solutions.}
+Furthermore, data collection was conducted with a smartphone application and not with a calibrated sound level meter, so an error of a few dB is possible, which is greater than the 1.5~dB by which the peak exceeds the limit. 
+This is not helped by the fact that only one recording was made for each condition, so the spread between repeated measurements is not known.
 
 
 \subsection{R12 -- Transportation}
 
-\paragraph{Expected and unexpected behaviour.}
+The vehicle was expected to weigh at most 2.5~kg. The measured mass is 1760.0~g (1.76~kg), which is 740~g (about 30\%) below the limit.
 
-\paragraph{Design strengths.}
-
-\paragraph{Design weaknesses.}
-
-\paragraph{Uncertainty.}
-
-\paragraph{Repeatability.}
-
-\paragraph{Limitations.}
-
-\paragraph{Comparison with existing solutions.}
+The vehicle is light and easy to carry, and the margin leaves room for additional components. 
+No weakness was found with respect to this requirement. 
+The margin could be used up quickly if heavier components are added. 
+The mass was read from a digital scale with a resolution of 0.1~g, which is negligible compared with the margin of 740~g. 
+A full collector adds about 92~g of rice, which gives about 1852~g and is still below the limit.
 
 
 \subsection{R13 -- Remote activation}

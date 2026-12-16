@@ -3,10 +3,11 @@
 The vacuum robot drove autonomously for more than 10 minutes without any terminating glitches, overheating, or lack of battery power.
 
 \subsection{R2 -- Response to obstacles}
+The vehicle was placed in front of a $10 \times 10$~cm obstacle in 10 attempts. In every attempt it recognised the obstacle and changed its path, which gives a success rate of 100\%. The result of each attempt is listed in Table~\ref{tab:r2}.
 
 \begin{table}[H]
 \centering
-\caption{Pending}
+\caption{Obstacle response test: result of each of the 10 attempts.}
 \label{tab:r2}
 \begin{tabular}{|c|c|}
 \hline
@@ -38,10 +39,11 @@ The vacuum robot drove autonomously for more than 10 minutes without any termina
 \end{table}
 
 \subsection{R3 -- Speed criteria}
+The speed of the vehicle was determined over a distance of 2~m, both from the encoder data and from a video recording. The average speeds and the wheel speeds are given in Table~\ref{tab:r3}, and Figure~\ref{fig:excel-chart} shows the speed measurements.
 
 \begin{table}[H]
 \centering
-\caption{Pending}
+\caption{Average speed from encoder data and video, and the wheel speeds measured over the 2~m distance.}
 \label{tab:r3}
 \begin{tabular}{|l|c|}
 \hline
@@ -58,19 +60,12 @@ Left wheel speed & 67.6542~RPM \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.8\textwidth]{images/Speed Criteria Project R3.pdf}
-  \caption{Pending}
-  \label{fig:excel-chart}
-\end{figure}
-
-
 \subsection{R4 -- Cleaning effectiveness}
+In 5 attempts, 20~g of rice was spread along a straight 1~m route and the mass of rice collected by the vehicle was determined. In every attempt 5~g (25\%) of the rice was collected, so the average cleaning effectiveness is 25.0\%, as shown in Table~\ref{tab:r4}.
 
 \begin{table}[H]
 \centering
-\caption{Pending}
+\caption{Cleaning effectiveness test: collected rice mass for each of the 5 attempts, starting from 20~g of rice.}
 \label{tab:r4}
 \begin{tabular}{|c|c|c|c|}
 \hline
@@ -91,13 +86,40 @@ Left wheel speed & 67.6542~RPM \\
 \end{tabular}
 \end{table}
 
-\subsection{R6 -- Course technology}
+\subsection{R5 -- Traversability}
+The height of the vehicle was measured 5 times with a caliper on a levelled floor. The average measured height is 133.76~mm, as shown in Table~\ref{tab:r5}.
 
 \begin{table}[H]
 \centering
-\caption{Pending}
+\caption{Height of the vehicle measured with a caliper in 5 measurements.}
+\label{tab:r5}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Measurement} & \textbf{Height [mm]} \\
+\hline
+1 & 133.55 \\
+\hline
+2 & 133.94 \\
+\hline
+3 & 133.67 \\
+\hline
+4 & 133.78 \\
+\hline
+5 & 133.86 \\
+\hline
+\textbf{Average} & \textbf{133.76} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{R6 -- Course technology}
+The mandatory items of the course that are present in the final design are listed in Table~\ref{tab:r6}.
+
+\begin{table}[H]
+\centering
+\caption{Number of analogue sensors, analogue filters and custom PCBs in the final design.}
 \label{tab:r6}
-\begin{tabular}{|l|c|}
+\begin{tabular}[H]{|l|c|}
 \hline
 \textbf{Item} & \textbf{Count} \\
 \hline
@@ -110,13 +132,17 @@ Custom PCB & 1 \\
 \end{tabular}
 \end{table}
 
-\subsection{R8 -- Collector accessibility}
+\subsection{R7 -- Area coverage}
+The results for this requirement are pending.
 
-\begin{table}[H]
+\subsection{R8 -- Collector accessibility}
+The collector was detached 5 times. In every attempt the collector was detached in less than 30~seconds, as shown in Table~\ref{tab:r8}.
+
+\begin{table}[h]
 \centering
-\caption{Pending}
+\caption{Collector detachment test: result of each of the 5 attempts for the required detachment time of less than 30~s.}
 \label{tab:r8}
-\begin{tabular}{|c|c|}
+\begin{tabular}[H]{|c|c|}
 \hline
 \textbf{Attempt} & \textbf{Detachment time $<30$~s} \\
 \hline
@@ -134,10 +160,11 @@ Custom PCB & 1 \\
 \end{table}
 
 \subsection{R9 -- Notifying collector maintenance}
+The mass of rice corresponding to a full collector (100\%) was 92~g. The blockage was detected when 82~g of rice was in the collector, which corresponds to a fill level of about 89\%. The values are summarised in Table~\ref{tab:r9}.
 
-\begin{table}[H]
+\begin{table}[h]
 \centering
-\caption{Pending}
+\caption{Rice mass at a full collector and at the moment the blockage was detected, with the corresponding fill level.}
 \label{tab:r9}
 \begin{tabular}{|l|c|}
 \hline
@@ -153,10 +180,11 @@ Fill level at detection & $\approx 89$\% \\
 \end{table}
 
 \subsection{R10 -- Notifying vehicle assistance}
+The vehicle was deliberately trapped in 5 attempts. In every attempt the notification was sent to the app after the vehicle had been stuck for at least 20~s, as shown in Table~\ref{tab:r10}.
 
 \begin{table}[H]
 \centering
-\caption{Pending}
+\caption{Stuck notification test: whether the notification was sent to the app and whether it came after at least 20~s, for each of the 5 attempts.}
 \label{tab:r10}
 \begin{tabular}{|c|c|c|}
 \hline
@@ -176,33 +204,36 @@ Fill level at detection & $\approx 89$\% \\
 \end{table}
 
 \subsection{R11 -- Noise limitation}
+The noise level was measured at a distance of 1~m from the vehicle, once with the vehicle at rest and once while it was moving. The measurements are shown in Figure~\ref{fig:noise}.
 
 \begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth, height=10cm, keepaspectratio]{images/Noise Limitation Rest.jpeg}
-    \caption{Pending}
+    \caption{Noise level with the vehicle at rest.}
     \label{fig:chart-1}
   \end{subfigure}
   \hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth, height=10cm, keepaspectratio]{images/Noise Limitation Moving.jpeg}
-    \caption{Pending}
+    \caption{Noise level with the vehicle moving.}
     \label{fig:chart-2}
   \end{subfigure}
+  \caption{Noise level measured at a distance of 1~m from the vehicle.}
+  \label{fig:noise}
 \end{figure}
 
 \subsection{R12 -- Transportation}
-Pending
 The fully assembled vehicle was weighed and its mass was 1760.0~g (1.76~kg).
 
 \subsection{R13 -- Remote activation}
+The vehicle was started and stopped through the app 10 times each. All 20 commands were executed correctly, which gives a success rate of 100\%, as shown in Table~\ref{tab:r13}.
 
 \begin{table}[H]
 \centering
-\caption{Pending}
+\caption{Remote activation test: result of the 10 start commands and 10 stop commands sent through the app.}
 \label{tab:r13}
 \begin{tabular}{|c|c|c|}
 \hline
@@ -234,5 +265,4 @@ The fully assembled vehicle was weighed and its mass was 1760.0~g (1.76~kg).
 \end{table}
 
 \subsection{R14 -- Battery Indication}
-Pending
-
+The results for this requirement are pending.
