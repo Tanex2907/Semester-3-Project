@@ -69,20 +69,14 @@ into smaller sub-functions. \autoref{tab:locomotion_morphology} shows the main o
 \label{tab:locomotion_morphology}
 \end{table}
 
-For transferring torque from the motors to the wheels, a direct drive hub connects the motor shaft 
-straight to the wheel to keep the layout simple. A timing belt and pulley or a spur gearbox train lets us offset 
-the motor position and add extra gear reduction if needed.
+For transferring torque from the motors to the wheels, a direct drive hub keeps the part count low and saves space inside the chassis. A timing belt and pulley or a spur gearbox train takes up more room, but lets us move the motors away from the wheels and add extra torque through gear reduction if needed.
 
-For steering and wheel layout, differential drive uses two independent drive wheels together with one 
-or two passive casters (a 3-wheel or 4-wheel setup). This allows the robot to spin in place without needing 
-a dedicated steering motor. Another option is a tricycle layout, where a servo turns a single steering wheel, 
-while omnidirectional and 4-wheel steer setups drive all four wheels directly.
+For steering and wheel layout, differential drive (in a 3-wheel or 4-wheel setup) lets the robot turn in place using only two motors, which keeps both cost and internal space down. A tricycle layout makes driving straight simpler with one steered wheel, though it needs an extra steering servo and more room to turn. Omnidirectional and 4-wheel steer setups give better maneuverability in tight spaces, but require four motors, which increases budget, weight, and power use.
 
+For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors keep weight and size down while giving enough torque and continuous speed for our 0.2~m/s target, with simple speed control through PWM\nomenclature{PWM}{Pulse Width Modulation}. Stepper motors (like NEMA~17) would give us accurate travel distance and turning angles without needing external encoders, though they add weight and draw high current even when stopped, which hurts battery life. Continuous rotation servos simplify wiring since the driver electronics are built in, but they tend to be slower and have less consistent speed under load.
 For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox 
 and can be speed-controlled using PWM. Stepper motors (like NEMA 17) move in discrete steps without needing 
 external encoders, while continuous rotation servos come with simple built-in drive electronics.
-\todo[inline]{Reads weirdly. Feels like a listing of how the motors work and not what they would bring to the table
-when it comes to the project.}
 
 To control the drive motors from the microcontroller, we looked at dual H-bridge drivers. The L298N is a common 
 general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional 

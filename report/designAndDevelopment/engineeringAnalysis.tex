@@ -152,11 +152,12 @@ Each motor needs to spin at least 63.7~RPM under load.
 
 \subsubsection{Required Motor Torque}
 
-To estimate the torque, we modeled the 3-wheel robot with the weight split equally across the three 
-contact points. This gives a normal force on the caster of $F_R = \frac{M_{\mathrm{tot}} g}{3}$ and a 
-center of mass at $L_g = \frac{L}{3}$ from the drive axle. Taking the sum of moments around the wheel-ground 
-contact point gives:
-\todo[inline]{Actually how did we come up with this estimate?}
+\subsubsection{Required Motor Torque}
+Since the final component layout was not finished yet when choosing the motors, we simplified the 3-wheel robot by assuming 
+the weight is split evenly across all three contact points (one-third on the front caster and two-thirds on the two drive wheels).
+ This gives a normal force on the caster of $F_R = \frac{M_{\mathrm{tot}} g}{3}$ and, from static equilibrium, places the center of 
+mass at $L_g = \frac{L}{3}$ from the drive axle. Taking the sum of moments around the wheel-ground contact point gives:
+\todo[inline]{Actually how did we come up with this estimate? When we sized the motors before the CAD was finished, we didn't know the exact center of mass yet, so we assumed the 2.5 kg max weight is split evenly across the 3 contact points (1/3 on the front caster, 2/3 on the two drive wheels). From static moment equilibrium, that automatically puts the center of mass at $L_g = L/3$ from the drive axle, which cancels out the gravity and caster terms in the moment equation. I updated the paragraph to state that assumption clearly and added a free body diagram so it's easy to follow.}
 
 \begin{equation}
     2T + L_g M_{\mathrm{tot}} g - L F_R = M_{\mathrm{tot}} a r

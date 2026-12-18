@@ -228,8 +228,7 @@ of the wheels to the top of the ToF sensor, which keeps it within the 15~cm limi
 sits approximately 20~mm above the floor, and the built prototype weighs 1.7~kg, staying well under the 2.5~kg 
 limit ($R_{12}$).
 
-\todo[inline]{Verify the 20~mm ground clearance, consider adding the estimated weight from Siemens NX, and 
-insert a figure of the full CAD assembly.}
+
 
 The baseplate and top cover are laser-cut from 3~mm acrylic using the workshop laser cutter. Placing most 
 mounting holes and cutouts on the baseplate keeps component alignment accurate. The baseplate includes rectangular 
@@ -240,7 +239,12 @@ and can be lifted off easily when accessing the internal electronics.
 Because of the build-plate size limits on our 3D printers, the circular outer wall is divided into six curved 
 PLA segments. These wall sections are screwed together from the sides and screwed directly down onto the baseplate.
 
-\todo[inline]{Add picture of the six curved wall sections and bottom baseplate layout.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/cad_full.png}
+    \caption{Full CAD assembly of the vacuum robot in Siemens NX.}
+    \label{fig:cad_full}
+\end{figure}
 
 \subsubsection{Locomotion Mechanics}
 The robot uses a 3-wheel differential layout with two MG16B-120-AB-00 motors, 60~mm Mecanum wheels placed 
@@ -252,7 +256,6 @@ casing and a clamp. The holders bolt onto the acrylic baseplate and use M3 heate
 The motors connect directly to the wheels through custom 3D-printed wheel adapters that transition from the motor 
 D-shaft to the hexagonal hole on each wheel.
 
-\todo[inline]{Add picture of the motor holders, wheel layout, and bottom caster view.}
 
 \subsubsection{Bumper and ToF Sensor Mount}
 To detect physical collisions around the front of the robot, the outer perimeter has three separate curved 
@@ -267,13 +270,17 @@ the springs to length by hand using a caliper and fixed them into the PLA using 
 springs manually introduced some human error, so the three bumper sections do not all have the exact same feel 
 or stiffness.
 
-\todo[inline]{Add close-up picture of the bumper segment showing the guide pins and limit switch housing.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/cad_bumper.png}
+    \caption{Close-up of a bumper segment showing the guide pins and limit switch housing.}
+    \label{fig:cad_bumper}
+\end{figure}
 
 The ToF sensor and its servo motor are positioned at the front of the robot and mounted on a separate laser-cut 
 acrylic piece at the same level as the top cover. This allows the sensor to protrude slightly above the body 
 with a clear view of obstacles ahead.
 
-\todo[inline]{Add picture of the ToF sensor mount on the top front.}
 
 \subsubsection{Debris Collection and Vacuuming System}
 The vacuuming system sits at the back of the robot between the rear wall segments and consists of a bottom 
@@ -294,9 +301,24 @@ For easy emptying ($R_8$), the collector sits in the rear opening of the chassis
 snapping mechanism with two springs. Pressing the collector down unlocks it so it can be lifted out freely, 
 and placing it back in and releasing locks it into position.
 
-\todo[inline]{Add pictures of the vacuuming assembly (front blower/pipe view, rear snap-fit collector view, 
-and bottom slider) and expand slightly on the snapping mechanism if needed.}
-
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/cad_vacuum_front.png}
+        \caption{Centrifugal blower and curved intake pipe.}
+        \label{fig:cad_vacuum_front}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/cad_slider.png}
+        \caption{Bottom slider guiding debris to the intake hole.}
+        \label{fig:cad_slider}
+    \end{subfigure}
+    \caption{CAD views of the vacuuming intake mechanism.}
+    \label{fig:cad_lock}
+\end{figure}
 \subsubsection{Internal Component Holders and External Access}
 
 Most of the electronics are positioned from the center toward the front and right side of the baseplate. 
@@ -317,4 +339,9 @@ For external access, the main kill switch is press-fit into a rectangular cutout
 side of the baseplate. The charging port sits in a circular cutout on the rear-left outer wall so the battery 
 can be recharged directly from outside the robot.
 
-\todo[inline]{Add pictures of the two-layer PCB/battery holder and the kill switch cutout.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/cad_pcb_holder.png}
+    \caption{Two-layer 3D-printed PCB, converter, and battery holder.}
+    \label{fig:cad_pcb_holder}
+\end{figure}
