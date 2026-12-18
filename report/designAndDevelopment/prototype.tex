@@ -42,7 +42,7 @@ the robot transitions to the Backwards state to move away from the edge or obsta
 After driving backwards for a certain time, the robot transitions to the Turning state to adjust 
 its direction and then back to the Forwards state to continue its operation.
 
-In case the App is sending a cmd to stop the robot, the Vacuum enters the Fullstop state, halting the vacuum blower and stoping
+In case the App is sending a command to stop the robot, the Vacuum enters the Fullstop state, halting the vacuum blower and stoping
 the locomotion Motors.
 This state is also entered, if the Battery is low or the Robot is stuck, which will both be discussed in further detail.
 
@@ -130,14 +130,15 @@ The app has three pages the user can interact with.
 
 The home page is displaying the start and stop Button to the user and also displays a timer,
 to let the user know for how long the vacuum has been runnigng, as well as crucial data like the battery capacity
-as well as the collector capacity.
+as well as the collector capacity. \autoref{fig:start_screen}
 
 The second page is the stats page, where tertiary statistics are displayed.
 There is a division between live data that is coming from the vacuum itself and Historical data that we are tracking
 for each user. Historical data includes the total runtime of the vacuum as well as the amount of times the robot has 
-been started or not.
+been started or not. \autoref{fig:stats_screen}
 
 The last page is the Settings page, where the Vacuum-ID can be set and the historical data can be reset.
+\autoref{fig:settings_screen}
 
 \subsection{Mechanical Implementation}
 \label{subsec:mechanical_implementation}
