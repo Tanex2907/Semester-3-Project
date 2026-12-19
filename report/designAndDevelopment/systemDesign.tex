@@ -1,9 +1,5 @@
 \section{System Design}
 
-\todo[inline]{This seems to be missing the current sensor. Please explain what it does that it is low side and also
-name the filter and the calculations for that in the engineering analysis then. We definetly dont wanna miss that since
-it was one of the mandatory requirements}
-
 \subsection{Electronic Design}
 
 The electrical system was designed around a dedicated PCB intended to act as the central 
@@ -14,7 +10,6 @@ allowing their connections to be organized and centralized.
 Furthermore, a protection system was designed to reduce the risk of short circuits and prevent 
 damage to the electronic components.
 A dedicated charging port was also incorporated into the design to allow the robot's battery to be recharged.
-\todo[inline]{Maybe quick explainer why it prevents shorts}
 
 \subsubsection{12 to 3.3V Regulation}
 
@@ -55,7 +50,7 @@ was made to minimise potential electromagnetic interference caused by the switch
 components of the converter, which could affect nearby electronic circuits.
 
 \subsubsection{Circuit Safety}
-
+\label{circuit safety}
 The robot's electronic system must be protected against short circuits, excessive current and potential 
 damage to its components. To achieve this, we designed a protection system consisting of four main stages, 
 each serving a different purpose.
@@ -73,16 +68,26 @@ resistance of the shunt is very small, the resulting voltage drop is also small.
 this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} 
 pin of the microcontroller. This allows the software to monitor the current flowing through the system. 
 Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the 
-quality of the measured signal.
+quality of the measured signal. The calculations for te filter can be found in \autoref{subsec:filter_calculations}
 
 Finally, the fourth stage is an electronic switch controlled by the microcontroller. 
 This allows the power supply to the motors and other non-3.3 $V$ loads to be disconnected while keeping the 
 3.3 $V$ electronics powered. By monitoring the system and applying predefined conditions in the software, 
 the microcontroller can activate this switch to stop the motors in situations such as an emergency or 
 excessive current consumption.
-\todo[inline]{This is a high side swithc and I would love some references here as well.}
-\todo[inline]{Showing the schematic of this would be very good to understand better what is going on.
-Can also be in appendix.}
+
+A photograph of the electronic switch schematic is provided in \autoref{fig:electronic switch} for reference.
+
+\subsubsection{Current sensing}
+As explained in \autoref{circuit safety}, the current-sensing circuit is not only used for safety purposes but also provides information that can be used to estimate the remaining battery capacity.
+
+The current is measured using the TSC214ICT, a current-sensing amplifier that supports both high-side and low-side current measurement. High-side current sensing measures the current flowing through the positive supply line, placing the sensing resistor between the battery's positive terminal and the load. In contrast, low-side current sensing measures the current through the ground return path, placing the sensing resistor between the load's ground connection and the battery's negative terminal.
+
+For this project, the sensor was configured for high-side current sensing. This allows the current supplied by the battery to be monitored without introducing an additional voltage drop into the system's ground connection.The electronic switch was also implemented on the high side, following the same principle. Its design and operation are explained in \autoref{circuit safety}.
+
+This is achieved through a method known as coulomb counting, which estimates the amount of charge consumed by measuring the current flowing through the battery over time. By keeping track of the charge used, the system can estimate the remaining battery capacity and determine the percentage of charge left.
+
+The implementation of this method, including the corresponding circuit and calculations, is presented in \autoref{current sensing}.
 
 \subsubsection{Battery Charging}
 
@@ -95,8 +100,8 @@ robot's electronics during charging.
 To avoid having to disassemble the robot whenever the battery needs to be recharged, a dedicated charging 
 port was integrated into the robot's structure. The charging connection consists of an external male power 
 jack connector and a female connector mounted directly into the robot's structure. This allows the charger 
-to be connected externally, making the battery easier to access and recharge without opening the robot.
-\todo[inline]{Short lil diagram maybe to visualize this whole thing nicer}
+to be connected externally, making the battery easier to access and recharge without opening the robot. 
+A diagram is available in \autoref{fig:charging}
 
 \subsubsection{Temperature sensing}
 
@@ -115,8 +120,7 @@ The sensor consists of an emitter positioned on one side of the collector and a 
 
 The emitter continuously sends an infrared signal towards the receiver. When the collected debris reaches a 
 certain level and interrupts the signal, the receiver detects the change and sends a signal to the microcontroller. 
-This allows the system to notify the user when the debris collector needs to be emptied.
-\todo[inline]{Reference maybe. Maybe img idk.}
+This allows the system to notify the user when the debris collector needs to be emptied.The behavour of it is explained in \autoref{subsec:notify collector}.
 
 \subsubsection{Vacuuming}
 
@@ -140,29 +144,25 @@ The DRI0044\cite{DRI0044} acts as an interface between the microcontroller and t
 logic operates at 3.3 $V$, making it compatible with the ESP32, while the motors are powered by the robot's 
 12 $V$ supply. The driver allows the two motors to be controlled independently and supports a motor supply 
 voltage of 12 $V$ and an output current of up to 1.2 $A$.
-\todo[inline]{Jessica also mentioned this component so no need to explain why we picked it afaik}
 
 Additionally, the BMI270 gyroscope\cite{gyroscope} was integrated into the main PCB to measure the robot's 
 rotational movement. It also operates at 3.3 $V$ and communicates with the microcontroller through the PCB. 
-This sensor provides angular velocity measurements that can be used by the control system to monitor the robot's rotation.
-\todo[inline]{Im not aware that we said why we picked that one or why we have a gyro at all so that has to be added}
+This sensor provides angular velocity measurements that is used by the control system to monitor the robot's rotation.
 
 \subsubsection{PCB Design}
 
 The PCB was designed using KiCad, as mentioned in \autoref{sec:Methods and Tools}. It includes a connector to 
 the battery, which is connected through the fuse and the killswitch. From there, the current flows through the 
 current sensing circuit. Afterwards, it is divided into two paths: one leading to the electronic switch and 
-the other to the 12$V$ to 3.3$V$ regulator.
-\todo[inline]{We definetly want an image of the schematic somewhere}
-\todo[inline]{Best case is we have an image of all parts of the schematic}
+the other to the 12$V$ to 3.3$V$ regulator. This is shown in \autoref{fig:power schematic}
 
 From the electronic switch, the power is distributed to the buck converter and the motors through their respective 
 drivers. The buck converter then supplies power to all the 5$V$ lines.
 
 Regarding the 3.3$V$ line, it supplies the microcontroller, an ESP32-WROOM32 module\cite{ESP}, as well as the 
 other 3.3$V$ components. The PCB includes connections for every ESP32 pin used in the system, as well as 
-connectors for all external electronic components.
-\todo[inline]{Isnt this doubled?}
+connectors for all external electronic components seen in \autoref{fig:shield}.
+ The motors can be seen in \autoref{fig:motor_schematic} and the sensors in \autoref{fig:sensor schematic}.
 
 \subsection{Software Design}
 

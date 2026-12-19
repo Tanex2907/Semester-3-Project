@@ -550,6 +550,36 @@ INPUT ./images/Simulation_screenshot.png
 INPUT ./appendix/design.tex
 INPUT ./appendix/design.tex
 INPUT appendix/design.tex
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
 INPUT ./images/start_screen.png
 INPUT ./images/start_screen.png
 INPUT ./images/start_screen.png
@@ -585,6 +615,7 @@ INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb
