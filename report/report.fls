@@ -427,6 +427,11 @@ INPUT ./images/Bastrophedon Sweep.png
 INPUT ./designAndDevelopment/evaluation.tex
 INPUT ./designAndDevelopment/evaluation.tex
 INPUT designAndDevelopment/evaluation.tex
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
 INPUT ./designAndDevelopment/systemDesign.tex
 INPUT ./designAndDevelopment/systemDesign.tex
 INPUT designAndDevelopment/systemDesign.tex
@@ -445,6 +450,32 @@ INPUT ./images/NetworkArcitecture.png
 INPUT ./images/NetworkArcitecture.png
 INPUT ./images/NetworkArcitecture.png
 INPUT ./images/NetworkArcitecture.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
 INPUT ./designAndDevelopment/engineeringAnalysis.tex
 INPUT ./designAndDevelopment/engineeringAnalysis.tex
 INPUT designAndDevelopment/engineeringAnalysis.tex
@@ -461,6 +492,11 @@ INPUT ./images/EventLoop.png
 INPUT ./images/EventLoop.png
 INPUT ./images/EventLoop.png
 INPUT ./images/EventLoop.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
 INPUT ./results/experimentalSetup.tex
 INPUT ./results/experimentalSetup.tex
 INPUT results/experimentalSetup.tex
@@ -472,7 +508,6 @@ INPUT ./images/Noise Limitation Rest.jpeg
 INPUT ./images/Noise Limitation Rest.jpeg
 INPUT ./images/Noise Limitation Rest.jpeg
 INPUT ./images/Noise Limitation Rest.jpeg
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
 INPUT ./images/Noise Limitation Moving.jpeg
 INPUT ./images/Noise Limitation Moving.jpeg
 INPUT ./images/Noise Limitation Moving.jpeg
@@ -515,6 +550,21 @@ INPUT ./images/Simulation_screenshot.png
 INPUT ./appendix/design.tex
 INPUT ./appendix/design.tex
 INPUT appendix/design.tex
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
 INPUT ./appendix/results.tex
 INPUT ./appendix/results.tex
 INPUT appendix/results.tex

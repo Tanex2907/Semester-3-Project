@@ -1,25 +1,27 @@
 
 \begin{thenomenclature} 
 \nomgroup{A}
-  \item [{$DKK$}]\begingroup Danish Crowns\nomeqref {1.0}\nompageref{3}
-  \item [{$PLA$}]\begingroup Polylactic Acid\nomeqref {3.0}\nompageref{25}
-  \item [{$USD$}]\begingroup  United States Dollar\nomeqref {1.0}\nompageref{2}
-  \item [{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}\nompageref{27}
-  \item [{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}\nompageref{27}
-  \item [{DC}]\begingroup Direct Current\nomeqref {3.0}\nompageref{20}
-  \item [{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}\nompageref{30}
-  \item [{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}\nompageref{30}
-  \item [{GND}]\begingroup Ground\nomeqref {3.0}\nompageref{26}
-  \item [{GPIO}]\begingroup General-Purpose Input/Output\nomeqref {2.0}\nompageref{10}
-  \item [{Gyro}]\begingroup Gyroscope\nomeqref {3.17}\nompageref{38}
-  \item [{IR}]\begingroup Infrared\nomeqref {3.0}\nompageref{19}
-  \item [{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}\nompageref{19}
-  \item [{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}\nompageref{30}
-  \item [{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}\nompageref{13}
-  \item [{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}\nompageref{12}
-  \item [{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}\nompageref{28}
-  \item [{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}\nompageref{19}
-  \item [{ToF}]\begingroup Time of Flight\nomeqref {3.0}\nompageref{19}
-  \item [{WAVE}]\begingroup What-if Alternative Value Engineering\nomeqref {2.0}\nompageref{13}
+  \item [{$DKK$}]\begingroup Danish Crowns\nomeqref {1.0}\nompageref{2}
+  \item [{$PLA$}]\begingroup Polylactic Acid\nomeqref {3.0}\nompageref{20}
+  \item [{$USD$}]\begingroup  United States Dollar\nomeqref {1.0}\nompageref{1}
+  \item [{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}\nompageref{22}
+  \item [{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}\nompageref{22}
+  \item [{DC}]\begingroup Direct Current\nomeqref {3.0}\nompageref{16}
+  \item [{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}\nompageref{24}
+  \item [{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}\nompageref{24}
+  \item [{Github}]\begingroup Cloud based collaborative Code platform\nomeqref {2.0}\nompageref{11}
+  \item [{GND}]\begingroup Ground\nomeqref {3.0}\nompageref{21}
+  \item [{GPIO}]\begingroup General-Purpose Input/Output\nomeqref {2.0}\nompageref{9}
+  \item [{Gyro}]\begingroup Gyroscope\nomeqref {3.14}\nompageref{32}
+  \item [{IR}]\begingroup Infrared\nomeqref {3.0}\nompageref{15}
+  \item [{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}\nompageref{15}
+  \item [{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}\nompageref{25}
+  \item [{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}\nompageref{11}
+  \item [{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}\nompageref{10}
+  \item [{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}\nompageref{23}
+  \item [{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}\nompageref{15}
+  \item [{ToF}]\begingroup Time of Flight\nomeqref {3.0}\nompageref{15}
+  \item [{Unity}]\begingroup Video Game Engine\nomeqref {2.0}\nompageref{11}
+  \item [{WAVE}]\begingroup What-if Alternative Value Engineering\nomeqref {2.0}\nompageref{11}
 
 \end{thenomenclature}

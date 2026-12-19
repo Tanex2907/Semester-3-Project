@@ -1,6 +1,7 @@
 \section{Concept Generation}
-\todo[inline]{We should maybe mention here that we are just listing things we thought of.
-It felt very confusing reading this for the first time and not knowing what was happening}
+
+In the following, we will list the options we have considered using for different parts.
+Which components we chose with the explanation follows in \autoref{sec:eval}.
 
 \subsection{Obstacle detection}
 
@@ -10,7 +11,6 @@ Through our market research, we found that many modern models use \nomenclature{
 This technique allows a robot to build a map of its surroundings while simultaneously determining its position within 
 that environment. By continuously gathering information from its sensors, the robot can update this map and identify 
 changes or obstacles in its surroundings.
-\todo[inline]{More explanation needed. We dont say if we use it or not and also not why we dont.}
 
 Several sensing technologies can be used to provide the information required for this process.
 
@@ -37,8 +37,6 @@ These systems do not actively detect obstacles before contact.
 Instead, the robot detects a collision through mechanical switches, typically buttons, integrated 
 into the outer structure. 
 Once an obstacle is contacted, the robot changes its direction to avoid remaining blocked.
-\todo[inline]{Very confusing section. I think this has to be reworded a lil because either it is already written in
-a section before where we chose the components, or we are not explaining what we even picked. It is not in the text.}
 
 \subsection{Locomotion System}
 
@@ -71,20 +69,14 @@ into smaller sub-functions. \autoref{tab:locomotion_morphology} shows the main o
 \label{tab:locomotion_morphology}
 \end{table}
 
-For transferring torque from the motors to the wheels, a direct drive hub connects the motor shaft 
-straight to the wheel to keep the layout simple. A timing belt and pulley or a spur gearbox train lets us offset 
-the motor position and add extra gear reduction if needed.
+For transferring torque from the motors to the wheels, a direct drive hub keeps the part count low and saves space inside the chassis. A timing belt and pulley or a spur gearbox train takes up more room, but lets us move the motors away from the wheels and add extra torque through gear reduction if needed.
 
-For steering and wheel layout, differential drive uses two independent drive wheels together with one 
-or two passive casters (a 3-wheel or 4-wheel setup). This allows the robot to spin in place without needing 
-a dedicated steering motor. Another option is a tricycle layout, where a servo turns a single steering wheel, 
-while omnidirectional and 4-wheel steer setups drive all four wheels directly.
+For steering and wheel layout, differential drive (in a 3-wheel or 4-wheel setup) lets the robot turn in place using only two motors, which keeps both cost and internal space down. A tricycle layout makes driving straight simpler with one steered wheel, though it needs an extra steering servo and more room to turn. Omnidirectional and 4-wheel steer setups give better maneuverability in tight spaces, but require four motors, which increases budget, weight, and power use.
 
+For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors keep weight and size down while giving enough torque and continuous speed for our 0.2~m/s target, with simple speed control through PWM\nomenclature{PWM}{Pulse Width Modulation}. Stepper motors (like NEMA~17) would give us accurate travel distance and turning angles without needing external encoders, though they add weight and draw high current even when stopped, which hurts battery life. Continuous rotation servos simplify wiring since the driver electronics are built in, but they tend to be slower and have less consistent speed under load.
 For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox 
 and can be speed-controlled using PWM. Stepper motors (like NEMA 17) move in discrete steps without needing 
 external encoders, while continuous rotation servos come with simple built-in drive electronics.
-\todo[inline]{Why are steppers and servos named here? It is not clearly mentioned which motor we picked so has to be
-rephrased a little otherwise it is confusing}
 
 To control the drive motors from the microcontroller, we looked at dual H-bridge drivers. The L298N is a common 
 general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional 
@@ -103,12 +95,15 @@ to an intake channel and a removable dust container. The airflow pulls debris in
 detached manually for emptying.
 \todo[inline]{Possible reference here for blower stuff?}
 
-We also considered ways to detect when the dust container is full. An IR sensor mounted inside the bin can trigger 
-a notification once debris reaches a set height, while other options include an ultrasonic sensor or an optical 
-break-beam sensor placed across the container.
 
-\todo[inline]{Ask Gabriele if he considered other options for sucking.}
+To collect dust and light debris from the floor, we considered three main suction and collection concepts:
+\begin{itemize}
+    \item \textbf{Cyclone separator:} Pulls dirty air into a conical chamber so centrifugal force separates debris from the airflow before it reaches the fan.
+    \item \textbf{Motorized lower brushes with suction:} Combines vacuum suction with rotating underside roller and side brushes to actively sweep debris toward the intake, similar to commercial robot vacuums.
+    \item \textbf{Direct centrifugal blower suction:} Connects a centrifugal blower \cite{blower} directly to an intake channel and a removable dust container so airflow pulls light debris straight into the bin.
+\end{itemize}
 
+We also considered ways to detect when the dust container is full. An IR break-beam sensor mounted across the bin can trigger a notification once debris reaches a set height, while other options include an ultrasonic sensor or a load cell to measure debris weight.
 \subsection{Chassis and Manufacturing}
 
 The chassis needs to hold all the mechanical and electronic parts together while staying within our size and 
@@ -125,15 +120,12 @@ manufacturing methods:
 The electronics need to handle sensor readings, motor control, power management, and wireless communication. 
 For the main controller, a board with built-in Wi-Fi (such as an ESP32) keeps the hardware simpler than 
 combining a standard microcontroller (like an Arduino) with a separate wireless module. 
-\todo[inline]{Isnt this explained before? Without reasoning afaik but it was atleast mentioned}
 \todo[inline]{Reference missing}
 
 For user interaction, the robot is controlled remotely through an app instead of using physical 
 buttons on the body. Power is supplied by a rechargeable battery pack with voltage monitoring so the user 
 can be notified when the battery gets low.
 \todo[inline]{Voltage monitoring is technically false. We do coulomb counting which is also explained later}
-
-\todo[inline]{interface and control concepts with Lukas.}
 
 \subsection{Navigation Algorithms}
 \label{subsec:navigation_algorithms}
@@ -181,9 +173,11 @@ directions meant it would eventually clean the entire room. This approach we ref
 A small addition can be made to this model with the inclusion of an IR sensor to one of its sides, that would let 
 the robot know if it is travelling next to a wall. With this information, the robot can be ordered to "hug" the wall, 
 so it cleans the corners it was unlikely to clean going in random directions. 
-\todo[inline]{It actually cannot be ordered to hug the wall as of now.}
+
 The problem with this approach is that it can be very inefficient because the robot doesn't prioritize cleaning 
 areas it hasn't cleaned, added to that that it can easily get stuck.
 
 \todo[inline]{Very confusing section in general. Feels all over the place and Afterwards i am still confused what 
 we picked and what algorithm we chose etc.}
+\todo[inline]{Some components are just listde, while other like the esp are explained why we picked them with reasoning.
+so we should unify this.}
