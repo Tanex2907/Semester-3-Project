@@ -95,12 +95,15 @@ to an intake channel and a removable dust container. The airflow pulls debris in
 detached manually for emptying.
 \todo[inline]{Possible reference here for blower stuff?}
 
-We also considered ways to detect when the dust container is full. An IR sensor mounted inside the bin can trigger 
-a notification once debris reaches a set height, while other options include an ultrasonic sensor or an optical 
-break-beam sensor placed across the container.
 
-\todo[inline]{Ask Gabriele if he considered other options for sucking.}
+To collect dust and light debris from the floor, we considered three main suction and collection concepts:
+\begin{itemize}
+    \item \textbf{Cyclone separator:} Pulls dirty air into a conical chamber so centrifugal force separates debris from the airflow before it reaches the fan.
+    \item \textbf{Motorized lower brushes with suction:} Combines vacuum suction with rotating underside roller and side brushes to actively sweep debris toward the intake, similar to commercial robot vacuums.
+    \item \textbf{Direct centrifugal blower suction:} Connects a centrifugal blower \cite{blower} directly to an intake channel and a removable dust container so airflow pulls light debris straight into the bin.
+\end{itemize}
 
+We also considered ways to detect when the dust container is full. An IR break-beam sensor mounted across the bin can trigger a notification once debris reaches a set height, while other options include an ultrasonic sensor or a load cell to measure debris weight.
 \subsection{Chassis and Manufacturing}
 
 The chassis needs to hold all the mechanical and electronic parts together while staying within our size and 
