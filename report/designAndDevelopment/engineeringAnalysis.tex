@@ -193,9 +193,8 @@ under the 1.2~A continuous limit per channel on the DFRobot TB6612FNG driver.
 \subsection{Algorithm}
 
 Using the simulation we were able to test the algorithm we would eventually implement in the robot.
-The algorithm is the one that is explained over previously in System Design.
-\todo[inline]{Im not sure it is actually explained. I couldnt read it out of that}
-\todo[inline]{definetly needs an autoref here btw to link to it}
+The algorithm is the one that's similar to the "random angle algorithm" that is explained over previously in System Design. \ref{subsec:software_design}
+
 
 This algorithm was chosen for its ease of implementation and because it fulfilled the requirements for 
 the Area Coverage within the simulation.
@@ -219,7 +218,8 @@ The average time it takes for this algorithm to meet the requirement is above tw
 and the maximum time it took is still more than a minute away from the limit. 
 This means that even if the real model doesn't perform as well as the simulation, it will still be working 
 within a comfortable margin.
-\todo[inline]{Is this not supposed to be in the results section once we tested it. Gabriele should have at least mentioned it}
+
+\todo[inline]{Is this not supposed to be in the results section once we tested it. Gabriele should have at least mentioned it. Alain: No I don't think so, in this section, according to the instructions the result of simulation is discussed, the results should be the actual results.}
 
 Added to this, we can see the behavior of different runs by analysing how the performance 
 (as defined in the Data Collection section) evolved over time. 

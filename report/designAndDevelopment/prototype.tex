@@ -45,6 +45,7 @@ its direction and then back to the Forwards state to continue its operation.
 In case the App is sending a command to stop the robot, the Vacuum enters the Fullstop state, halting the vacuum blower and stoping
 the locomotion Motors.
 This state is also entered, if the Battery is low or the Robot is stuck, which will both be discussed in further detail.
+\todo[inline]{Could be mentioned that the states make different tasks run, as a way of reminding the reader that it is not a regular state machine in a loop but rather running on tasks depending on eventgroups.}
 
 \subsubsection{Gyroscope Sensor}
 One of the key aspects of our movement system is the Gyroscope sensor, which is used to measure the robot's orientation.
@@ -55,11 +56,15 @@ This allows the robot to navigate around obstacles and continue its operation wi
 The reason we are using a random degree is to make sure that the robot does not get stuck in a loop of turning in 
 the same direction and hitting the same obstacle over and over again.
 
+\todo[inline]{Maybe we also mention that if the gyroscope doesnt detect accelereation it leads to the robot sending a notification and stopping?}
+
 \subsubsection{ToF Sensor}
 
 Another key component of our system is the ToF sensor. As this is communicating via i2c, it is polled every 50ms to get the
 distance between the robot and any obstacles that are in its path.
 If the distance is less than 15cm, then we enter the TURNING state. This allows us to avoid collisions.
+
+\todo[inline]{Here too if the distance it reads doesn't change.}
 
 \subsubsection{Current Sensor}
 \label{current sensing}
@@ -124,6 +129,8 @@ For our Server, we are using a custom Server with mosquitto installed.
 All data that is transmitted through this server is TLS encrypted.
 The benefit of hosting our own MQTT broker is, that we can send unlimited amounts of messages
 between different nodes.
+\todo[inline]{Nomenclature for mosquitto??idk what that is}
+\todo[inline]{Nomenclature for TLS too}
 
 \subsubsection{App implementation}
 The app has three pages the user can interact with.

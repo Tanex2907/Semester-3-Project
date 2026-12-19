@@ -4,21 +4,22 @@
 \nomenclatureentry{aPCB@[{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}|nompageref}{10}
 \nomenclatureentry{aNX@[{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}|nompageref}{11}
 \nomenclatureentry{aWAVE@[{WAVE}]\begingroup What-if Alternative Value Engineering\nomeqref {2.0}|nompageref}{11}
+\nomenclatureentry{aKiCad@[{KiCad}]\begingroup PCB design/electronics CAD softawre\nomeqref {2.0}|nompageref}{11}
 \nomenclatureentry{aGithub@[{Github}]\begingroup Cloud based collaborative Code platform\nomeqref {2.0}|nompageref}{11}
 \nomenclatureentry{aUnity@[{Unity}]\begingroup Video Game Engine\nomeqref {2.0}|nompageref}{11}
-\nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}|nompageref}{16}
-\nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{16}
-\nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{16}
-\nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{16}
-\nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{17}
-\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{17}
-\nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{17}
-\nomenclatureentry{a$PLA$@[{$PLA$}]\begingroup Polylactic Acid\nomeqref {3.0}|nompageref}{21}
-\nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{22}
-\nomenclatureentry{aA@[{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}|nompageref}{23}
-\nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{23}
-\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{24}
-\nomenclatureentry{aFlutter@[{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}|nompageref}{25}
-\nomenclatureentry{aFreeRTOS@[{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}|nompageref}{25}
-\nomenclatureentry{aMQTT@[{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}|nompageref}{26}
-\nomenclatureentry{aGyro@[{Gyro}]\begingroup Gyroscope\nomeqref {3.17}|nompageref}{35}
+\nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}|nompageref}{15}
+\nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{15}
+\nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{15}
+\nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{15}
+\nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{16}
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{16}
+\nomenclatureentry{aDC@[{DC}]\begingroup Direct Current\nomeqref {3.0}|nompageref}{16}
+\nomenclatureentry{a$PLA$@[{$PLA$}]\begingroup Polylactic Acid\nomeqref {3.0}|nompageref}{20}
+\nomenclatureentry{aGND@[{GND}]\begingroup Ground\nomeqref {3.0}|nompageref}{21}
+\nomenclatureentry{aA@[{A}]\begingroup Ampere, unit from SI for current\nomeqref {3.0}|nompageref}{22}
+\nomenclatureentry{aADC@[{ADC}]\begingroup Analog to Digital Converter\nomeqref {3.0}|nompageref}{22}
+\nomenclatureentry{aPWM@[{PWM}]\begingroup Pulse Width Modulation\nomeqref {3.0}|nompageref}{23}
+\nomenclatureentry{aFlutter@[{Flutter}]\begingroup Framework for building cross-platform applications\nomeqref {3.0}|nompageref}{24}
+\nomenclatureentry{aFreeRTOS@[{FreeRTOS}]\begingroup Real Time Operating System\nomeqref {3.0}|nompageref}{24}
+\nomenclatureentry{aMQTT@[{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}|nompageref}{25}
+\nomenclatureentry{aGyro@[{Gyro}]\begingroup Gyroscope\nomeqref {3.17}|nompageref}{34}

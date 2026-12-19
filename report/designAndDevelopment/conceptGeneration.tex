@@ -141,20 +141,19 @@ a series of criteria, often prioritizing discovering more information and avoidi
 It would also be possible for it to keep track of where it has passed and the area it has cleaned,
 prioritizing cleaning areas it hasn't visited.
 
-It could even be possible to keep record of the room it cleans and in subsequent runs use FastSLAM, 
-an algorithm that implements a Monte Carlo method: From the data it starts receiving,
+It could even be possible to keep record of the room it cleans and in subsequent runs use FastSLAM \cite{FastSLAM}, 
+an algorithm that implements a Monte Carlo \cite{MonteCarlo} method: From the data it starts receiving,
 it keeps track of several particles in the map of where the robot could be located, 
 assigning more weight to the particles that match the sensor data the best.
-\todo[inline]{REFERENCE MISSING}
 
 Using ToF sensors or IR sensors can still allow for some degree of smart cleaning. 
-A Boustrophedon Sweep (otherwise known as a lawnmower sweep, as it travels through an area back and forth)of the 
-room could work very efficiently in some room and obstacle configurations while not so much in others.
+A Boustrophedon Sweep \cite{Boustrophedon},otherwise known as a lawnmower sweep, travels straight until it reaches an edge and then it turns to the right, travels its own diameter, turns right again and resumes traveling straight; when it reaches the next edge it turns to the left twice instead.  
+Using this algorithm to clean the room could work very efficiently in some room and obstacle configurations while not so much in others.
 As it sweeps through the area, it doesn't map its position but simply adapts to the obstacles it encounters and 
 tries to continue following its path. However, this algorithm  has problems if encounters obstacles in the 
 middle of the room. As it can be seen in the following figure, the robot might encounter the obstacle from above 
 first and miss the part of the room behind it.
-\todo[inline]{REFERENCE MISSING}
+
 
 \begin{figure}[H]
     \centering
@@ -175,6 +174,6 @@ The problem with this approach is that it can be very inefficient because the ro
 areas it hasn't cleaned, added to that that it can easily get stuck.
 
 \todo[inline]{Very confusing section in general. Feels all over the place and Afterwards i am still confused what 
-we picked and what algorithm we chose etc.}
+we picked and what algorithm we chose etc. Alain: this section is not supposed to clear up what was selected, just the concepts we considered, the next section is where we say which of these options were selected and why.}
 \todo[inline]{Some components are just listde, while other like the esp are explained why we picked them with reasoning.
 so we should unify this.}
