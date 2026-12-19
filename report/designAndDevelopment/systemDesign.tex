@@ -23,10 +23,9 @@ in the laboratory, it allowed us to test the voltage regulation circuit at an ea
 it into the PCB. Furthermore, its low unit cost made it a suitable option for the project, particularly when 
 purchased in larger quantities.
 
-Regarding the implementation, the TO-220 package was selected due to its availability and ease of soldering. 
+Regarding the implementation, the TO-220 package was selected due to its availability and ease of soldering as it is a through-hole component. 
 The output voltage was set using two resistors: $R_1 = 240\,\Omega$ and $R_2 = 390\,\Omega$, as shown in 
 \autoref{fig:LM317T}. 
-\todo[inline]{Ease of soldering is because of through hole so we could mention that here}
 
 Additionally, two capacitors were connected between the input and GND\nomenclature{GND}{Ground}, and between 
 the output and GND, respectively. These capacitors help improve regulator stability and reduce voltage fluctuations.
@@ -134,12 +133,7 @@ These switches detect physical contact with obstacles and provide the controller
 initiate the corresponding recovery manoeuvre.
 
 \subsubsection{Locomotion Electronics}
-
-The robot requires motors to move around its environment. For this purpose, two DC motors were selected. 
-They model is the HG16-120-AB-00\cite{locomotion_motors}, each connected to one of the driving wheels. 
 Both motors are connected to the main PCB and controlled by a motor driver integrated into the board.
-\todo[inline]{This is actually mentioned already by Jessica which motors we choose so I think we can remove that here}
-
 The DRI0044\cite{DRI0044} acts as an interface between the microcontroller and the motors. Its control 
 logic operates at 3.3 $V$, making it compatible with the ESP32, while the motors are powered by the robot's 
 12 $V$ supply. The driver allows the two motors to be controlled independently and supports a motor supply 

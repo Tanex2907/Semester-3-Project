@@ -35,13 +35,11 @@ Therefore, selecting suitable motors was one of the first considerations during 
 
 The motor selection was based on the estimated torque required to move the robot at the speed established in 
 the problem formulation. Calculations were performed to determine the approximate torque requirements and 
-identify suitable motors for the application.
-\todo[inline]{link to the Calculations}
+identify suitable motors for the application.These calculations are shown in \autoref{subsec:motor_torque}.
 
 Another important aspect was the vacuum generation system.
 To collect debris from the floor, a centrifugal blower was selected to generate the airflow required for 
 suction and transport the collected material into the dust container.
-\todo[inline]{If there are calculations also link them here}
  
 \subsubsection{Electrical concept}
 For the vacuum robot to operate, an electronic system capable of controlling its different components was required.
@@ -117,19 +115,16 @@ to be organized and centralized.
 Furthermore, a protection system was designed to reduce the risk of short circuits and prevent damage to 
 the electronic components. A dedicated charging port was also incorporated into the design to allow the robot's
 battery to be recharged.
-\todo[inline]{Either explain the protection system more in detail and what is meant by it or link images}
+\todo[inline]{Either explain the protection system more in detail and what is meant by it or link images. Luis:it is explained in the system design part.}
 
 \subsubsection{Software Design}
 The software was developed to provide both manual control and autonomous operation through a mobile application.
 
 During autonomous operation, the robot uses its sensors to detect nearby obstacles.
 When an object is detected within a predefined distance, the robot changes its direction to avoid a collision.
-\todo[inline]{Should we maybe name the exact distance? Possibly provide a code snippet?}
+\todo[inline]{Should we maybe name the exact distance?I dont think so as it is speficic data that is mentioned after. it is not important the exact distance in this section. Possibly provide a code snippet?If it is mentioned then after}
 
-If a collision occurs despite this detection, the robot follows a recovery procedure:
-it moves backwards and then turns to change its direction.
-This allows it to continue navigating its surroundings.
-\todo[inline]{This is either explained here or im my software part. Might be doubled}
+If a collision occurs despite this detection, the robot follows a recovery procedure so it can continue navigating the surroundings.
 
 \subsection{Integration}
 
@@ -140,7 +135,7 @@ complete robot.
 The first stage involved assembling the mechanical structure and installing the electronic components in their 
 designated positions. Once the hardware was in place, the different electronic systems were connected and integrated 
 with the software one by one.
-\todo[inline]{Also possibly double explained then by me (Lukas) in my paragraph}
+\todo[inline]{Also possibly double explained then by me (Lukas) in my paragraphLuis:??? what where did you mention this}
 
 Afterwards, the individual software functionalities were combined to allow the robot to operate as a complete system. 
 This included communication between the mobile application and the robot, sensor readings, motor control and 
@@ -151,4 +146,14 @@ Whenever an issue was identified, the necessary modifications were made and the 
 This iterative process helped improve the overall operation of the robot.
 
 \todo[inline]{Maybe we should include a segment about the workflow in the group? Like how we delegated work and that we
-iterated in weekly cycles etc.}
+iterated in weekly cycles etc. Luis:Might be good to add yeah}
+
+\subsection{Project Management}
+
+The project is coordinated by one of the group members, who takes responsibility for maintaining a clear project scope and ensuring that the work progresses according to the established schedule.
+
+The project leader organises the work into weekly iterations, assigning tasks to each group member and defining the objectives to be achieved during each period. At the end of every iteration, the group holds a meeting to review the progress made by each member, discuss any difficulties encountered and evaluate whether the planned objectives have been met.
+
+Based on the outcome of these meetings, new tasks are assigned and the objectives for the following iteration are established. If any issues or delays are identified, the necessary adjustments are made to keep the project on track.
+
+The purpose of this management approach is to maintain an organised workflow, ensure that responsibilities are clearly distributed and identify potential problems early enough to address them before the deadlines established by the supervisors.
