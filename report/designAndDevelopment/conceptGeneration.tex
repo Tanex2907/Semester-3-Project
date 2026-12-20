@@ -70,7 +70,6 @@ For transferring torque from the motors to the wheels, a direct drive hub keeps 
 
 For steering and wheel layout, differential drive (in a 3-wheel or 4-wheel setup) lets the robot turn in place using only two motors, which keeps both cost and internal space down. A tricycle layout makes driving straight simpler with one steered wheel, though it needs an extra steering servo and more room to turn. Omnidirectional and 4-wheel steer setups give better maneuverability in tight spaces, but require four motors, which increases budget, weight, and power use.
 
-For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors keep weight and size down while giving enough torque and continuous speed for our 0.2~m/s target, with simple speed control through PWM\nomenclature{PWM}{Pulse Width Modulation}. Stepper motors (like NEMA~17) would give us accurate travel distance and turning angles without needing external encoders, though they add weight and draw high current even when stopped, which hurts battery life. Continuous rotation servos simplify wiring since the driver electronics are built in, but they tend to be slower and have less consistent speed under load.
 For the drive motors, brushed DC\nomenclature{DC}{Direct Current} geared motors include an internal gearbox 
 and can be speed-controlled using PWM. Stepper motors (like NEMA 17) move in discrete steps without needing 
 external encoders, while continuous rotation servos come with simple built-in drive electronics.
@@ -86,11 +85,6 @@ custom 3D-printed wheel adapters made to match our shaft and wheel dimensions. W
 separate support axle, a flexible shaft coupling can also be used to compensate for small alignment errors.
 
 \subsection{Debris Collection and Vacuuming}
-
-To collect dust and light debris from the floor, the main concept considered is a centrifugal blower connected 
-to an intake channel and a removable dust container. The airflow pulls debris into the bin, which can then be 
-detached manually for emptying.
-\todo[inline]{Possible reference here for blower stuff?}
 
 
 To collect dust and light debris from the floor, we considered three main suction and collection concepts:
@@ -172,8 +166,3 @@ so it cleans the corners it was unlikely to clean going in random directions.
 
 The problem with this approach is that it can be very inefficient because the robot doesn't prioritize cleaning 
 areas it hasn't cleaned, added to that that it can easily get stuck.
-
-\todo[inline]{Very confusing section in general. Feels all over the place and Afterwards i am still confused what 
-we picked and what algorithm we chose etc. Alain: this section is not supposed to clear up what was selected, just the concepts we considered, the next section is where we say which of these options were selected and why.}
-\todo[inline]{Some components are just listde, while other like the esp are explained why we picked them with reasoning.
-so we should unify this.}

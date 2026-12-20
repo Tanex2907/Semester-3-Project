@@ -166,7 +166,6 @@ connectors for all external electronic components seen in \autoref{fig:shield}.
 
 \subsection{Software Design}
 \label{subsec:software_design}
-\todo[inline]{go over this in the second pass cause its my own}
 
 \subsubsection{App Architecture}
 
@@ -186,13 +185,7 @@ Since the ESP32 is a dual-core microcontroller, it was decided to use
 ensure efficient resource management.
 This also has the benefit of allowing the robot to perform multiple tasks simultaneously, such as moving while 
 monitoring its sensors and communicating with the app.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\textwidth]{images/VacuumArchitecture.png}
-     \caption{Architecture of the Vacuum Robot}
-    \label{fig:vacuumarchitecture}
-\end{figure}
+More of the architecture can be found in \autoref{fig:vacuumarchitecture}
 
 \subsubsection{Connecting App and Vacuum as a System}
 
@@ -205,13 +198,7 @@ The app sends commands to the vacuum through the server, and the vacuum sends st
 the app through the server.
 The App and the vacuum are merely nodes that communicate through the server, which is the central point of the system.
 For this to work, both the app and the vacuum must be connected to wifi.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\textwidth]{images/NetworkArcitecture.png}
-     \caption{Network Architecture of the system}
-    \label{fig:networkarchitecture}
-\end{figure}
+The networking architecture is displayed in \autoref{fig:networkarchitecture}
 
 \todo{Maybe go over the architecture of the algorithm even if we already talk about it in implementation?? idk man i hate this, I can do this part but I'm lost rn, I'd like to know your opinion}
 
@@ -221,12 +208,12 @@ For this to work, both the app and the vacuum must be connected to wifi.
 \subsubsection{Chassis and Overall Layout}
 The robot has an outer diameter of 30~cm and a designed total height of 13.5~cm measured from the bottom 
 of the wheels to the top of the ToF sensor, which keeps it within the 15~cm limit in $R_5$. The baseplate 
-sits approximately 20~mm above the floor, and the built prototype weighs 1.7~kg, staying well under the 2.5~kg 
+sits approximately 20~mm above the floor, and the built prototype weighs 1.76~kg, staying well under the 2.5~kg 
 limit ($R_{12}$).
 
 
 
-The baseplate and top cover are laser-cut from 3~mm acrylic using the workshop laser cutter. Placing most 
+The baseplate and top cover are laser-cut from 3mm acrylic using the workshop laser cutter. Placing most 
 mounting holes and cutouts on the baseplate keeps component alignment accurate. The baseplate includes rectangular 
 cutouts for the two drive wheels, a front cutout for the ball caster, a circular intake hole at the back for the 
 vacuum duct, and a small rectangular cutout for the kill switch. The top cover sits secured on top of the chassis 
@@ -292,6 +279,7 @@ on both the collector itself and its cover so collected rice does not spill back
 removed. To detect when the container is full ($R_9$), IR sensors are mounted on the sides of the collector 
 housing. On the inside of the collector, a thin piece of plastic is placed over the IR sensor holes so air 
 does not leak through them during vacuuming.
+
 
 For easy emptying ($R_8$), the collector sits in the rear opening of the chassis and uses a spring-loaded 
 snapping mechanism with two springs. Pressing the collector down unlocks it so it can be lifted out freely, 
