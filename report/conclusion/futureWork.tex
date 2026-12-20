@@ -7,7 +7,7 @@ The things in this category are things that,
 if not fixed, prevent problem formulation goals from being met or are otherwise critical to the vacuum's function.
 
 The second category is \textbf{should improve}. Work in this category should be fixed for a more seamless work environment
-or are things that improve vacuum capabilities, like better pathfinding, but are not strictly necessary for achieving
+or are things that improve vacuum capabilities, like better path-finding, but are not strictly necessary for achieving
 the goals stated in the problem formulation.
 
 The last is \textbf{could improve}. Work in this category are things that would be nice to have if we had
@@ -15,70 +15,70 @@ more time since they improve the vacuum, but are not strictly necessary since th
 improve its core functionalities or the ability for us to do work.
 Tasks in this category are more things that could provide a potential benefit.
 
-\subsection{Must fix}
+\subsection{Must Fix}
 
-The two requirements that were not directly met were the vacuuming efficiency and the battery Indication. 
+The two requirements that were not directly met were the $Vacuuming Efficiency$ and the $Battery Indication$. 
 Tasks that aim to improve in these two areas are must fix.
 
 Thus, what must be fixed by our definition is better isolation of our collector. If we improve the isolation,
 we expect the vacuum to become stronger, thus increasing the vacuuming efficiency of our robot.
 
-The Battery Inidication also has to be fixed with a better current approximation in our Software.
+The $Battery Indication$ also has to be fixed with a better current approximation in our software.
 This will give us a better accuracy for the battery indication. One way to achieve this is to implement trapezoidal
 integration instead of regular integration that we are currently using.
 
-\subsection{Should improve}
+\subsection{Should Improve}
 
-\textbf{Implementing our servo:} Currently, our servo to which the ToF sensor is attached is not used. If we were to implement
+\textbf{Implementing our Servo:} currently, our servo to which the ToF sensor is attached is not used. If we were to implement
 the functionality, we could scan the robot's surroundings and find the angle to which it should turn.
-This could potentially allow us to use different pathfinding algorithms and to path around room corners
+This could potentially allow us to use different path-finding algorithms and to path around room corners
 more efficiently.
 
-\textbf{Fix wiring:} Since we did not plan out wire lengths in our assembly, most wires are too long.
+\textbf{Fix Wiring:} since we did not plan out wire lengths in our assembly, most wires are too long.
 This creates a rather convoluted working environment to work in,
 since cables are constantly blocking our view while working inside of the robot.
 Since there are no protectors over the wheels at the moment, it is possible for wires to get tangled up in the wheels.
-If we were to fix the wire lengths and clean up the wire routing, this would make for a more favourable
+If we were to fix the wire lengths and clean up the wire routing, this would make for a more favorable
 developing experience.
 
-\textbf{Serviceability:} Assembling and taking apart the vacuum currently takes too long. There are more screws than
+\textbf{Serviceability:} assembling and taking apart the vacuum currently takes too long. There are more screws than
 needed, and several critical parts are not very accessible. The battery is hidden and tucked away under the PCB.
 If we were to improve the serviceability, we could drastically reduce the time it takes to work around the mechanical
 parts of the vacuum and make it easier to assemble without any errors.
 
-\textbf{Space management:} As it stands, we have some completely unoccupied areas in the vacuum, while others are very cramped.
+\textbf{Space Management:} as it stands, we have some completely unoccupied areas in the vacuum, while others are very cramped.
 The middle section especially is full of the battery and the PCB, while some outer sections don't host anything.
 There is free space above the wheels that could potentially be utilized.
 
-\textbf{PCB mistakes:} There are several non-crucial mistakes on the PCB.
+\textbf{PCB Mistakes:} there are several non-crucial mistakes on the PCB.
 There are two wrong footprints on it for the motor driver and gyro, causing us to move them outside the PCB itself.
 We are using JST connectors, and one JST connector has a wrong footprint as well.
 The ToF is currently receiving the wrong voltage from its connector on the PCB, so we had to take the correct voltage from
 the breakout pins we made on the PCB.
 Were the PCB to be fixed, we would have less wiring to work with and thus improve the developing experience on the vacuum.
 
-\textbf{Slider size:} We have a slider below our vacuum that funnels the debris into the suction system.
+\textbf{Slider Size:} we have a slider below our vacuum that funnels the debris into the suction system.
 Right now it is quite narrow, and a bigger size could improve how much debris the vacuum catches, thus
 also improving our area efficiency.
 Naturally, there might be the drawback of catching something too big, which would subsequently
 block the suction pipe, so that would have to be explored.
 
-\textbf{Implementing the brush motor:} For better cleaning efficiency, we have a brush motor in our vacuum.
+\textbf{Implementing the Brush Motor:} for better cleaning efficiency, we have a brush motor in our vacuum.
 Due to time constraints, the motor is yet to be utilized, but it would provide cleaning efficiency benefits,
 since, along with the slider beneath the vacuum, it would funnel more debris into the suction system.
 
-\subsection{Could improve}
+\subsection{Could Improve}
 
-\textbf{Boustrophedon sweep:} We could imagine that this improves our algorithm efficiency, so with more time this could be
+\textbf{Boustrophedon Sweep:} we could imagine that this improves our algorithm efficiency, so with more time this could be
 worth the investment. We would have to do a substantial overhaul in the state system of the program, as currently it is not
 designed to wait, as is required for the Boustrophedon sweep.
 
-\textbf{PID controller for turning motion:} The concept for turning the vacuum to the correct angle via a PID loop exists and we had a proof of concept.
+\textbf{PID Controller for Turning Motion:} the concept for turning the vacuum to the correct angle via a PID loop exists and we had a proof of concept.
 It was simply too much to implement in the current time, and for the algorithm we have right now, which picks a random angle,
 it was not strictly necessary, so it was abandoned. It would be nice to implement this, especially if we are implementing the
 Boustrophedon sweep.
 
-\textbf{Removing unused IR sensor:} Initially we had the idea of using an IR sensor on the outside
+\textbf{Removing unused IR Sensor:} initially we had the idea of using an IR sensor on the outside
 of the vacuum to drive alongside walls.
 In the end, we did not utilize it to its potential, so we would like to remove it to make space.
 
