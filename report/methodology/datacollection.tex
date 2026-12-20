@@ -7,10 +7,10 @@ The simulation would measure the performance of different algorithms and allow f
 early modifications on the needed functions of the robot to meet the requirements of a better performing algorithm. 
 
 The simulation plays out with the robot navigating a room in different conditions 
-(with or without furniture or a larger room), and the floor it has to clean is split into a gird of tiny 
+(with or without furniture or a larger room), and the floor it has to clean is split into a grid of tiny 
 tiles that register if the robot has passed above them and how many times it has done so.
 As the robot runs, it cleans the tiles the first time it passes over them, any subsequent time a 
-tile is visited means the robot is not cleaning ass efficiently.
+tile is visited means the robot is not cleaning as efficiently.
 Besides running efficiently, the robot has to clean 70\% of the room in the time it operates.
 
 With these objectives, the simulation program exports to an excel sheet the number of tiles it has cleaned $n_c$ and 
@@ -40,19 +40,19 @@ However, not all requirements are measured in the same way, and so, the followin
     \hline
     $R_n$ & \textbf{Requirement} & \textbf{Data Collected} & \textbf{Details} \\
     \hline
-    $R_1$ & Autonomous driving & Binary & Three runs must be successful.\\ \hline
-    $R_2$ & Response to obstacles & Binary & Ten tests are run, the robot must recognize an obstacle and respond to it 80\% of the tests.\\ \hline
+    $R_1$ & Autonomous Driving & Binary & Three runs must be successful.\\ \hline
+    $R_2$ & Response to Obstacles & Binary & Ten tests are run, the robot must recognize an obstacle and respond to it 80\% of the tests.\\ \hline
     $R_3$ & Speed Criteria & Continuous speed &  The speed the robot has is measured through an optocoupler reading the rotation speed of the wheels and plotted over time, it must constantly drive above the desired speed.\\ \hline
-    $R_4$ & Cleaning effectiveness & Weight & The robot goes through a path sucking up rice. The rice is weighted before the test and then the amount collected by the robot is weighed again. The weight of the collected rice must be 30\% that of the initial rice in five tests.\\ \hline
-    $R_5$ & Traversability & Distance & A caliper is used to measure that the robot is no taller than 15 cm.\\ \hline
+    $R_4$ & Cleaning Effectiveness & Weight & The robot goes through a path sucking up rice. The rice is weighted before the test and then the amount collected by the robot is weighed again. The weight of the collected rice must be 30\% that of the initial rice in five tests.\\ \hline
+    $R_5$ & Traversability & Distance & A caliper is used to measure that the robot is no taller than 15 $cm$.\\ \hline
     $R_6$ & Course Technology & NA & NA\\ \hline
-    $R_7$ & Area coverage & \% & The robot must pass through 70\% of the tiles of a grid laid in an area in at least three runs of the test.\\ \hline
+    $R_7$ & Area Coverage & \% & The robot must pass through 70\% of the tiles of a grid laid in an area in at least three runs of the test.\\ \hline
     $R_8$ & Collector Accessibility & Binary & In three tests the test user must be able to remove the collector within the desired time.\\ \hline
     $R_9$ & Notifying Collector Maintenance & Binary & The collector will be filled up to 90\% and the robot must notify the app in three tests that it is full.\\ \hline
     $R_{10}$ & Notifying Vehicle Assistance & Binary & In three tests the robot must send a notification to the user after detecting it's stuck.\\ \hline
-    $R_{11}$ & Noise Limitation & dB & A microphone is placed in three different positions one meter away from the robot. Over 30 seconds, the microphones must not record above 60 dB.\\ \hline
-    $R_{12}$ & Transportability & Weight & The entire robot is weighed and must not surpass 2.5 Kg.\\ \hline
-    $R_{13}$ & Remote activation & Binary & The robot must be started and stopped through the app successfully in 90\% of twenty test.\\ \hline
+    $R_{11}$ & Noise Limitation & $dB$ & A microphone is placed in three different positions one meter away from the robot. Over 30 seconds, the microphones must not record above 60 $dB$.\\ \hline
+    $R_{12}$ & Transportability & Weight & The entire robot is weighed and must not surpass 2.5 $kg$.\\ \hline
+    $R_{13}$ & Remote Activation & Binary & The robot must be started and stopped through the app successfully in 90\% of twenty test.\\ \hline
     $R_{14}$ & Battery Indication & Binary & Measure capacity of the robot during the test. The robot must send a notification to the app when the capacity reads on the 25-15\%\\ \hline
     \end{tabular}
     \caption{Data collected for each requirement}
