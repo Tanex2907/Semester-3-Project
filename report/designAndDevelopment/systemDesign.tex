@@ -167,6 +167,13 @@ connectors for all external electronic components seen in \autoref{fig:shield}.
 \subsection{Software Design}
 \label{subsec:software_design}
 
+\subsubsection{Algorithm Design}
+
+The algorithm chosen to control movement of the vacuum is an implementation of the "random angle algorithm", 
+where the robot advances on a straight line until it finds an obstacle and then picks a random new direction to advance in, 
+if the robot first bumps into the obstacle, it will back away first and then pick a new direction to go in.
+This algorithm was selected because it accomplished the requirements of the problem formulation without complicating its implementation.
+
 \subsubsection{App Architecture}
 
 For controlling and monitoring the vacuum, it was chosen to develop a mobile application using 
