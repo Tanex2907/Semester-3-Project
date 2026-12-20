@@ -186,13 +186,7 @@ Since the ESP32 is a dual-core microcontroller, it was decided to use
 ensure efficient resource management.
 This also has the benefit of allowing the robot to perform multiple tasks simultaneously, such as moving while 
 monitoring its sensors and communicating with the app.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\textwidth]{images/VacuumArchitecture.png}
-     \caption{Architecture of the Vacuum Robot}
-    \label{fig:vacuumarchitecture}
-\end{figure}
+More of the architecture can be found in \autoref{fig:vacuumarchitecture}
 
 \subsubsection{Connecting App and Vacuum as a System}
 
@@ -205,13 +199,7 @@ The app sends commands to the vacuum through the server, and the vacuum sends st
 the app through the server.
 The App and the vacuum are merely nodes that communicate through the server, which is the central point of the system.
 For this to work, both the app and the vacuum must be connected to wifi.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\textwidth]{images/NetworkArcitecture.png}
-     \caption{Network Architecture of the system}
-    \label{fig:networkarchitecture}
-\end{figure}
+The networking architecture is displayed in \autoref{fig:networkarchitecture}
 
 \todo{Maybe go over the architecture of the algorithm even if we already talk about it in implementation?? idk man i hate this, I can do this part but I'm lost rn, I'd like to know your opinion}
 
