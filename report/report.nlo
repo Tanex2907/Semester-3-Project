@@ -4,10 +4,10 @@
 \nomenclatureentry{aPCB@[{PCB}]\begingroup Printed Circuit Board\nomeqref {2.0}|nompageref}{9}
 \nomenclatureentry{aNX@[{NX}]\begingroup Computer aided design app from Siemens\nomeqref {2.0}|nompageref}{10}
 \nomenclatureentry{aWAVE@[{WAVE}]\begingroup What-if Alternative Value Engineering\nomeqref {2.0}|nompageref}{10}
-\nomenclatureentry{aKiCad@[{KiCad}]\begingroup PCB design/electronics CAD softawre\nomeqref {2.0}|nompageref}{10}
+\nomenclatureentry{aKiCad@[{KiCad}]\begingroup PCB design/electronics CAD software\nomeqref {2.0}|nompageref}{10}
 \nomenclatureentry{aUnity@[{Unity}]\begingroup Video Game Engine\nomeqref {2.0}|nompageref}{10}
-\nomenclatureentry{aGithub@[{Github}]\begingroup Cloud based collaborative Code platform\nomeqref {2.0}|nompageref}{10}
-\nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localisation and Mapping\nomeqref {3.0}|nompageref}{14}
+\nomenclatureentry{aGitHub@[{GitHub}]\begingroup Cloud based collaborative Code platform\nomeqref {2.0}|nompageref}{10}
+\nomenclatureentry{aSLAM@[{SLAM}]\begingroup Simultaneous Localization and Mapping\nomeqref {3.0}|nompageref}{14}
 \nomenclatureentry{aLiDAR@[{LiDAR}]\begingroup Light Detection and Ranging\nomeqref {3.0}|nompageref}{14}
 \nomenclatureentry{aIR@[{IR}]\begingroup Infrared\nomeqref {3.0}|nompageref}{14}
 \nomenclatureentry{aToF@[{ToF}]\begingroup Time of Flight\nomeqref {3.0}|nompageref}{14}
@@ -22,4 +22,4 @@
 \nomenclatureentry{aMQTT@[{MQTT}]\begingroup Message Queuing Telemetry Transport - A lightweight messaging protocol for IoT applications\nomeqref {3.0}|nompageref}{23}
 \nomenclatureentry{aGyro@[{Gyro}]\begingroup Gyroscope\nomeqref {3.17}|nompageref}{31}
 \nomenclatureentry{aMosquitto@[{Mosquitto}]\begingroup Open Source MQTT broker\nomeqref {3.17}|nompageref}{33}
-\nomenclatureentry{aTLS@[{TLS}]\begingroup Cryptographic encryption Protocoll\nomeqref {3.17}|nompageref}{33}
+\nomenclatureentry{aTLS@[{TLS}]\begingroup Cryptographic encryption Protocol\nomeqref {3.17}|nompageref}{33}

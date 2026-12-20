@@ -26,7 +26,7 @@ rotational speed of the left and right wheel can be measured separately.
 A distance of 2~$m$ is marked on the floor with a ruler, and the robot is
 driven along this distance while the encoder signals are logged. In addition,
 the run is recorded on video, from which the travel time over the 2~$m$ is
-extracted and the average speed is approximated as distance divided by time.
+extracted, and the average speed is approximated as distance divided by time.
 The encoder-based speed and the video-based speed are compared, and the
 requirement is met if the speed stays at or above 0.2~$m/s$ over the 2~$m$.
 
@@ -47,19 +47,19 @@ floor is recorded, and the requirement is met if it does not exceed 15~$cm$.
 \subsection{R6 -- Course technology.}
 This requirement is verified by inspection. The final design is checked
 against the course requirements and the following items are confirmed as
-present and functional: at least two analogue sensors, one analogue filter,
+present and functional: at least two analog sensors, one analog filter,
 and one custom PCB. The result is documented with a checklist and photographs
 of the hardware.
 
 \subsection{R7 -- Area coverage.}
 A square test area of 2 meters by 2 meters is used as the traveling area. A small square of tape will be attached on all sides of the walls 20 $cm$ apart.
-This number helps standardize the resolution of our grid and it will theoretically give us enough tiles to approximate the area coverage.
+This number helps standardize the resolution of our grid, and it will theoretically give us enough tiles to approximate the area coverage.
 Afterwards, the motion is recorded for 3 minutes, which was hinted by our simulation, and the video is reviewed to get the area covered via a video editor.
 Because of the lack of time, the area coverage was not approximated using physical tiles,
 but instead it is approximated by highlighting the traveling path of the vacuum.
 The cells will be drawn on using the same video editor.
 For simplicity, we will calculate by inspection all the missed areas and then subtract it from our true value of 4 meters square.
-The subtraction of the missed areas will gives us an estimate of the area covered.
+The subtraction of the missed areas will give us an estimate of the area covered.
 The area covered divided by the total area must be equal to or beyond 70%.
 
 \subsection{R8 -- Collector accessibility.}
@@ -72,7 +72,7 @@ The requirement is met if the collector can be detached in less than
 \subsection{R9 -- Notifying collector maintenance}
 The collector is filled with representative debris (rice grains) up to 100\,\%
 of its capacity, which is collected by a mass measurement of the debris using a scale. The collector is emptied and again filled until
-the system perceives the blockage. after 10 seconds measured by the ESP32 a message of blockage should be sent in the console.
+the system perceives the blockage. After 10 seconds measured by the ESP32 a message of blockage should be sent in the console.
 If the message is received, then the collector will be emptied and the debris scaled. The mass of rice after notification will be found
 as percentage of the total initial mass. The requirement is met if the percentage is equal to or above 90\,\%.
 

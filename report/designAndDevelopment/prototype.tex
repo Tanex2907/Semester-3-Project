@@ -40,7 +40,7 @@ After driving backwards for a certain time, the robot transitions to the \textbf
 its direction and then back to the \textbf{Forwards} state to continue its operation.
 
 In case the app is sending a command to stop the robot, the vacuum enters the \textbf{Fullstop} state, halting the vacuum 
-blower and stoping the locomotion motors.
+blower and stopping the locomotion motors.
 This state is also entered, if the battery is low or the robot is stuck, which will both be discussed in further detail.
 
 \subsubsection{Gyroscope Sensor}
@@ -74,7 +74,7 @@ This allows us to calculate the remaining battery capacity and relay this inform
 This information is then used to display to the user how much battery is remaining and to send a 
 low battery notification when the battery capacity drops below 20\%.
 If the battery capacity drops below 20\%, the robot will transition to the \textbf{Fullstop} state and send a 
-low battery notification to the server that gets relayed to the app so the user can see.
+low battery notification to the server that gets relayed to the app, so the user can see.
 
 \subsubsection{Temperature Sensor}
 
@@ -127,7 +127,7 @@ and the user receives a popup to let them know, that they have to input the mac 
 \subsubsection{Setup of our MQTT Broker}
 
 For our server, we are using a custom server with Mosquitto \nomenclature{Mosquitto}{Open Source MQTT broker} installed.
-All data that is transmitted through this server is TLS \nomenclature{TLS}{Cryptographic encryption Protocoll} encrypted.
+All data that is transmitted through this server is TLS \nomenclature{TLS}{Cryptographic encryption Protocol} encrypted.
 The benefit of hosting our own MQTT broker is, that we can send unlimited amounts of messages
 between different nodes.
 
@@ -143,7 +143,7 @@ There is a division between live data that is coming from the vacuum itself and 
 for each user. Historical data includes the total runtime of the vacuum as well as the amount of times the robot has 
 been started or not. \autoref{fig:stats_screen}
 
-The last page is the settings page, where the Vacuum-ID can be set and the historical data can be reset.
+The last page is the settings page, where the Vacuum-ID can be set, and the historical data can be reset.
 \autoref{fig:settings_screen}
 
 \subsection{Mechanical Implementation}
@@ -172,7 +172,7 @@ After printing the initial parts and test-fitting them with the real hardware, t
     \item \textbf{Dust collector:} during initial testing of the vacuuming system, the opening cut into the collector turned out to be too small and partially blocked the airflow from the centrifugal blower. The collector was modified with a larger opening and reprinted to improve suction.
 \end{itemize}
 
-\subsubsection{Assembly and Realised Prototype}
+\subsubsection{Assembly and Realized Prototype}
 To assemble the robot, the six wall segments, motor holders, ball caster, motor drivers, dust collector, and 
 PCB table were fastened onto the acrylic baseplate. The drive motors were clamped into their two-part holders 
 and connected to the 60~$mm$ Mecanum wheels through the 3D-printed adapters. The kill switch was press-fit into 

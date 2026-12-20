@@ -115,14 +115,14 @@ and over-discharging.
 
 Furthermore, the charging process must follow the manufacturer's specifications. The battery\cite{RSbattery} requires a 
 constant-current/constant-voltage (CC/CV) charging method, with a maximum charging voltage of 12.6 $V$. 
-The specified standard charging current is 0.5$C$, corresponding to 1.3 $A$. Nevertheless we are using only 
+The specified standard charging current is 0.5$C$, corresponding to 1.3 $A$. Nevertheless, we are using only 
 12 $V$ and 1 $A$ as a precaution.
 
 \subsection{Filter calculations}
 \label{subsec:filter_calculations}
 A passive RC low-pass filter was included at the ADC input of the current-sensing circuit to reduce high-frequency noise that could affect the current measurements.
 
-To determine the filter's behaviour, its cutoff frequency was calculated. This frequency defines the point at which the signal begins to be significantly attenuated. For a first-order RC low-pass filter, the cutoff frequency is given by:
+To determine the filter's behavior, its cutoff frequency was calculated. This frequency defines the point at which the signal begins to be significantly attenuated. For a first-order RC low-pass filter, the cutoff frequency is given by:
 
 \begin{equation}
 f_c = \frac{1}{2\pi RC}
@@ -218,8 +218,8 @@ and the maximum time it took is still more than a minute away from the limit.
 This means that even if the real model doesn't perform as well as the simulation, it will still be working 
 within a comfortable margin.
 
-Added to this, we can see the behavior of different runs by analysing how the performance 
-, as defined in the \autoref{sec:data_collection}, evolved over time. 
+Added to this, we can see the behavior of different runs by analyzing how the performance, 
+as defined in the \autoref{sec:data_collection}, evolved over time. 
 The following graph shows the performance of seven runs:
 
 \begin{figure}[H]
@@ -234,4 +234,4 @@ But as the run advances, this growth eventually stops and begins a slow downward
 likely for the robot to go over tiles it has already cleaned.
 It is noteworthy that at the time the robot reaches the 70\% requirement, 
 it has already been operating for a good amount of time with decreasing performance,
-so we can say that it not reaching that point most proficiently.
+so we can say that it is not reaching that point most proficiently.

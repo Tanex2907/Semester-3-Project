@@ -6,19 +6,19 @@ Which components we chose with the explanation follows in \autoref{sec:eval}.
 \subsection{Obstacle detection}
 
 There are several approaches to obstacle detection and avoidance in robotic vacuum cleaners.
-Through our market research, we found that many modern models use \nomenclature{SLAM}{Simultaneous Localisation and Mapping} SLAM\cite{SLAM}.
+Through our market research, we found that many modern models use \nomenclature{SLAM}{Simultaneous Localization and Mapping} SLAM\cite{SLAM}.
 This technique allows a robot to build a map of its surroundings while simultaneously determining its position within 
 that environment. By continuously gathering information from its sensors, the robot can update this map and identify 
 changes or obstacles in its surroundings.
 
 Several sensing technologies can be used to provide the information required for this process.
 
-One common approach is LiDAR\nomenclature{LiDAR}{Light Detection and Ranging}\cite{LiDAR}. 
+One common approach is LiDAR \nomenclature{LiDAR}{Light Detection and Ranging}\cite{LiDAR}. 
 This technology emits laser beams and measures the time they take to return after reflecting off surrounding objects. 
 By performing measurements in multiple directions, the sensor can determine distances and create a representation of 
 the surrounding environment.
 
-Another approach uses IR\nomenclature{IR}{Infrared} sensors\cite{IR_Sensor}, including ToF\nomenclature{ToF}{Time of Flight} sensors. 
+Another approach uses IR \nomenclature{IR}{Infrared} sensors\cite{IR_Sensor}, including ToF \nomenclature{ToF}{Time of Flight} sensors. 
 These measure distance by emitting infrared light and calculating the time required for the reflected light to return. 
 Unlike scanning LiDAR systems, which can measure distances across multiple directions, a typical ToF sensor 
 measures distance within a limited field of view. 
@@ -56,7 +56,7 @@ into smaller sub-functions. \autoref{tab:locomotion_morphology} shows the main o
     \hline
     Motor drivers & TB6612FNG dual H-bridge & L298N dual H-bridge & DRV8833 dual H-bridge \\
     \hline
-    Wheel type & Treaded rubber wheels & Smooth silicone wheels & Omni / Mecanum wheels \\
+    Wheel type & Threaded rubber wheels & Smooth silicone wheels & Omni / Mecanum wheels \\
     \hline
     Wheel-to-shaft coupling & 3D-printed wheel adapter & Brass hex hub coupler & Set-screw shaft adapter \\
     \hline
@@ -77,7 +77,7 @@ To control the drive motors from the microcontroller, we looked at dual H-bridge
 general-purpose option, while smaller MOSFET-based modules like the TB6612FNG and DRV8833 offer bidirectional 
 speed and direction control in a more compact footprint.
 
-For the wheels, treaded rubber wheels give better grip on different floor surfaces, smooth silicone wheels 
+For the wheels, threaded rubber wheels give better grip on different floor surfaces, smooth silicone wheels 
 are quieter and collect less hair, and omni or Mecanum wheels use angled rollers to allow sideways movement. 
 To mount the wheels onto the shafts, we considered standard brass hex hubs and set-screw adapters, as well as 
 custom 3D-printed wheel adapters made to match our shaft and wheel dimensions. When connecting a motor shaft to a 
@@ -90,7 +90,7 @@ To collect dust and light debris from the floor, we considered three main suctio
 \begin{itemize}
     \item \textbf{Cyclone separator:} pulls dirty air into a conical chamber so centrifugal force separates debris from the airflow before it reaches the fan.
     \item \textbf{Motorized lower brushes with suction:} combines vacuum suction with rotating underside roller and side brushes to actively sweep debris toward the intake, similar to commercial robot vacuums.
-    \item \textbf{Direct centrifugal blower suction:} connects a centrifugal blower \cite{blower} directly to an intake channel and a removable dust container so airflow pulls light debris straight into the bin.
+    \item \textbf{Direct centrifugal blower suction:} connects a centrifugal blower \cite{blower} directly to an intake channel and a removable dust container, so airflow pulls light debris straight into the bin.
 \end{itemize}
 
 We also considered ways to detect when the dust container is full. An IR break-beam sensor mounted across the bin can trigger a notification once debris reaches a set height, while other options include an ultrasonic sensor or a load cell to measure debris weight.
@@ -138,7 +138,7 @@ it keeps track of several particles in the map of where the robot could be locat
 assigning more weight to the particles that match the sensor data the best.
 
 Using ToF sensors or IR sensors can still allow for some degree of smart cleaning. 
-A Boustrophedon Sweep \cite{Boustrophedon},otherwise known as a lawnmower sweep, travels straight until it reaches an edge and then it turns to the right, travels its own diameter, turns right again and resumes traveling straight; when it reaches the next edge it turns to the left twice instead.  
+A Boustrophedon Sweep \cite{Boustrophedon},otherwise known as a lawnmower sweep, travels straight until it reaches an edge, and then it turns to the right, travels its own diameter, turns right again and resumes traveling straight; when it reaches the next edge it turns to the left twice instead.  
 Using this algorithm to clean the room could work very efficiently in some room and obstacle configurations while not so much in others.
 As it sweeps through the area, it doesn't map its position but simply adapts to the obstacles it encounters and 
 tries to continue following its path. However, this algorithm  has problems if encounters obstacles in the 
@@ -162,4 +162,4 @@ the robot know if it is travelling next to a wall. With this information, the ro
 so it cleans the corners it was unlikely to clean going in random directions. 
 
 The problem with this approach is that it can be very inefficient because the robot doesn't prioritize cleaning 
-areas it hasn't cleaned, added to that that it can easily get stuck.
+areas it hasn't cleaned, added to that, it can easily get stuck.

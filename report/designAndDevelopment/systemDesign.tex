@@ -46,7 +46,7 @@ ability to provide an output current of up to 0.6$A$\nomenclature{A}{Ampere, uni
 which was considered sufficient for the expected power consumption of the 5 $V$ components.
 
 Unlike the LM317T voltage regulator, the buck converter was not integrated into the main PCB. This decision 
-was made to minimise potential electromagnetic interference caused by the switching operation and inductive 
+was made to minimize potential electromagnetic interference caused by the switching operation and inductive 
 components of the converter, which could affect nearby electronic circuits.
 
 \subsubsection{Circuit Safety}
@@ -65,9 +65,9 @@ exceeds its rated limit, protecting the electronic components and wiring against
 The third stage is a current-sensing circuit. It consists of a current sensor called TSC214ICT\cite{TSC214} 
 that measures the voltage difference across a shunt resistor connected in series with the load. Since the 
 resistance of the shunt is very small, the resulting voltage drop is also small. The current sensor amplifies 
-this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} 
+this voltage difference, producing a signal that can be read by an ADC \nomenclature{ADC}{Analog to Digital Converter} 
 pin of the microcontroller. This allows the software to monitor the current flowing through the system. 
-Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the 
+Additionally, a passive analog low-pass filter was included to reduce high-frequency noise and improve the 
 quality of the measured signal. The calculations for the filter can be found in \autoref{subsec:filter_calculations}
 
 Finally, the fourth stage is an electronic switch controlled by the microcontroller. 
@@ -121,7 +121,7 @@ The sensor consists of an emitter positioned on one side of the collector and a 
 The emitter continuously sends an infrared signal towards the receiver. When the collected debris reaches a 
 certain level and interrupts the signal, the receiver detects the change and sends a signal to the microcontroller. 
 This allows the system to notify the user when the debris collector needs to be emptied.
-The behavour of it is explained in \autoref{subsubsec:ir}.
+The behavior of it is explained in \autoref{subsubsec:ir}.
 
 \subsubsection{Vacuuming}
 
@@ -129,7 +129,7 @@ The vacuum system uses a centrifugal blower\cite{blower} powered by a 12$V$ supp
 It is controlled by an L298N\cite{L298N} dual H-bridge motor driver, which regulates the power delivered to the 
 blower through PWM \nomenclature{PWM}{Pulse Width Modulation}. The driver also controls a 5$V$ DC motor\cite{brush}. 
 Since the motor operates at a lower rated voltage than the blower, its PWM duty cycle is limited to reduce the 
-average voltage applied to the motor and prevent overvoltage damage.\subsubsection{Object Detection Electronics}
+average voltage applied to the motor and prevent overvoltage damage. \subsubsection{Object Detection Electronics}
 As previously explained, the object detection system consists of a servo motor carrying a ToF sensor\cite{ToF} 
 and three limit switches. The servo motor\cite{Servo} is mounted at the front of the robot, extending through 
 the upper base to allow the ToF sensor to scan the surrounding area. Its rotation is limited to 180 degrees, 
@@ -153,7 +153,7 @@ This sensor provides angular velocity measurements that is used by the control s
 \subsubsection{PCB Design}
 
 The PCB was designed using KiCad, as mentioned in \autoref{sec:Methods and Tools}. It includes a connector to 
-the battery, which is connected through the fuse and the killswitch. From there, the current flows through the 
+the battery, which is connected through the fuse and the kill-switch. From there, the current flows through the 
 current sensing circuit. Afterwards, it is divided into two paths: one leading to the electronic switch and 
 the other to the 12$V$ to 3.3$V$ regulator. This is shown in \autoref{fig:power schematic}.
 
@@ -249,7 +249,7 @@ D-shaft to the hexagonal hole on each wheel.
 \subsubsection{Bumper and ToF Sensor Mount}
 \label{sububsec:bumper}
 To detect physical collisions around the front of the robot, the outer perimeter has three separate curved 
-3D-printed bumper segments separated by small gaps so each piece can move on its own. Behind each segment, a 
+3D-printed bumper segments separated by small gaps, so each piece can move on its own. Behind each segment, a 
 limit switch sits inside a rectangular housing built into the inner wall.
 
 Each bumper segment has two cylindrical guide pins near its ends that point inward toward the wall. These guide 
@@ -284,7 +284,7 @@ To prevent debris, such as the rice used during testing in $R_4$, from being suc
 blower, an aluminum grid is placed between the collector and the blower. A protective grid layer is included 
 on both the collector itself and its cover so collected rice does not spill back out when the dustbin is 
 removed. To detect when the container is full ($R_9$), IR sensors are mounted on the sides of the collector 
-housing. On the inside of the collector, a thin piece of plastic is placed over the IR sensor holes so air 
+housing. On the inside of the collector, a thin piece of plastic is placed over the IR sensor holes, so air 
 does not leak through them during vacuuming.
 
 
@@ -327,7 +327,7 @@ screws ranging from M2 to M4, along with M3 heated inserts in parts that carry h
 the motor holders.
 
 For external access, the main kill switch is press-fit into a rectangular cutout underneath the rear-left 
-side of the baseplate. The charging port sits in a circular cutout on the rear-left outer wall so the battery 
+side of the baseplate. The charging port sits in a circular cutout on the rear-left outer wall, so the battery 
 can be recharged directly from outside the robot.
 
 \begin{figure}[H]

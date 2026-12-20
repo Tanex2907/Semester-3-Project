@@ -30,15 +30,15 @@ The vacuum is, in fact, suited for repeatability as it can be activated through 
 
 \subsection{R3 -- Speed Criteria}
 
-\paragraph{Expected and unexpected behaviour.}
+\paragraph{Expected and unexpected behavior.}
 The speed criteria specified a requirement that claimed that the robot shall drive at continuous speed 
 with magnitude greater or equal to 0.2 $m/s$. 
 This was successfully met by our experiment that claims an experimental value of approx. 
 0.21 $m/s$ using encoder disk data and 0.205 $m/s$ using video footage analysis. 
 
-\paragraph{Investigation on unlinear motion}
+\paragraph{Investigation on non-linear motion}
 These two values were found to test the reliability of our encoder measurements. 
-In fact, we can compare the two values and they do not differ unreasonably; 
+In fact, we can compare the two values, and they do not differ unreasonably; 
 implying a somewhat reliable measurement from our encoder disk.
 
 The necessity of the encoder disk is to account for possible differences in rotational speeds of the two wheels. 
@@ -76,7 +76,7 @@ left wheel even before the start of the motion.
 \begin{tabular}{|l|l|l|}
 \hline
 \textbf{Left} & \textbf{Right} & \textbf{Referenced} \\
-\textbf{wheel} & \textbf{Wheel} & \textbf{time/} \\
+\textbf{Wheel} & \textbf{Wheel} & \textbf{time/} \\
 \textbf{$RPM$} & \textbf{$RPM$} & \textbf{seconds} \\
 \hline
 0 & 0 & 0 \\
@@ -101,7 +101,7 @@ increase in power input to avoid this asymmetry.
 \subsection{R4 -- Cleaning Effectiveness}
 
 The results for our cleaning effectiveness test results in an average of 
-25\% which is lower than our expected 30\% outcome. This implies that the requirement is not met 
+25\% which is lower than our expected 30\% outcome. This implies that the requirement is not met, 
 and different modifications could take place to develop the vacuuming system of the robot.
 
 The vacuuming system suffers from different problematic details in both mechanical and electronic ambient 
@@ -143,8 +143,8 @@ Across the $2\text{ m} \times 2\text{ m}$ ($4.00\text{ m}^2$) arena, the final b
  
 The 69\% result is reassuring as it shows us how the algorithm used, even though very simple, it can still get close
 to high area coverages. The problem with this experimental set up is the huge approximation given by camera distortion and angle.
-Moreover, the grids are hand drawn and they include great degrees of human error and parallax error.
-This creates difficulties in estimating correctly the missed areas and it may have been more adequate to use a smaller testing area that could
+Moreover, the grids are hand drawn, and they include great degrees of human error and parallax error.
+This creates difficulties in estimating correctly the missed areas, and it may have been more adequate to use a smaller testing area that could
 be fit in the camera more perpendicularly to the ground; consequentially decreasing the distortion due to the camera.
 
 Therefore, we cannot state that this result is a reliable quantitative specification of the vacuuming navigation system as the trial is singular,
@@ -169,13 +169,13 @@ The blockage was detected at 82~$g$ of rice out of 92~$g$, which is about 89\%, 
 This is not necessarily a failure in terms of the requirement as it is a value of negligible significance due to lack of repeatability.
 
 It is obligatory to point out that the experimentation was conducted poorly.
-Although, the reference 100\% was taken as 92 grams, we did nto include a way to standardize the amount of debris present.
-It means that the surface of the rice was not aligned relative to something but it was approximated by eye.
+Although, the reference 100\% was taken as 92 grams, we did not include a way to standardize the amount of debris present.
+It means that the surface of the rice was not aligned relative to something, but it was approximated by eye.
 This means that our 100\% may have been different from one trial to the other.
-This occurs also when controlling the IR sensor response due to signal blockage. there could have been a chance where, if misaligned,
+This occurs also when controlling the IR sensor response due to signal blockage. There could have been a chance where, if misaligned,
 one side of the debris content would have been taller and block the signal, even though the experiment assumes that the debris is perfectly aligned to the base at all times.
 
-For a more professional experimental approach, the experimentation should be ran multiple times to lessen parallax and random error.
+For a more professional experimental approach, the experimentation should be run multiple times to lessen parallax and random error.
 
 \subsection{R10 -- Notifying Vehicle Assistance}
 
@@ -185,7 +185,7 @@ The results indicate that the robot includes the functionality and meets the req
 
 This implementation of the functionality is, nevertheless, specific. It is difficult to make the robot
 learn what is stuck because the definition of being stuck is not singular.
-For a driving robot, the motors could be stalling, it could be circling in the same zone or the base could be elevated and no motion is detected.
+For a driving robot, the motors could be stalling, it could be circling in the same zone or the base could be elevated, and no motion is detected.
 Therefore, this requirement only takes one of the definitions and does not investigate on different conditions that may still be 
 accounted as stuck.
 
@@ -230,16 +230,16 @@ As this is merely a prototype, it will be enough to assume that the experimental
 
 Requirement $R14$ specifies that the robot reports its remaining battery capacity using coulomb counting.
 Unfortunately because of time constrains we could not verify if the robot could properly signal the user when the battery percentage reached 20\%. 
-instead, we evaluated the battery indication at two reference points (90\% at 11.93$V$ and 73\% at 11.55$V$) to assess whether the measuring system still displays reasonable values.
-As can be seen in the results voltage lowers as the battery percentage goes down which is the expected outcome of battery theory.
+Instead, we evaluated the battery indication at two reference points (90\% at 11.93$V$ and 73\% at 11.55$V$) to assess whether the measuring system still displays reasonable values.
+As can be seen in the result's voltage lowers as the battery percentage goes down which is the expected outcome of battery theory.
 
 Conversely, it does not necessarily imply that the system is reliable and a comparison with a true value is required.
 On RS online we found the graph for the individual cell constituting our battery and from inspection of the characteristic curve, we approximated that the realistic value to reach 73\% is also around 11.5 $V$.
-This would mean that the error on the system is not large, however the characteristic curve present in the datasheet is an excel graph and does not include all the values. This approximation could have included possible error in the reading of the true value from the graph.
+This would mean that the error on the system is not large, however the characteristic curve present in the datasheet is an Excel graph and does not include all the values. This approximation could have included possible error in the reading of the true value from the graph.
 Nevertheless, the results seem to follow the true values reasonably and makes our coulomb counting system reliable for our needs both electronically and in software.
 
-This test was not documented multiple times and there is a chance that this specific trial was a fortunate instance perhaps.
-Therefore the addition of multiple attempts can help us review the true capability of our battery reading system.
+This test was not documented multiple times and there is a chance that this specific trial was a fortunate instance.
+Therefore, the addition of multiple attempts can help us review the true capability of our battery reading system.
 
 Although the error of our result is not noticeable, there are some details that may change the result in future attempts.
 One of the main impactful details is the approximation of our shunt resistor. The resistor's value was not measured and was rounded to 0.005 $\Omega$. The size of error can be found using a mathematical model. \begin{align*}
@@ -268,7 +268,7 @@ Even an uncertainty of 0.001 $\Omega$ can increase the error abruptly. If the re
 while if it were under 0.005 $\Omega$, it would reach 22\%.
 Our average currents can go up to 0.6 $A$ and this uncertainty could change the current estimate by 0.1-0.2 $A$.
 
-From a software point of view, the integration approach is a simple discrete integral and it is far less
+From a software point of view, the integration approach is a simple discrete integral, and it is far less
 superior to trapezoidal discrete integral when accuracy is relevant in long periods of time. Nevertheless, it is also fair to mention that
 trapezoidal discrete integral shines mostly when there are great changes in the variable being integrated, which this is not the case as current is fairly stable.
 Instead, the moving average filter implemented in the battery reading code was enough to get clearer values from noise.
