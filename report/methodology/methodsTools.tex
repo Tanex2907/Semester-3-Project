@@ -1,15 +1,19 @@
 \section{Methods and Tools}
 \label{sec:Methods and Tools}
+
 The mechanical design of the robot was realized in NX\nomenclature{NX}{Computer aided design app from Siemens}. 
 To solve the problem we had faced before with file organization we made use of the "assembly load options" feature, 
 to open the assembly no matter what files are open or where they might be located. 
 The WAVE\nomenclature{WAVE}{What-if Alternative Value Engineering} geometry linker feature was also used. 
-Being able to access dimensions and constraints in one part in the assembly from another helped us save a lot of time checking measurements. 
+Being able to access dimensions and constraints in one part in the assembly from another helped us save a lot of 
+time checking measurements. 
 
 We used Bambu Studio to slice the 3d models and print them. 
-After the first print, the assembly was put together physically and the components whose tolerances didn't fit were redesigned.
+After the first print, the assembly was put together physically and the components whose tolerances didn't fit 
+were redesigned.
 
-The PCB was designed in KiCad. A prototype was built on a perfboard before ordering the PCB in order to test it. 
+
+The PCB was designed in \nomenclature{KiCad}{PCB design/electronics CAD softawre} KiCad \cite{KiCad}. A prototype was built on a perfboard before ordering the PCB in order to test it. 
 Upon receiving the electronic components, they were tested to confirm their functioning in their allocated pins in the PCB. 
 
 To make sure that the program that controls the robot would meet our requirements, 
@@ -19,5 +23,15 @@ An image of how the simulation looks like when running can be found in \ref{fig:
 
 The programming of the robot was done in C++ and, since we would be using the ESP32 in our project, 
 we decided on using the already integrated FreeRTOS to control the robot. 
-The approach to the code prioritized first that a connection to a server could be made and so instructions could be given to the robot. 
-After that, we worked on implementing all of the robot's functionalities one by one, starting with achieving motion.
+
+We used Github \nomenclature{Github}{Cloud based collaborative Code platform} extensively to back up our work, 
+keep everyone synchronized and also for roadmap planning during the semester.
+We worked in weekly sprints and used the Projects feature github provides to plan out the work in chunks, keeping a clear
+goal visible at all times and making the work more manageable.
+
+Flutter was used to develop the App. The reason for this is the strong native cross compatibility for both IOS and
+Android. It allowed us to quickly prototype the app.
+
+Programming the Simulation was done using Unity \nomenclature{Unity}{Video Game Engine} \cite{Unity}, allowing 
+us to have a visual iteration process for the simulation and build in physics, sparing us from implementing that ourselves.
+

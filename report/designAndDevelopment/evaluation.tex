@@ -1,5 +1,12 @@
 \section{Concept Evaluation and Selection}
-To make sure the final prototype meets our requirements within the 2000~DKK budget, we evaluated the concepts from the previous section based on cost, complexity, size, and reliability. \autoref{tab:concept_selection} gives an overview of the selected solution for each subsystem, its main requirements, and the estimated cost.
+\label{sec:eval}
+
+To make sure the final prototype meets our requirements within the 2000~DKK budget, we evaluated the concepts 
+from the previous section based on cost, complexity, size, and reliability. \autoref{tab:concept_selection} 
+gives an overview of the selected solution for each subsystem, its main requirements, and the estimated cost.
+
+\todo[inline]{I did make a table of all prices technically so we could think abt using that one since the components
+are listed alone and not combined. It is in the hand in we had a while ago.}
 
 \begin{table}[H]
 \centering
@@ -10,13 +17,13 @@ To make sure the final prototype meets our requirements within the 2000~DKK budg
     \hline
     1 & Object Detection & ToF + Servo motor + Bumpers & It can detect obstacles in many directions and it is adapted to the budget. In case of collision it can detect it and redirect the robot. & 75 + 32 + 50~DKK \\
     \hline
-    2 & Locomotion System & Direct differential drive (2x MG16B-120-AB-00, TB6612FNG, 60~mm Mecanum wheels, ball caster, 3D-printed adapters) & Reaches target speed ($>63.7$~RPM) and torque ($>7.5$~mNm) with margin, turns in place, and fits inside the 30~cm body. & 592 + ?~DKK \\
+    2 & Locomotion System & Direct differential drive (2x MG16B-120-AB-00, TB6612FNG, 60~mm Mecanum wheels, ball caster, 3D-printed adapters) & Reaches target speed ($>63.7$~RPM) and torque ($>7.5$~mNm) with margin, turns in place, and fits inside the 30~cm body. & 592 ~DKK \\
     \hline
-    3 & Debris Collection & Centrifugal blower + removable dustbin + IR fill sensor & Generates airflow to collect light debris ($R_4$), allows manual removal ($R_8$), and notifies when full ($R_9$). & ?~DKK \\
+    3 & Debris Collection & Centrifugal blower + removable dustbin + IR fill sensor & Generates airflow to collect light debris ($R_4$), allows manual removal ($R_8$), and notifies when full ($R_9$). & 285 ~DKK \\
     \hline
-    4 & Chassis and Manufacturing & 3D-printed PLA body and holders + laser-cut acrylic baseplate & Stays within height ($\le 15$~cm) and weight ($\le 2.5$~kg) limits while keeping screw hole tolerances accurate. & 78 + 0~DKK \\
+    4 & Chassis and Manufacturing & 3D-printed PLA body and holders + laser-cut acrylic baseplate & Stays within height ($\le 15$~cm) and weight ($\le 2.5$~kg) limits while keeping screw hole tolerances accurate. & 78 ~DKK \\
     \hline
-    5 & Control, Electronics and Interface & ESP32-WROOM-32 + custom 3.3~V PCB (LM317T) + 5~V buck converter + smartphone app & Enables wireless app control ($R_{13}$), battery monitoring ($R_{14}$), and safe, organized power distribution. & ?~DKK \\
+    5 & Control, Electronics and Interface & ESP32-WROOM-32 + custom 3.3~V PCB (LM317T) + 5~V buck converter + smartphone app & Enables wireless app control ($R_{13}$), battery monitoring ($R_{14}$), and safe, organized power distribution. & 556 ~DKK \\
     \hline
 \end{tabular}
 \caption{Concept selection}
@@ -24,42 +31,78 @@ To make sure the final prototype meets our requirements within the 2000~DKK budg
 \end{table}
 
 \subsection{Object Detection}
-As shown in \autoref{tab:concept_selection}, a ToF sensor was selected for obstacle detection. This decision was mainly based on the cost of the components and the complexity involved in implementing the different sensing technologies.
+As shown in \autoref{tab:concept_selection}, a ToF sensor was selected for obstacle detection. 
+This decision was mainly based on the cost of the components and the complexity involved in implementing 
+the different sensing technologies.
 
 Nevertheless, we decided not to implement a SLAM-based navigation system. 
 During our research, we concluded that developing such a system would require a considerable amount of time and effort, 
 which exceeded the scope of our project. 
 Instead, we opted for a simpler approach based on the Boustrophedon Sweep algorithm that used the ToF sensor readings, 
-along with a physical bumper system that acted as a failsafe way to react to obstacles in case the ToF sensor missed them or was not in an angle to detect them.
-This setup was chosen because it allowed us to fall back on the "random angle algorithm", 
-in case the Sweep algorithm wasn't working as expected, wasn't ready on time or if some components had to be cut.
-
+along with a physical bumper system that acted as a failsafe way to react to obstacles in case the ToF sensor missed 
+them or was not in an angle to detect them. This setup was chosen because it allowed us to fall back on the "random 
+angle algorithm", in case the Sweep algorithm wasn't working as expected, wasn't ready on time or if some 
+components had to be cut.
 
 \subsection{Locomotion System}
-For steering and wheel layout, we selected a 3-wheel differential drive setup with two driven wheels and a passive metal ball caster. Compared to an omnidirectional or 4-wheel steer design, differential drive only needs two motors, which saves both budget and space inside the chassis while still letting the robot spin in place around obstacles. A tricycle setup was ruled out because it needs an extra steering servo and cannot turn on the spot as easily.
+For steering and wheel layout, we selected a 3-wheel differential drive setup with two driven wheels placed symmetrically on the centerline and a passive metal ball caster. Compared to an omnidirectional or 4-wheel steer design, differential drive only needs two motors, which saves both budget and space inside the chassis. A tricycle setup was also ruled out because it needs an extra steering servo and requires more space to turn.
 
-For the drive actuators, we chose two 12~V MG16B-120-AB-00 brushed DC geared motors (1/120 gear ratio) over NEMA~17 stepper motors and continuous rotation servos. Stepper motors were too heavy and draw high current even while standing still. Based on our motor sizing calculations (presented in Section~3.4), a 2.5~kg robot using 60~mm diameter wheels needs at least 63.7~RPM and 7.5~mNm per motor to accelerate to 0.2~m/s. The MG16B-120-AB-00 runs at 100~RPM under load and supplies 60~mNm of rated torque. Since this is eight times our straight-line estimate, it gives us enough safety margin to overcome friction when turning in place. Even though the motors take up a large part of the budget (296~DKK each, 592~DKK total), their small size and torque margin fit our requirements well.
+A key advantage of this layout is own-axis steering: by driving the two wheels in opposite directions at the same speed, the robot can rotate around its own center axis, as shown in \autoref{fig:axis_rotation}. Unlike a 4-wheel layout that turns along a wider arc, rotating on the spot gives a zero turning radius. Combined with the circular 30~cm body, this lets the robot change direction in tight spaces and back out of corners without its outer edge swinging into walls or obstacles.
 
-To drive the motors, we selected the DFRobot TB6612FNG dual H-bridge driver instead of the L298N. The TB6612FNG is much smaller, uses MOSFETs with lower power loss, only needs four GPIO pins to control two motors, and supports up to 1.2~A continuous current per channel. Since the MG16B motors draw less than 800~mA at stall, this gives a safe margin without risking overheating.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{images/axis_rotation.png}
+    \caption{Own-axis rotation of the 3-wheel differential drive layout.}
+    \label{fig:axis_rotation}
+\end{figure}
 
-For the wheels and mounting, we chose 60~mm Mecanum wheels paired with a metal ball caster as the third support point so the chassis does not tip. These wheels matched our target diameter and were cheap and easy to order from a Danish supplier. To keep the driving solid and avoid extra parts like belts or separate axles, we used a direct drive setup where the motor shafts connect straight to the wheels. Instead of buying extra components, we designed custom 3D-printed wheel adapters to join the 3~mm motor shafts directly to the wheels.
+For the drive actuators, we chose two 12~V MG16B-120-AB-00 brushed DC geared motors (1/120 gear ratio) over 
+NEMA~17 stepper motors and continuous rotation servos. Stepper motors were too heavy and draw high current even 
+while standing still. Based on our motor sizing calculations (presented in Section~3.4), a 2.5~kg robot using 60~mm 
+diameter wheels needs at least 63.7~RPM and 7.5~mNm per motor to accelerate to 0.2~m/s. The MG16B-120-AB-00 runs 
+at 100~RPM under load and supplies 60~mNm of rated torque. Since this is eight times our straight-line estimate, 
+it gives us enough safety margin to overcome friction when turning in place. Even though the motors take up a 
+large part of the budget (296~DKK each, 592~DKK total), their small size and torque margin fit our requirements well.
+
+To drive the motors, we selected the DFRobot TB6612FNG dual H-bridge driver instead of the L298N. 
+The TB6612FNG is much smaller, uses MOSFETs with lower power loss, only needs four GPIO pins to control two motors, 
+and supports up to 1.2~A continuous current per channel. Since the MG16B motors draw less than 800~mA at stall, 
+this gives a safe margin without risking overheating.
+
+For the wheels and mounting, we chose 60~mm Mecanum wheels paired with a metal ball caster as the third support 
+point so the chassis does not tip. These wheels matched our target diameter and were cheap and easy to order 
+from a Danish supplier. To keep the driving solid and avoid extra parts like belts or separate axles, we used a 
+direct drive setup where the motor shafts connect straight to the wheels. Instead of buying extra components, we 
+designed custom 3D-printed wheel adapters to join the 3~mm motor shafts directly to the wheels.
 
 \subsection{Debris Collection and Vacuuming}
-To collect light debris from the floor ($R_4$), we selected a centrifugal blower connected to an intake duct and a manually removable dust container. This gives directed airflow in a compact setup and keeps noise manageable ($R_{11}$), while making the dustbin manually detachable meets $R_8$.
+To collect light debris from the floor ($R_4$), we selected a centrifugal blower connected to an intake duct and a 
+manually removable dust container. This gives directed airflow in a compact setup and keeps noise manageable ($R_{11}$), 
+while making the dustbin manually detachable meets $R_8$.
 
-To detect when the collector needs to be emptied ($R_9$), we chose an IR sensor mounted inside the container. It is cheap, small enough to fit inside the bin, and easy to read with the microcontroller.
+To detect when the collector needs to be emptied ($R_9$), we chose an IR sensor mounted inside the container. 
+It is cheap, small enough to fit inside the bin, and easy to read with the microcontroller.
 
-\todo[inline]{Ask Gabriele to review the debris collection trade-offs and add the exact prices for the centrifugal blower and IR sensor.}
 
 \subsection{Chassis and Manufacturing}
-For the robot body, we combined two workshop manufacturing methods. We chose 3D-printed PLA\nomenclature{$PLA$}{Polylactic Acid} for the curved outer walls, bumper segments, and internal component holders because it was the most budget-friendly way available to make curved parts and custom mounts. Based on our slicing calculations in Bambu Studio (using 15 to 25\% gyroid infill depending on whether parts carry loads or absorb impacts), the printed components use around 1~kg of PLA in total, which costs about 78~DKK online.
+For the robot body, we combined two workshop manufacturing methods. We chose 3D-printed 
+PLA\nomenclature{$PLA$}{Polylactic Acid} for the curved outer walls, bumper segments, and internal component 
+holders because it was the most budget-friendly way available to make curved parts and custom mounts. 
+Based on our slicing calculations in Bambu Studio (using 15 to 25\% gyroid infill depending on whether 
+parts carry loads or absorb impacts), the printed components use around 1~kg of PLA in total, which costs 
+about 78~DKK online.
 
-For the flat baseplate and top plate, we chose laser-cut acrylic (0~DKK using workshop material) instead of 3D printing. Because most screw mounting holes are located on the baseplate, laser cutting gives much more consistent hole dimensions and helps avoid the tolerance and alignment issues (risk $R9$) that often happen when 3D printing small mounting holes.
+For the flat baseplate and top plate, we chose laser-cut acrylic (0~DKK using workshop material) instead of 3D 
+printing. Because most screw mounting holes are located on the baseplate, laser cutting gives much more consistent 
+hole dimensions and helps avoid the tolerance and alignment issues (risk $R9$) that often happen when 3D 
+printing small mounting holes.
 
 \subsection{Control, Electronics, and User Interface}
-For the main controller, we selected the ESP32-WROOM-32. Having built-in Wi-Fi, enough GPIO pins, and low power consumption on a single board simplifies the wiring and setup.
+For the main controller, we selected the ESP32-WROOM-32. Having built-in Wi-Fi, enough GPIO pins, and low power 
+consumption on a single board simplifies the wiring and setup.
 
-For user interaction, controlling the robot through a smartphone app ($R_{13}$) was chosen to keep hardware costs down and fit our target users. To keep the low-voltage 3.3~V wiring organized and more reliable than loose jumper wires, we went with a custom PCB. As detailed in Section~3.3.1, an LM317T linear regulator was selected for the 3.3~V rail due to low cost and lab availability, while an external 5~V buck-boost converter was chosen for the 5~V components and placed off the main PCB to reduce electromagnetic interference.
-
-\todo[inline]{Ask Lukas to review this subsection and fill in the missing prices in Table 3.2 for the 
-ESP32, PCB, regulators, and battery.}
+For user interaction, controlling the robot through a smartphone app ($R_{13}$) was chosen to keep hardware costs 
+down and fit our target users. To keep the low-voltage 3.3~V wiring organized and more reliable than loose jumper 
+wires, we went with a custom PCB. As detailed in Section~3.3.1, an LM317T linear regulator was selected for the 3.3~V 
+rail due to low cost and lab availability, while an external 5~V buck-boost converter was chosen for the 5~V components 
+and placed off the main PCB to reduce electromagnetic interference.

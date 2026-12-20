@@ -4,13 +4,23 @@
 
 \paragraph{Expected and unexpected behaviour}
 
-During the testing the robot drove mostly smoothly and behaved correctly throughout the 10 minutes which were both recorded with video proof and a stopwatch. The code implemented for the testing was a state machine that included straight motion, turning and backward motion. Naturally, each state was called in code for specific conditions; i.e. when the time of flight sensor detects an obstacle it would switch from straight motion to turning mode and when the bumper would sense an obstacle, it would go backward and consequentially turn. The robot followed the code as expected, 
+During the testing the robot drove mostly smoothly and behaved correctly throughout the 10 minutes which 
+were both recorded with video proof and a stopwatch. The code implemented for the testing was a state machine 
+that included straight motion, turning and backward motion. Naturally, each state was called in code for 
+specific conditions; i.e. when the time of flight sensor detects an obstacle it would switch from straight 
+motion to turning mode and when the bumper would sense an obstacle, it would go backward and consequentially turn. 
+The robot followed the code as expected, 
 
-however, we encountered a small code overlapping in which different states were being called simultaneously. This occurred when both the bumper and the time of flight sensor detected an obstacle. This error resulted on a small glitch where the robot would go backward and turn at the same time with a jerky motion of the wheels. Nonetheless, the functions were terminated few seconds after and the robot restarted the state machine normally. This problem occurred only once in 10 minutes after the robot was kicked by one of the students.
+however, we encountered a small code overlapping in which different states were being called simultaneously. 
+This occurred when both the bumper and the time of flight sensor detected an obstacle. This error resulted on 
+a small glitch where the robot would go backward and turn at the same time with a jerky motion of the wheels. 
+Nonetheless, the functions were terminated few seconds after and the robot restarted the state machine normally. 
+This problem occurred only once in 10 minutes after the robot was kicked by one of the students.
 
-The PCB holder helped the implementation of code and debugging faster, saving more time for testing. Unfortunately, Because the experiment required the vacuum to roam freely, the structure of the robot needed to be almost at its final version to be optimal for a credible testing condition; which delayed testing substantially.
-
-
+The PCB holder helped the implementation of code and debugging faster, saving more time for testing. 
+Unfortunately, Because the experiment required the vacuum to roam freely, the structure of the robot 
+needed to be almost at its final version to be optimal for a credible testing condition; 
+which delayed testing substantially.
 
 \subsection{R2 -- Response to obstacles}
 
@@ -19,11 +29,16 @@ The vehicle was expected to change its path in at least 80\% of the attempts. It
 However, although the test shows us the reliability of our obstacle recognition system, the number of attempts is poor and it is unrealistic to assume that the vacuum will respond to obstacles 100\% of the times. Therefore, more attempts should be added to compute a more reasonable average.
 The vacuum is, in fact, suited for repeatability as itcan be activated through app which makes up for more rapid successive testing.
 
+However, although the test shows us the reliability of our obstacle recognition system, 
+the number of attempts it is unrealistic to assume that the vacuum will respond to obstacles 100\% of the times. 
+Therefore, more attempts should be added to compute a more reasonable average. The vacuum is, in fact, 
+suited for repeatability as itcan be activated through app which makes up for more rapid successive testing.
 
 \subsection{R3 -- Speed criteria}
 
 \paragraph{Expected and unexpected behaviour.}
-The speed criteria specified a requirement that claimed that the robot shall drive at continuous speed with magnitude greater or equal to 0.2 m/s. 
+The speed criteria specified a requirement that claimed that the robot shall drive at continuous speed 
+with magnitude greater or equal to 0.2 m/s. 
 This was successfully met by our experiment that claims an experimental value of approx. 
 0.21 m/s using encoder disk data and 0.205 m/s using video footage analysis. 
 
@@ -35,9 +50,11 @@ implying a somewhat reliable measurement from our encoder disk.
 The necessity of the encoder disk is to account for possible differences in rotational speeds of the two wheels. 
 The worrying detail that pushed us to implement such system is that when imposing high duty cycle PWM signals, 
 the direction of motion would result askew relative to the original direction. 
-Therefore, The encoder disk system helped us understand whether it was necessary to integrate a control system to avoid deviation on the direction of motion i.e. straighten the direction of the path.
+Therefore, The encoder disk system helped us understand whether it was necessary to integrate a control 
+system to avoid deviation on the direction of motion i.e. straighten the direction of the path.
 
-The right wheel rotated at an average of 68.1905 RPM and the left wheel rotated at an average of 67.6542 RPM throughout the 2 meters distance. 
+The right wheel rotated at an average of 68.1905 RPM and the left wheel rotated at an average of 67.6542 
+RPM throughout the 2 meters distance. 
 We hypothesized that a possible difference in wheel speed changed the direction of the robot over time. 
 
 The experimental difference in the wheels can be calculated with this formula:
@@ -55,9 +72,11 @@ If the robot was at (0,0) with a velocity vector $\vec{v} = \binom{v\cos(wt)}{v\
 \int_{0}^{10} v\cos(wt)i + v\sin(wt)j \, dt = 2.049i + 0.0029j
 \]
 
-This implies that from the model the perpendicular displacement to the direction of motion is only 0.0029 meters which is barely 3 mm of distance and does not fit the hypothesis stated prior.
+This implies that from the model the perpendicular displacement to the direction of motion is only 0.0029 meters, 
+which is barely 3 mm of distance and does not fit the hypothesis stated prior.
 
-Instead, it seemed that when dealing with high duty cycle of the PWM, the right wheel started before the left wheel even before the start of the motion.
+Instead, it seemed that when dealing with high duty cycle of the PWM, the right wheel started before the 
+left wheel even before the start of the motion.
 
 \begin{center}
 \begin{tabular}{|l|l|l|}
@@ -81,28 +100,35 @@ Instead, it seemed that when dealing with high duty cycle of the PWM, the right 
 \end{tabular}
 \end{center}
 
-As can be seen from the table above, the right wheel does indeed start at a greater speed than the left one at the beginning of the motion. This seems to be the detail that produced the most error and may require a gradual increase in power input to avoid this asymmetry.
-
-
+As can be seen from the table above, the right wheel does indeed start at a greater speed than the left one at 
+the beginning of the motion. This seems to be the detail that produced the most error and may require a gradual 
+increase in power input to avoid this asymmetry.
 
 \subsection{R4 -- Cleaning effectiveness}
 
-The results for our cleaning effectiveness test results in an average of 25\% which is lower than our expected 30\% outcome. This implies that the requirement is not met and different modifications could take place to develop the vacuuming system of the robot.
+The results for our cleaning effectiveness test results in an average of 
+25\% which is lower than our expected 30\% outcome. This implies that the requirement is not met 
+and different modifications could take place to develop the vacuuming system of the robot.
 
-The vacuuming system suffers from different problematic details in both mechanical and electronical ambient that may have certainly contributed to this failure. Mechanically, the vacuuming system suffers from low air flow due to a poor air sealing system and big approximations on the measurements of the nozzle and collector size. 
+The vacuuming system suffers from different problematic details in both mechanical and electronical ambient 
+that may have certainly contributed to this failure. Mechanically, the vacuuming system suffers from low air 
+flow due to a poor air sealing system and big approximations on the measurements of the nozzle and collector size. 
 Moreover, to not let debris enter the centrifugal blower, a net was added to constrict the exit of debris; 
 this may have contributed in further air flow loss decreasing the overall suction of the system.
 
 In the experiment, the debris was also scattered randomly following a linear path with the same diameter of the robot. 
-however, the slider under our vacuuming system that is meant to guide the debris to the nozzle is not big enough to account for the whole diameter of the robot. Therefore, most of the debris was completely ignored by the robot.
+however, the slider under our vacuuming system that is meant to guide the debris to the nozzle is not big 
+enough to account for the whole diameter of the robot. Therefore, most of the debris was completely ignored by the robot.
 
 Electronically, the centrifugal blower is not powerful enough to produce necessary pressure.
 This can be noticed during the testing as the debris would slowly pack up and collect under the hole of the nozzle. 
-When it comes to few rice grains like 2 or 3, the vacuuming system works correctly but as the number increases, the possible airflow decreases and the pressure difference alone is not enough to pull the debris up.
+When it comes to few rice grains like 2 or 3, the vacuuming system works correctly but as the number 
+increases, the possible airflow decreases and the pressure difference alone is not enough to pull the debris up.
 
 \subsection{R5 -- Traversability}
 
-The height of the robot was computed as an average of 5 separate measurements to 133.76 mm which is lower than the 15 cm or 150 mm requirement stated in the problem formulation and, thus, defines it as successfully met. 
+The height of the robot was computed as an average of 5 separate measurements to 133.76 mm which is 
+lower than the 15 cm or 150 mm requirement stated in the problem formulation and, thus, defines it as successfully met. 
 The measurement was taken with a digital caliper with uncertainty of 0.01 mm.
 
 Curiously, we noticed a difference in height between the physical prototype and the NX assembly. 
@@ -115,7 +141,6 @@ The measurements were taken from the website of the purchase and were not descri
 Inspecting the caster wheel, the difference between the portrayed measurements and real ones in height, width and length are noticeable and changed the measurements of the assembly.
 
 Furthermore, the flexion in the acrylic base of the robot created a bending moment that lowered the overall structure few millimeters.
-
 
 \subsection{R7 -- Area coverage}
 
@@ -139,13 +164,12 @@ This was the case in all 5 attempts, However, due to poor designing, in rare occ
 the springs pushing the locking mechanism can snap out of place and make it impossible for the system to continue working.
 Therefore, some smoothing of some of the components is required.
 
-The individual detachment times were not recorded as we decided to keep the data collection binary (either lower or greater than 30 seconds), 
+The individual detachment times were not recorded as we decided to keep the data collection 
+binary (either lower or greater than 30 seconds), 
 so the margin to the 30~s limit is not known.
-
 
 \subsection{R9 -- Notifying collector maintenance}
 
-\paragraph{Expected and unexpected behaviour}
 The vehicle was expected to signal at a collector fill level of 90\%. 
 The blockage was detected at 82~g of rice out of 92~g, which is about 89\%, so the signal came slightly earlier than specified. 
 This is not necessarily a failure in terms of the requirement as it is a value of negligible significance due to lack of repeatability.
@@ -159,10 +183,8 @@ one side of the debris content would have been taller and block the signal, even
 
 For a more professional experimental appraoch, the experimentation should be ran multiple times to lessen parallax and random error.
 
-
 \subsection{R10 -- Notifying vehicle assistance}
 
-\paragraph{Expected and unexpected behaviour.}
 The vehicle was expected to send a notification to the app after being stuck for at least 20~s. 
 This happened in all 5 attempts, and no unexpected behaviour occurred.
 The results indicate that the robot includes the functionality and meets the requirement stated in the problem formulation.
@@ -187,9 +209,9 @@ However, The noise level fluctuates considerably while the vehicle is moving (41
 The recording suggests that the highest peak occurs near the start of the measurement, possibly when the motors start, but the cause was not investigated. 
 In addition, the robot may have passed through a small bump on the surface that may have caused more noise.
 
-Furthermore, data collection was conducted with a smartphone application and not with a calibrated sound level meter, so an error of a few dB is possible, which is greater than the 1.5~dB by which the peak exceeds the limit. 
+Furthermore, data collection was conducted with a smartphone application and not with a calibrated sound 
+level meter, so an error of a few dB is possible, which is greater than the 1.5~dB by which the peak exceeds the limit. 
 This is not helped by the fact that only one recording was made for each condition, so the spread between repeated measurements is not known.
-
 
 \subsection{R12 -- Transportation}
 
@@ -201,7 +223,6 @@ The margin could be used up quickly if heavier components are added.
 The mass was read from a digital scale with a resolution of 0.1~g, which is negligible compared with the margin of 740~g. 
 A full collector adds about 92~g of rice, which gives about 1852~g and is still below the limit.
 
-
 \subsection{R13 -- Remote activation}
 
 At least 90\% of the commands were expected to be executed. 
@@ -210,8 +231,6 @@ No unexpected behaviour seemed to have occurred. However, as mentioned prior in 
 and does not accuarately indicate the real probabilistic success rate of the system as the number of trials is low.
 A better approach would be to test hundreds of times to simulate a longer time of usage that the real product would have to endure.
 As this is merely a prototype, it will be enough to assume that the experimental data is enough to make it mostly reliable.
-
-
 
 \subsection{R14 -- Battery indication}
 

@@ -1,5 +1,6 @@
 \section{Prototype / Implementation}
 \subsection{Software Implementation}
+\todo[inline]{Again, second pass I have to correct my own stuff}
 
 The way the Software was tested is by implementing each Task one by one and then testing it in the integrated system.
 This way, we could make sure that each Task was working correctly and that the system as a whole was functioning 
@@ -41,9 +42,10 @@ the robot transitions to the Backwards state to move away from the edge or obsta
 After driving backwards for a certain time, the robot transitions to the Turning state to adjust 
 its direction and then back to the Forwards state to continue its operation.
 
-In case the App is sending a cmd to stop the robot, the Vacuum enters the Fullstop state, halting the vacuum blower and stoping
+In case the App is sending a command to stop the robot, the Vacuum enters the Fullstop state, halting the vacuum blower and stoping
 the locomotion Motors.
 This state is also entered, if the Battery is low or the Robot is stuck, which will both be discussed in further detail.
+\todo[inline]{Could be mentioned that the states make different tasks run, as a way of reminding the reader that it is not a regular state machine in a loop but rather running on tasks depending on eventgroups.}
 
 \subsubsection{Gyroscope Sensor}
 One of the key aspects of our movement system is the Gyroscope sensor, which is used to measure the robot's orientation.
@@ -54,14 +56,18 @@ This allows the robot to navigate around obstacles and continue its operation wi
 The reason we are using a random degree is to make sure that the robot does not get stuck in a loop of turning in 
 the same direction and hitting the same obstacle over and over again.
 
+\todo[inline]{Maybe we also mention that if the gyroscope doesnt detect accelereation it leads to the robot sending a notification and stopping?}
+
 \subsubsection{ToF Sensor}
 
 Another key component of our system is the ToF sensor. As this is communicating via i2c, it is polled every 50ms to get the
 distance between the robot and any obstacles that are in its path.
 If the distance is less than 15cm, then we enter the TURNING state. This allows us to avoid collisions.
 
-\subsubsection{Current Sensor}
+\todo[inline]{Here too if the distance it reads doesn't change.}
 
+\subsubsection{Current Sensor}
+\label{current sensing}
 An important aspect of our vacuum is knowing how much battery is remaining. To do this, we are using a current sensor to measure
 how much current is being drawn from the battery at all times. We are integrating this current over time,
 to get the total charge that has been used. 
@@ -123,32 +129,42 @@ For our Server, we are using a custom Server with mosquitto installed.
 All data that is transmitted through this server is TLS encrypted.
 The benefit of hosting our own MQTT broker is, that we can send unlimited amounts of messages
 between different nodes.
+\todo[inline]{Nomenclature for mosquitto??idk what that is}
+\todo[inline]{Nomenclature for TLS too}
 
 \subsubsection{App implementation}
 The app has three pages the user can interact with.
 
 The home page is displaying the start and stop Button to the user and also displays a timer,
 to let the user know for how long the vacuum has been runnigng, as well as crucial data like the battery capacity
-as well as the collector capacity.
+as well as the collector capacity. \autoref{fig:start_screen}
 
 The second page is the stats page, where tertiary statistics are displayed.
 There is a division between live data that is coming from the vacuum itself and Historical data that we are tracking
-for each user. Historical data includes the total runtime of the vacuum as well as the amount of times the robot has been started
-or not.
+for each user. Historical data includes the total runtime of the vacuum as well as the amount of times the robot has 
+been started or not. \autoref{fig:stats_screen}
 
 The last page is the Settings page, where the Vacuum-ID can be set and the historical data can be reset.
+\autoref{fig:settings_screen}
 
 \subsection{Mechanical Implementation}
 \label{subsec:mechanical_implementation}
 
 \subsubsection{Manufacturing and Fabrication}
-All custom plastic parts were sliced in Bambu Studio and printed in PLA on the university's 3D printers, using roughly 1~kg of filament in total. Because different parts experience different loads, we adjusted the print settings depending on their function:
+All custom plastic parts were sliced in Bambu Studio and printed in PLA on the university's 3D printers, 
+using roughly 1~kg of filament in total. Because different parts experience different loads, we adjusted the 
+print settings depending on their function:
+
 \begin{itemize}
     \item \textbf{Outer walls and bumper segments:} Printed with 20\% gyroid infill, 4 wall loops, 0.20~mm layer height, and a 5~mm outer brim so they stay light while handling impacts.
     \item \textbf{Internal component holders:} Printed with 25\% gyroid infill, 2 to 3 wall loops, 0.16~mm layer height, and a 5~mm outer brim to carry component weight and screw forces.
 \end{itemize}
 
-The baseplate, top cover, and front ToF mount were cut from 3~mm acrylic sheets using the workshop laser cutter. Before final assembly, M3 heated inserts were pressed into 3D-printed parts such as the motor holders. For the bumper segments, the return springs were cut to length by hand using a caliper and fixed into the PLA with a soldering iron. On the dust collector, the aluminum grids were fitted onto both the container and its cover, and thin plastic was placed over the inside IR sensor holes to reduce air leakage.
+The baseplate, top cover, and front ToF mount were cut from 3~mm acrylic sheets using the workshop laser cutter. 
+Before final assembly, M3 heated inserts were pressed into 3D-printed parts such as the motor holders. 
+For the bumper segments, the return springs were cut to length by hand using a caliper and fixed into 
+the PLA with a soldering iron. On the dust collector, the aluminum grids were fitted onto both the 
+container and its cover, and thin plastic was placed over the inside IR sensor holes to reduce air leakage.
 
 \subsubsection{Design Iterations and Reprints}
 After printing the initial parts and test-fitting them with the real hardware, two main components had to be adjusted and reprinted:
@@ -158,8 +174,22 @@ After printing the initial parts and test-fitting them with the real hardware, t
 \end{itemize}
 
 \subsubsection{Assembly and Realised Prototype}
-To assemble the robot, the six wall segments, motor holders, ball caster, motor drivers, dust collector, and PCB table were fastened onto the acrylic baseplate. The drive motors were clamped into their two-part holders and connected to the 60~mm Mecanum wheels through the 3D-printed adapters. The kill switch was press-fit into its bottom cutout, the charging port was secured in the rear wall, and the acrylic cover was placed on top to close the chassis.
+To assemble the robot, the six wall segments, motor holders, ball caster, motor drivers, dust collector, and 
+PCB table were fastened onto the acrylic baseplate. The drive motors were clamped into their two-part holders 
+and connected to the 60~mm Mecanum wheels through the 3D-printed adapters. The kill switch was press-fit into 
+its bottom cutout, the charging port was secured in the rear wall, and the acrylic cover was placed on top to 
+close the chassis.
 
-The completed prototype meets the physical requirements, measuring 30~cm in diameter, approximately 13.5~cm in height ($R_5$), and weighing 1.7~kg ($R_{12}$). While the stacked layout keeps the robot compact, the high number of screws and the placement of the battery underneath the PCB table make taking the robot apart for maintenance slower than ideal.
+The completed prototype meets the physical requirements, measuring 30~cm in diameter, approximately 13.5~cm in 
+height ($R_5$), and weighing 1.7~kg ($R_{12}$). While the stacked layout keeps the robot compact, the high number 
+of screws and the placement of the battery underneath the PCB table make taking the robot apart for maintenance 
+slower than ideal.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/proto_final.png}
+    \caption{Finalised vacuum robot prototype.}
+    \label{fig:proto_final}
+\end{figure}
+\todo[inline]{Very confusing chapter because electronics is missing or rather was talked abt like this earlier}
 \todo[inline]{Add photos of the finished prototype (top view with cover, internal view showing electronics and wiring, bottom view showing wheels/caster/slider, and close-up of the collector).}

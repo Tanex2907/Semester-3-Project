@@ -327,14 +327,8 @@ INPUT c:/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT c:/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT c:/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT c:/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
-INPUT ./report.out
-INPUT ./report.out
-INPUT report.out
-INPUT report.out
-OUTPUT report.pdf
-INPUT ./report.out
-INPUT ./report.out
 OUTPUT report.out
+OUTPUT report.pdf
 INPUT c:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr17.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
@@ -352,24 +346,14 @@ INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr17.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
-INPUT ./report.toc
-INPUT ./report.toc
-INPUT report.toc
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 OUTPUT report.toc
-INPUT ./report.lof
-INPUT ./report.lof
-INPUT report.lof
 OUTPUT report.lof
-INPUT ./report.lot
-INPUT ./report.lot
-INPUT report.lot
 OUTPUT report.lot
 INPUT ./report.nls
 INPUT ./report.nls
 INPUT report.nls
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr17.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT ./introduction/background.tex
@@ -377,6 +361,7 @@ INPUT ./introduction/background.tex
 INPUT introduction/background.tex
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
 INPUT ./introduction/marketAnalysis.tex
 INPUT ./introduction/marketAnalysis.tex
 INPUT introduction/marketAnalysis.tex
@@ -427,6 +412,11 @@ INPUT ./images/Bastrophedon Sweep.png
 INPUT ./designAndDevelopment/evaluation.tex
 INPUT ./designAndDevelopment/evaluation.tex
 INPUT designAndDevelopment/evaluation.tex
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
+INPUT ./images/axis_rotation.png
 INPUT ./designAndDevelopment/systemDesign.tex
 INPUT ./designAndDevelopment/systemDesign.tex
 INPUT designAndDevelopment/systemDesign.tex
@@ -445,6 +435,32 @@ INPUT ./images/NetworkArcitecture.png
 INPUT ./images/NetworkArcitecture.png
 INPUT ./images/NetworkArcitecture.png
 INPUT ./images/NetworkArcitecture.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_full.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_bumper.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT ./images/cad_vacuum_front.png
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_slider.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
+INPUT ./images/cad_pcb_holder.png
 INPUT ./designAndDevelopment/engineeringAnalysis.tex
 INPUT ./designAndDevelopment/engineeringAnalysis.tex
 INPUT designAndDevelopment/engineeringAnalysis.tex
@@ -461,6 +477,11 @@ INPUT ./images/EventLoop.png
 INPUT ./images/EventLoop.png
 INPUT ./images/EventLoop.png
 INPUT ./images/EventLoop.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
+INPUT ./images/proto_final.png
 INPUT ./results/experimentalSetup.tex
 INPUT ./results/experimentalSetup.tex
 INPUT results/experimentalSetup.tex
@@ -479,7 +500,6 @@ INPUT ./images/Noise Limitation Rest.jpeg
 INPUT ./images/Noise Limitation Rest.jpeg
 INPUT ./images/Noise Limitation Rest.jpeg
 INPUT ./images/Noise Limitation Rest.jpeg
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
 INPUT ./images/Noise Limitation Moving.jpeg
 INPUT ./images/Noise Limitation Moving.jpeg
 INPUT ./images/Noise Limitation Moving.jpeg
@@ -532,6 +552,51 @@ INPUT ./images/Simulation_screenshot.png
 INPUT ./appendix/design.tex
 INPUT ./appendix/design.tex
 INPUT appendix/design.tex
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/electronic_switch.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/charging_system.png
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/shield.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/motor_schematic.png.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/power schematic.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/sensors_schematic.jepg.jpeg
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/start_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/stats_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
+INPUT ./images/settings_screen.png
 INPUT ./appendix/results.tex
 INPUT ./appendix/results.tex
 INPUT appendix/results.tex
@@ -554,7 +619,9 @@ INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb
