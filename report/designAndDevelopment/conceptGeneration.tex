@@ -111,12 +111,10 @@ manufacturing methods:
 The electronics need to handle sensor readings, motor control, power management, and wireless communication. 
 For the main controller, a board with built-in Wi-Fi (such as an ESP32) keeps the hardware simpler than 
 combining a standard microcontroller (like an Arduino) with a separate wireless module. 
-\todo[inline]{Reference missing}
 
 For user interaction, the robot is controlled remotely through an app instead of using physical 
-buttons on the body. Power is supplied by a rechargeable battery pack with voltage monitoring so the user 
+buttons on the body. Power is supplied by a rechargeable battery pack with current monitoring, so the user 
 can be notified when the battery gets low.
-\todo[inline]{Voltage monitoring is technically false. We do coulomb counting which is also explained later}
 
 \subsection{Navigation Algorithms}
 \label{subsec:navigation_algorithms}
