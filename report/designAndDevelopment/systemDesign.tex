@@ -120,7 +120,8 @@ The sensor consists of an emitter positioned on one side of the collector and a 
 
 The emitter continuously sends an infrared signal towards the receiver. When the collected debris reaches a 
 certain level and interrupts the signal, the receiver detects the change and sends a signal to the microcontroller. 
-This allows the system to notify the user when the debris collector needs to be emptied.The behavour of it is explained in \autoref{subsec:notify collector}.
+This allows the system to notify the user when the debris collector needs to be emptied.
+The behavour of it is explained in \autoref{subsubsec:ir}.
 
 \subsubsection{Vacuuming}
 
@@ -134,7 +135,7 @@ and three limit switches. The servo motor\cite{Servo} is mounted at the front of
 the upper base to allow the ToF sensor to scan the surrounding area. Its rotation is limited to 180 degrees, 
 allowing the sensor to measure distances across the front of the robot.
 
-The three limit switches are integrated into the bumpers described in \autoref{subsubsec:Mechanical Bumpers}. 
+The three limit switches are integrated into the bumpers described in \autoref{sububsec:bumper}. 
 These switches detect physical contact with obstacles and provide the controller with the signals required to 
 initiate the corresponding recovery manoeuvre.
 
@@ -246,6 +247,7 @@ D-shaft to the hexagonal hole on each wheel.
 
 
 \subsubsection{Bumper and ToF Sensor Mount}
+\label{sububsec:bumper}
 To detect physical collisions around the front of the robot, the outer perimeter has three separate curved 
 3D-printed bumper segments separated by small gaps so each piece can move on its own. Behind each segment, a 
 limit switch sits inside a rectangular housing built into the inner wall.
