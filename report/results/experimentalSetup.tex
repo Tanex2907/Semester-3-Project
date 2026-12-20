@@ -1,48 +1,48 @@
 \section{Experimental / Test Setup}
 
-In the followin, we are going through all the Experiments aforementioned in
+In the following, we are going through all the experiments aforementioned in
 \autoref{sec:validation} and explain their respective setup and the goal of the experiments.
 
-\subsection{R1 -- Autonomous driving.}
+\subsection{R1 -- Autonomous Driving.}
 The vacuum robot is placed on a clear, flat floor and started once.
 A stopwatch is started at the moment of activation and the robot is observed
 until the target time of 10 minutes is exceeded. The test is passed if the
 vehicle drives continuously for more than 10 minutes without glitches
-(e.g.\ freezing, resets, or erratic behaviour) and without stopping because of
+(e.g.\ freezing, resets, or erratic behavior) and without stopping because of
 a lack of battery. The total driving time is recorded.
 
-\subsection{R2 -- Response to obstacles.}
-The robot is placed in front of a $10 \times 10$~cm obstacle and started.
-The behaviour is inspected visually. If the robot drives into or through the
-obstacle, the attempt is marked as failed; if it recognises the obstacle and
+\subsection{R2 -- Response to Obstacles.}
+The robot is placed in front of a $10 \times 10$~$cm$ obstacle and started.
+The behavior is inspected visually. If the robot drives into or through the
+obstacle, the attempt is marked as failed; if it recognizes the obstacle and
 changes its path, the attempt is marked as passed. The procedure is repeated
 for 10 trials and the results are tabulated. The success rate is computed as
 the number of passed attempts divided by the total number of attempts, and
 the requirement is met if it is at least 80\,\%.
 
-\subsection{R3 -- Speed criteria.}
+\subsection{R3 -- Speed Criteria.}
 Encoder disks are mounted on both wheels of the vacuum robot, so that the
 rotational speed of the left and right wheel can be measured separately.
-A distance of 2~m is marked on the floor with a ruler, and the robot is
+A distance of 2~$m$ is marked on the floor with a ruler, and the robot is
 driven along this distance while the encoder signals are logged. In addition,
-the run is recorded on video, from which the travel time over the 2~m is
+the run is recorded on video, from which the travel time over the 2~$m$ is
 extracted and the average speed is approximated as distance divided by time.
 The encoder-based speed and the video-based speed are compared, and the
-requirement is met if the speed stays at or above 0.2~m/s over the 2~m.
+requirement is met if the speed stays at or above 0.2~$m/s$ over the 2~$m$.
 
-\subsection{R4 -- Cleaning effectiveness.}
-A straight cleaning route of 1~m is marked on the floor and an initial
-amount of 20~g of rice grains is spread evenly along it. The robot is then
+\subsection{R4 -- Cleaning Effectiveness.}
+A straight cleaning route of 1~$m$ is marked on the floor and an initial
+amount of 20~$g$ of rice grains is spread evenly along it. The robot is then
 activated and left to clean the route. After the run, the collected rice is
 removed from the collector and weighed with a scale. The cleaning
 effectiveness is calculated as the mass of collected rice divided by the
-initial mass of 20~g, expressed as a percentage. This experiment is repeated 5 times to get an average. The requirement is met if
+initial mass of 20~$g$, expressed as a percentage. This experiment is repeated 5 times to get an average. The requirement is met if
 at least 30\,\% by mass is collected.
 
 \subsection{R5 -- Traversability.}
 The robot is placed on a levelled floor and its height is measured with a
 caliper at the highest point of the structure. The maximum distance from the
-floor is recorded, and the requirement is met if it does not exceed 15~cm.
+floor is recorded, and the requirement is met if it does not exceed 15~$cm$.
 
 \subsection{R6 -- Course technology.}
 This requirement is verified by inspection. The final design is checked
@@ -52,11 +52,11 @@ and one custom PCB. The result is documented with a checklist and photographs
 of the hardware.
 
 \subsection{R7 -- Area coverage.}
-A square test area of 2 meters by 2 meters is used as the travelling area. A small square of tape will be attached on all sides of the walls 20 cm apart.
+A square test area of 2 meters by 2 meters is used as the traveling area. A small square of tape will be attached on all sides of the walls 20 $cm$ apart.
 This number helps standardize the resolution of our grid and it will theoretically give us enough tiles to approximate the area coverage.
 Afterwards, the motion is recorded for 3 minutes, which was hinted by our simulation, and the video is reviewed to get the area covered via a video editor.
 Because of the lack of time, the area coverage was not approximated using physical tiles,
-but instead it is approximated by highlighting the travelling path of the vacuum.
+but instead it is approximated by highlighting the traveling path of the vacuum.
 The cells will be drawn on using the same video editor.
 For simplicity, we will calculate by inspection all the missed areas and then subtract it from our true value of 4 meters square.
 The subtraction of the missed areas will gives us an estimate of the area covered.
@@ -67,14 +67,14 @@ The robot is placed on the floor. A stopwatch
 is started when the user begins to detach the collector and stopped when the
 collector is fully removed from the vehicle. The test is repeated 5 times and the times are tabulated.
 The requirement is met if the collector can be detached in less than
-30~seconds.
+30$s$.
 
 \subsection{R9 -- Notifying collector maintenance}
 The collector is filled with representative debris (rice grains) up to 100\,\%
 of its capacity, which is collected by a mass measurement of the debris using a scale. The collector is emptied and again filled until
 the system perceives the blockage. after 10 seconds measured by the ESP32 a message of blockage should be sent in the console.
 If the message is received, then the collector will be emptied and the debris scaled. The mass of rice after notification will be found
-as percentage of the total inital mass. The requirement is met if the percentage is equal to or above 90\,\%.
+as percentage of the total initial mass. The requirement is met if the percentage is equal to or above 90\,\%.
 
 \subsection{R10 -- Notifying vehicle assistance}
 The robot is deliberately by elevating it from the floor, simulating a stuck item that stops the wheel from touching the floor; constricting motion. A timer in the microcontroller
@@ -83,18 +83,18 @@ After 20 seconds or more, the robot will send a notification to the app to speci
 5 attempts are recorded and tabulated.
 
 \subsection{R11 -- Noise limitation}
-The noise level is measured with a dB meter application on the phone placed
-at a distance of 1~m from the robot, at the same height as the vacuum motor.
+The noise level is measured with a $dB$ meter application on the phone placed
+at a distance of 1~$m$ from the robot, at the same height as the vacuum motor.
 The robot is operated in both resting and moving condition, and the sound
 level is recorded over a period of time to find an average. Several measurements are taken and
 the maximum and average values are reported. The requirement is met if the
-noise does not exceed 60~dB at 1~m.
+noise does not exceed 60~$dB$ at 1~$m$.
 
 \subsection{R12 -- Transportation}
 The fully assembled robot, including the battery and an empty collector, is
 placed on a digital scale and its weight is recorded. The measurement is
 repeated several times to find an average. The requirement is met if the
-total weight does not exceed 2.5~kg.
+total weight does not exceed 2.5~$kg$.
 
 \subsection{R13 -- Remote activation}
 The robot is controlled through the app from a typical distance. 10 start commands and 10 stop commands are sent, and for

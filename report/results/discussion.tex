@@ -1,16 +1,15 @@
 \section{Discussion}
 
-\subsection{R1 -- Autonomous driving}
+\subsection{R1 -- Autonomous Driving}
 
-\paragraph{Expected and unexpected behaviour}
+\paragraph{Expected and unexpected behavior}
 
 During the testing the robot drove mostly smoothly and behaved correctly throughout the 10 minutes which 
 were both recorded with video proof and a stopwatch. The code implemented for the testing was a state machine 
 that included straight motion, turning and backward motion. Naturally, each state was called in code for 
-specific conditions; i.e. when the time of flight sensor detects an obstacle it would switch from straight 
-motion to turning mode and when the bumper would sense an obstacle, it would go backward and consequentially turn. 
+specific conditions; i.e. if the time of flight sensor detected an obstacle, it would switch from straight 
+motion to turning mode and if the bumper sensed an obstacle, it would go backward and consequentially turn. 
 The robot followed the code as expected, 
-
 however, we encountered a small code overlapping in which different states were being called simultaneously. 
 This occurred when both the bumper and the time of flight sensor detected an obstacle. This error resulted on 
 a small glitch where the robot would go backward and turn at the same time with a jerky motion of the wheels. 
@@ -18,29 +17,24 @@ Nonetheless, the functions were terminated few seconds after and the robot resta
 This problem occurred only once in 10 minutes after the robot was kicked by one of the students.
 
 The PCB holder helped the implementation of code and debugging faster, saving more time for testing. 
-Unfortunately, Because the experiment required the vacuum to roam freely, the structure of the robot 
+Unfortunately, because the experiment required the vacuum to roam freely, the structure of the robot 
 needed to be almost at its final version to be optimal for a credible testing condition; 
 which delayed testing substantially.
 
-\subsection{R2 -- Response to obstacles}
+\subsection{R2 -- Response to Obstacles}
 
-The vehicle was expected to change its path in at least 80\% of the attempts. It did so in all 10 attempts making it a 100\% probability of success, and no unexpected behaviour, such as driving through the obstacle, occurred.
+The vehicle was expected to change its path in at least 80\% of the attempts. It did so in all 10 attempts making it a 100\% probability of success, and no unexpected behavior, such as driving through the obstacle, occurred.
 
 However, although the test shows us the reliability of our obstacle recognition system, the number of attempts is poor and it is unrealistic to assume that the vacuum will respond to obstacles 100\% of the times. Therefore, more attempts should be added to compute a more reasonable average.
-The vacuum is, in fact, suited for repeatability as itcan be activated through app which makes up for more rapid successive testing.
+The vacuum is, in fact, suited for repeatability as it can be activated through app which makes up for more rapid successive testing.
 
-However, although the test shows us the reliability of our obstacle recognition system, 
-the number of attempts it is unrealistic to assume that the vacuum will respond to obstacles 100\% of the times. 
-Therefore, more attempts should be added to compute a more reasonable average. The vacuum is, in fact, 
-suited for repeatability as itcan be activated through app which makes up for more rapid successive testing.
-
-\subsection{R3 -- Speed criteria}
+\subsection{R3 -- Speed Criteria}
 
 \paragraph{Expected and unexpected behaviour.}
 The speed criteria specified a requirement that claimed that the robot shall drive at continuous speed 
-with magnitude greater or equal to 0.2 m/s. 
+with magnitude greater or equal to 0.2 $m/s$. 
 This was successfully met by our experiment that claims an experimental value of approx. 
-0.21 m/s using encoder disk data and 0.205 m/s using video footage analysis. 
+0.21 $m/s$ using encoder disk data and 0.205 $m/s$ using video footage analysis. 
 
 \paragraph{Investigation on unlinear motion}
 These two values were found to test the reliability of our encoder measurements. 
@@ -53,8 +47,8 @@ the direction of motion would result askew relative to the original direction.
 Therefore, The encoder disk system helped us understand whether it was necessary to integrate a control 
 system to avoid deviation on the direction of motion i.e. straighten the direction of the path.
 
-The right wheel rotated at an average of 68.1905 RPM and the left wheel rotated at an average of 67.6542 
-RPM throughout the 2 meters distance. 
+The right wheel rotated at an average of 68.1905 $RPM$ and the left wheel rotated at an average of 67.6542 
+$RPM$ throughout the 2 meters distance. 
 We hypothesized that a possible difference in wheel speed changed the direction of the robot over time. 
 
 The experimental difference in the wheels can be calculated with this formula:
@@ -73,7 +67,7 @@ If the robot was at (0,0) with a velocity vector $\vec{v} = \binom{v\cos(wt)}{v\
 \]
 
 This implies that from the model the perpendicular displacement to the direction of motion is only 0.0029 meters, 
-which is barely 3 mm of distance and does not fit the hypothesis stated prior.
+which is barely 3 $mm$ of distance and does not fit the hypothesis stated prior.
 
 Instead, it seemed that when dealing with high duty cycle of the PWM, the right wheel started before the 
 left wheel even before the start of the motion.
@@ -83,7 +77,7 @@ left wheel even before the start of the motion.
 \hline
 \textbf{Left} & \textbf{Right} & \textbf{Referenced} \\
 \textbf{wheel} & \textbf{Wheel} & \textbf{time/} \\
-\textbf{RPM} & \textbf{RPM} & \textbf{seconds} \\
+\textbf{$RPM$} & \textbf{$RPM$} & \textbf{seconds} \\
 \hline
 0 & 0 & 0 \\
 \hline
@@ -104,20 +98,20 @@ As can be seen from the table above, the right wheel does indeed start at a grea
 the beginning of the motion. This seems to be the detail that produced the most error and may require a gradual 
 increase in power input to avoid this asymmetry.
 
-\subsection{R4 -- Cleaning effectiveness}
+\subsection{R4 -- Cleaning Effectiveness}
 
 The results for our cleaning effectiveness test results in an average of 
 25\% which is lower than our expected 30\% outcome. This implies that the requirement is not met 
 and different modifications could take place to develop the vacuuming system of the robot.
 
-The vacuuming system suffers from different problematic details in both mechanical and electronical ambient 
+The vacuuming system suffers from different problematic details in both mechanical and electronic ambient 
 that may have certainly contributed to this failure. Mechanically, the vacuuming system suffers from low air 
 flow due to a poor air sealing system and big approximations on the measurements of the nozzle and collector size. 
 Moreover, to not let debris enter the centrifugal blower, a net was added to constrict the exit of debris; 
 this may have contributed in further air flow loss decreasing the overall suction of the system.
 
 In the experiment, the debris was also scattered randomly following a linear path with the same diameter of the robot. 
-however, the slider under our vacuuming system that is meant to guide the debris to the nozzle is not big 
+However, the slider under our vacuuming system that is meant to guide the debris to the nozzle is not big 
 enough to account for the whole diameter of the robot. Therefore, most of the debris was completely ignored by the robot.
 
 Electronically, the centrifugal blower is not powerful enough to produce necessary pressure.
@@ -127,13 +121,13 @@ increases, the possible airflow decreases and the pressure difference alone is n
 
 \subsection{R5 -- Traversability}
 
-The height of the robot was computed as an average of 5 separate measurements to 133.76 mm which is 
-lower than the 15 cm or 150 mm requirement stated in the problem formulation and, thus, defines it as successfully met. 
-The measurement was taken with a digital caliper with uncertainty of 0.01 mm.
+The height of the robot was computed as an average of 5 separate measurements to 133.76 $mm$ which is 
+lower than the 15 $cm$ or 150 $mm$ requirement stated in the problem formulation and, thus, defines it as successfully met. 
+The measurement was taken with a digital caliper with uncertainty of 0.01 $mm$.
 
 Curiously, we noticed a difference in height between the physical prototype and the NX assembly. 
-The assembly was 135.5 mm at its tallest point, and comparing it to the physical 133.76 mm, it does not seem too far off. 
-Since the requirement has a great degree of freedom, having a 2 mm difference does not affect any functionality of the robot. 
+The assembly was 135.5 $mm$ at its tallest point, and comparing it to the physical 133.76 $mm$, it does not seem too far off. 
+Since the requirement has a great degree of freedom, having a 2 $mm$ difference does not affect any functionality of the robot. 
 Anyway, it is still important to mention where this error could come from.
 
 Most of the error came from absent datasheet of the front caster wheel used to stabilize the front end of the robot. 
@@ -142,7 +136,7 @@ Inspecting the caster wheel, the difference between the portrayed measurements a
 
 Furthermore, the flexion in the acrylic base of the robot created a bending moment that lowered the overall structure few millimeters.
 
-\subsection{R7 -- Area coverage}
+\subsection{R7 -- Area Coverage}
 
 Across the $2\text{ m} \times 2\text{ m}$ ($4.00\text{ m}^2$) arena, the final blue coverage is estimated at $2.77\text{ m}^2$ ($69.14\%$),
  with $1.23\text{ m}^2$ ($30.86\%$) attributed to excluded regions $A_1$--$A_5$.
@@ -151,27 +145,27 @@ The 69\% result is reassuring as it shows us how the algorithm used, even though
 to high area coverages. The problem with this experimental set up is the huge approximation given by camera distortion and angle.
 Moreover, the grids are hand drawn and they include great degrees of human error and parallax error.
 This creates difficulties in estimating correctly the missed areas and it may have been more adequate to use a smaller testing area that could
-be fit in the camera more perpendicularly to the ground; conseuqentially decreasing the distorion due to the camera.
+be fit in the camera more perpendicularly to the ground; consequentially decreasing the distortion due to the camera.
 
 Therefore, we cannot state that this result is a reliable quantitative specification of the vacuuming navigation system as the trial is singular,
-the uncertainity is substantial
+the uncertainty is substantial
 and only one area size was tested.
 
-\subsection{R8 -- Collector accessibility}
+\subsection{R8 -- Collector Accessibility}
 
-The collector was expected to be detached in less than 30~s. 
+The collector was expected to be detached in less than 30~$s$. 
 This was the case in all 5 attempts, However, due to poor designing, in rare occasions and due to PLA tolerances,
 the springs pushing the locking mechanism can snap out of place and make it impossible for the system to continue working.
 Therefore, some smoothing of some of the components is required.
 
 The individual detachment times were not recorded as we decided to keep the data collection 
 binary (either lower or greater than 30 seconds), 
-so the margin to the 30~s limit is not known.
+so the margin to the 30~$s$ limit is not known.
 
-\subsection{R9 -- Notifying collector maintenance}
+\subsection{R9 -- Notifying Collector Maintenance}
 
 The vehicle was expected to signal at a collector fill level of 90\%. 
-The blockage was detected at 82~g of rice out of 92~g, which is about 89\%, so the signal came slightly earlier than specified. 
+The blockage was detected at 82~$g$ of rice out of 92~$g$, which is about 89\%, so the signal came slightly earlier than specified. 
 This is not necessarily a failure in terms of the requirement as it is a value of negligible significance due to lack of repeatability.
 
 It is obligatory to point out that the experimentation was conducted poorly.
@@ -181,12 +175,12 @@ This means that our 100\% may have been different from one trial to the other.
 This occurs also when controlling the IR sensor response due to signal blockage. there could have been a chance where, if misaligned,
 one side of the debris content would have been taller and block the signal, even though the experiment assumes that the debris is perfectly aligned to the base at all times.
 
-For a more professional experimental appraoch, the experimentation should be ran multiple times to lessen parallax and random error.
+For a more professional experimental approach, the experimentation should be ran multiple times to lessen parallax and random error.
 
-\subsection{R10 -- Notifying vehicle assistance}
+\subsection{R10 -- Notifying Vehicle Assistance}
 
-The vehicle was expected to send a notification to the app after being stuck for at least 20~s. 
-This happened in all 5 attempts, and no unexpected behaviour occurred.
+The vehicle was expected to send a notification to the app after being stuck for at least 20~$s$. 
+This happened in all 5 attempts, and no unexpected behavior occurred.
 The results indicate that the robot includes the functionality and meets the requirement stated in the problem formulation.
 
 This implementation of the functionality is, nevertheless, specific. It is difficult to make the robot
@@ -195,52 +189,52 @@ For a driving robot, the motors could be stalling, it could be circling in the s
 Therefore, this requirement only takes one of the definitions and does not investigate on different conditions that may still be 
 accounted as stuck.
 
-\subsection{R11 -- Noise limitation}
+\subsection{R11 -- Noise Limitation}
 
-All the results are shown in \autoref{fig:noise}. The noise of the vehicle was expected to stay at or below 60~dB at a distance of 1~m. 
-With the vehicle moving, the average level was 51.9~dB, about 8~dB below the limit, and the minimum was 41.0~dB. 
-The maximum of 61.5~dB exceeded the limit by 1.5~dB for a short moment, which was not expected. 
-At rest the background level was 42.8~dB on average, with a maximum of 48.1~dB.
+All the results are shown in \autoref{fig:noise}. The noise of the vehicle was expected to stay at or below 60~$dB$ at a distance of 1~$m$. 
+With the vehicle moving, the average level was 51.9~$dB$, about 8~$dB$ below the limit, and the minimum was 41.0~$dB$. 
+The maximum of 61.5~$dB$ exceeded the limit by 1.5~$dB$ for a short moment, which was not expected. 
+At rest the background level was 42.8~$dB$ on average, with a maximum of 48.1~$dB$.
 
 The average noise of the moving vehicle stays clearly below the limit. 
-It is only about 9~dB above the background level, so the vehicle does not add much noise to a quiet room.
+It is only about 9~$dB$ above the background level, so the vehicle does not add much noise to a quiet room.
 
-However, The noise level fluctuates considerably while the vehicle is moving (41.0~dB to 61.5~dB), and short peaks go slightly above 60~dB. 
+However, The noise level fluctuates considerably while the vehicle is moving (41.0~$dB$ to 61.5~$dB$), and short peaks go slightly above 60~$dB$. 
 The recording suggests that the highest peak occurs near the start of the measurement, possibly when the motors start, but the cause was not investigated. 
 In addition, the robot may have passed through a small bump on the surface that may have caused more noise.
 
 Furthermore, data collection was conducted with a smartphone application and not with a calibrated sound 
-level meter, so an error of a few dB is possible, which is greater than the 1.5~dB by which the peak exceeds the limit. 
+level meter, so an error of a few $dB$ is possible, which is greater than the 1.5~$dB$ by which the peak exceeds the limit. 
 This is not helped by the fact that only one recording was made for each condition, so the spread between repeated measurements is not known.
 
 \subsection{R12 -- Transportation}
 
-The vehicle was expected to weigh at most 2.5~kg. The measured mass is 1760.0~g (1.76~kg), which is 740~g (about 30\%) below the limit.
+The vehicle was expected to weigh at most 2.5~$kg$. The measured mass is 1760.0~$g$ (1.76~$kg$), which is 740~$g$ (about 30\%) below the limit.
 
 The vehicle is light and easy to carry, and the margin leaves room for additional components. 
 No weakness was found with respect to this requirement. 
 The margin could be used up quickly if heavier components are added. 
-The mass was read from a digital scale with a resolution of 0.1~g, which is negligible compared with the margin of 740~g. 
-A full collector adds about 92~g of rice, which gives about 1852~g and is still below the limit.
+The mass was read from a digital scale with a resolution of 0.1~$g$, which is negligible compared with the margin of 740~$g$. 
+A full collector adds about 92~$g$ of rice, which gives about 1852~$g$ and is still below the limit.
 
-\subsection{R13 -- Remote activation}
+\subsection{R13 -- Remote Activation}
 
 At least 90\% of the commands were expected to be executed. 
 All 20 commands (10 start and 10 stop commands) were executed correctly, which gives 100\%. 
-No unexpected behaviour seemed to have occurred. However, as mentioned prior in R2 Response to obstacles, the claim of 100\% outcome is only experimental
-and does not accuarately indicate the real probabilistic success rate of the system as the number of trials is low.
+No unexpected behavior seemed to have occurred. However, as mentioned prior in $R2$ $Response to obstacles$, the claim of 100\% outcome is only experimental
+and does not accurately indicate the real probabilistic success rate of the system as the number of trials is low.
 A better approach would be to test hundreds of times to simulate a longer time of usage that the real product would have to endure.
 As this is merely a prototype, it will be enough to assume that the experimental data is enough to make it mostly reliable.
 
-\subsection{R14 -- Battery indication}
+\subsection{R14 -- Battery Indication}
 
-Requirement R14 specifies that the robot reports its remaining battery capacity using coulomb counting.
+Requirement $R14$ specifies that the robot reports its remaining battery capacity using coulomb counting.
 Unfortunately because of time constrains we could not verify if the robot could properly signal the user when the battery percentage reached 20\%. 
-instead, we evaluated the battery indication at two reference points (90\% at 11.93\,V and 73\% at 11.55\,V) to assess whether the measuring system still displays reasonable values.
+instead, we evaluated the battery indication at two reference points (90\% at 11.93$V$ and 73\% at 11.55$V$) to assess whether the measuring system still displays reasonable values.
 As can be seen in the results voltage lowers as the battery percentage goes down which is the expected outcome of battery theory.
 
-However, it does not necessarily imply that the system is reliable and a comparison with a true value is required.
-On RS online we found the graph for the indivudal cell constituting our battery and from inspection of the characteristic curve, we approximated that the realistic value to reach 73\% is also around 11.5 volts.
+Conversely, it does not necessarily imply that the system is reliable and a comparison with a true value is required.
+On RS online we found the graph for the individual cell constituting our battery and from inspection of the characteristic curve, we approximated that the realistic value to reach 73\% is also around 11.5 $V$.
 This would mean that the error on the system is not large, however the characteristic curve present in the datasheet is an excel graph and does not include all the values. This approximation could have included possible error in the reading of the true value from the graph.
 Nevertheless, the results seem to follow the true values reasonably and makes our coulomb counting system reliable for our needs both electronically and in software.
 
@@ -248,7 +242,7 @@ This test was not documented multiple times and there is a chance that this spec
 Therefore the addition of multiple attempts can help us review the true capability of our battery reading system.
 
 Although the error of our result is not noticeable, there are some details that may change the result in future attempts.
-One of the main impactful details is the approximation of our shunt resistor. The resistor's value was not measured and was rounded to 0.005 ohms. The size of error can be found using a mathematical model. \begin{align*}
+One of the main impactful details is the approximation of our shunt resistor. The resistor's value was not measured and was rounded to 0.005 $\Omega$. The size of error can be found using a mathematical model. \begin{align*}
     I &= \frac{\text{shunt voltage}}{\text{shunt resistance}} = \frac{V_s}{R_s} \\
     I \mp \Delta I &= \frac{V_s}{R_s \pm \Delta R_s} \\
     \frac{V_s}{R_s \pm \Delta R_s}
@@ -269,10 +263,10 @@ One of the main impactful details is the approximation of our shunt resistor. Th
     \label{fig:shunt_uncertainty}
 \end{figure}
 
-This model tells us how the addition of uncertainity in the value of the resistor can produce an error on the current.
-Even an uncertainity of 0.001 ohms can increase the error abruptly. If the resistance were to be over the 0.005 ohms, then we would get 16.5\% error,
-while if it were under 0.005 ohms, it would reach 22\%.
-Our average currents can go up to 0.6 amps and this uncertainity could change the current estimate by 0.1-0.2 amps.
+This model tells us how the addition of uncertainty in the value of the resistor can produce an error on the current.
+Even an uncertainty of 0.001 $\Omega$ can increase the error abruptly. If the resistance were to be over the 0.005 $\Omega$, then we would get 16.5\% error,
+while if it were under 0.005 $\Omega$, it would reach 22\%.
+Our average currents can go up to 0.6 $A$ and this uncertainty could change the current estimate by 0.1-0.2 $A$.
 
 From a software point of view, the integration approach is a simple discrete integral and it is far less
 superior to trapezoidal discrete integral when accuracy is relevant in long periods of time. Nevertheless, it is also fair to mention that
