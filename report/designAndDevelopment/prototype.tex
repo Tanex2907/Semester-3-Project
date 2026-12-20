@@ -1,13 +1,13 @@
 \section{Prototype / Implementation}
 \subsection{Software Implementation}
 
-The way the Software was tested is by implementing each Task one by one and then testing it in the integrated system.
-This way, we could make sure that each Task was working correctly and that the system as a whole was functioning 
+The way the software was tested is by implementing each task one by one and then testing it in the integrated system.
+This way, we could make sure that each task was working correctly and that the system as a whole was functioning 
 as expected.
 
-\subsubsection{The central State machine}
+\subsubsection{The Central State Machine}
 
-The core of our Software Implementation is the FreeRTOS Event State Machine. 
+The core of our software implementation is the FreeRTOS Event State Machine. 
 This state machine is responsible for managing the different states of the robot and 
 ensuring that it operates correctly based on the inputs it receives from various sensors and commands from the server.
 There are 4 core states in the state machine: 
@@ -16,39 +16,39 @@ There are 4 core states in the state machine:
 \textbf{Backwards}, and 
 \textbf{Turning}.
 
-The Architecture is further visualized in \autoref{fig:eventloop}
+The architecture is further visualized in \autoref{fig:eventloop}
 
 These states are designed to handle the robot's movement and operation in a structured manner. 
 The transitions between these states are triggered by specific conditions, such as sensor readings or commands received 
 from the server.
 
-Once the App sends the Start command, the robot transitions from the \textbf{Fullstop} state to the \textbf{Forwards} state.
-In the \textbf{Forwards} state, the Vacuum Blower is activated, and the robot begins to move forward.
+Once the app sends the Start command, the robot transitions from the \textbf{Fullstop} state to the \textbf{Forwards} state.
+In the \textbf{Forwards} state, the vacuum blower is activated, and the robot begins to move forward.
 
 Here, the robot continues to move forward while monitoring the ToF sensor for
 the distance between the robot and any obstacles in its path. If the ToF sensor detects an obstacle within a certain range, 
 the robot transitions to the \textbf{Turning} state to avoid a collision.
 
-In the \textbf{Turning} state, the robot adjusts its direction based on the readings from the Gyro \nomenclature{Gyro}{Gyroscope} 
-sensor and the Limit Switches.
+In the \textbf{Turning} state, the robot adjusts its direction based on the readings from the gyro \nomenclature{Gyro}{Gyroscope} 
+sensor and the limit switches.
 Once the robot has successfully navigated around the obstacle, it transitions back to the \textbf{Forwards}
 state to continue its operation.
 
-If the Limit Switches are triggered, indicating that the robot has reached the edge of a surface or an obstacle,
+If the limit switches are triggered, indicating that the robot has reached the edge of a surface or an obstacle,
 the robot transitions to the \textbf{Backwards} state to move away from the edge or obstacle.
 After driving backwards for a certain time, the robot transitions to the \textbf{Turning} state to adjust 
 its direction and then back to the \textbf{Forwards} state to continue its operation.
 
-In case the App is sending a command to stop the robot, the Vacuum enters the \textbf{Fullstop} state, halting the vacuum 
-blower and stoping the locomotion Motors.
-This state is also entered, if the Battery is low or the Robot is stuck, which will both be discussed in further detail.
+In case the app is sending a command to stop the robot, the vacuum enters the \textbf{Fullstop} state, halting the vacuum 
+blower and stoping the locomotion motors.
+This state is also entered, if the battery is low or the robot is stuck, which will both be discussed in further detail.
 
 \subsubsection{Gyroscope Sensor}
 
-One of the key aspects of our movement system is the Gyroscope sensor, which is used to measure the robot's orientation.
-The Gyroscope is polled every 50ms in order to get the speed in the Z-axis.
+One of the key aspects of our movement system is the gyroscope sensor, which is used to measure the robot's orientation.
+The gyroscope is polled every 50$ms$ in order to get the speed in the Z-axis.
 The data is then integrated to get the angular position of the robot. We use this information to turn the robot
-a random degree between 60 and 90 degrees when it is in the TURNING state. 
+a random degree between 60 and 90 degrees when it is in the \textbf{Turning} state. 
 This allows the robot to navigate around obstacles and continue its operation without getting stuck.
 The reason we are using a random degree is to make sure that the robot does not get stuck in a loop of turning in 
 the same direction and hitting the same obstacle over and over again.
@@ -57,11 +57,11 @@ app that the vacuum is stuck and transitions into the \textbf{Fullstop} state.
 
 \subsubsection{ToF Sensor}
 
-Another key component of our system is the ToF sensor. As this is communicating via i2c, it is polled every 50ms to get the
+Another key component of our system is the ToF sensor. As this is communicating via I2C, it is polled every 50$ms$ to get the
 distance between the robot and any obstacles that are in its path.
-If the distance is less than 15cm, then we enter the TURNING state. This allows us to avoid collisions.
-In case the distance does not change for a prolonged amount of time, we also send a stuck Notification to the app and
-enter the \textbf{Fullstop} state, like with the Gyroscope.
+If the distance is less than 15$cm$, then we enter the \textbf{Turning} state. This allows us to avoid collisions.
+In case the distance does not change for a prolonged amount of time, we also send a stuck notification to the app and
+enter the \textbf{Fullstop} state, like with the gyroscope.
 
 
 \subsubsection{Current Sensor}
@@ -79,7 +79,7 @@ low battery notification to the server that gets relayed to the app so the user 
 \subsubsection{Temperature Sensor}
 
 We are employing the use of a temperature sensor to monitor the temperature of the battery.
-The temperature much like the other sensor tasks is polled every 500ms.
+The temperature much like the other sensor tasks is polled every 500$ms$.
 If the temperature of the battery exceeds 60 degrees Celsius, the robot will transition to the 
 \textbf{Fullstop} state and send a notification to the app, notifying the user that the battery is overheating.
 In addition to this, all motors are shut down with the use of our high side switch, so that there is no risk of anything
@@ -88,16 +88,16 @@ still drawing current from the battery and causing it to overheat further.
 \subsubsection{IR Sensor}
 \label{subsubsec:ir}
 
-The IR Sensor is used in our collector to notify the user when the collector is full. 
-The IR Sensor is polled every 500ms to check if the collector is full.
+The IR sensor is used in our collector to notify the user when the collector is full. 
+The IR sensor is polled every 500$ms$ to check if the collector is full.
 If the collector is full, the robot will transition to the \textbf{Fullstop} state and send a notification that it is full.
 
 \subsubsection{Handling Locomotion}
 
-Handling the Locomotion of the robot is done straight forward. For our tests, we figured out the speed we have to give the
-motors to reach a speed of 0.2 m/s. This speed is then used to drive the robot forward in the \textbf{Forwards} state.
-When the robot is in the \textbf{Turning} state, we use the Gyroscope sensor to determine how much we have to turn the robot.
-The turning task will constantly poll the Gyroscope sensor to get the current angle of the robot and compare it to the target angle.
+Handling the locomotion of the robot is done straight forward. For our tests, we figured out the speed we have to give the
+motors to reach a speed of 0.2 $m/s$. This speed is then used to drive the robot forward in the \textbf{Forwards} state.
+When the robot is in the \textbf{Turning} state, we use the gyroscope sensor to determine how much we have to turn the robot.
+The turning task will constantly poll the gyroscope sensor to get the current angle of the robot and compare it to the target angle.
 
 Once the robot has reached the target angle, it will transition back to the \textbf{Forwards} state again.
 The \textbf{Backwards} state works exactly the same way as the \textbf{Forwards} state, except that we are 
@@ -106,27 +106,27 @@ In the \textbf{Turning} state, we are driving the motors in opposite directions 
 
 \subsubsection{Handling Connectivity}
 
-For handling the connectivity, the ESP first connects itself to a WIFI Network. As of right now,
+For handling the connectivity, the ESP32 first connects itself to a Wi-Fi network. As of right now,
 the credentials for that network have to be preprogrammed in.
-Once it is connected to the WIFI Network, it tries to connect to the MQTT Broker.
+Once it is connected to the Wi-Fi network, it tries to connect to the MQTT broker.
 If it is unable to connect, it will keep trying until it succeeds.
-The vacuum does not operate without these connections, as every other Task is waiting for these Flags to be set
+The vacuum does not operate without these connections, as every other task is waiting for these flags to be set
 before it can receive commands from the server and send data to the server.
 
-To handle the MQTT messages, an MQTT Manager Task is created. This task is responsible for subscribing to the relevant topics and handling incoming messages.
-When a message is received, the MQTT Manager Task processes it and updates the state machine accordingly.
+To handle the MQTT messages, an MQTT manager task is created. This task is responsible for subscribing to the relevant topics and handling incoming messages.
+When a message is received, the MQTT manager task processes it and updates the state machine accordingly.
 Every second it sends the most vital data to the server, such as battery capacity, temperature, and sensor readings.
-If a command is incoming, the MQTT Manager Task will process it and update the state machine accordingly.
+If a command is incoming, the MQTT manager task will process it and update the state machine accordingly.
 
-To make sure that not every app can send commands to the vacuum, the unique mac adress of the esp has to be sent in
-every command. If the mac adress does not match, the command will be ignored.
+To make sure that not every app can send commands to the vacuum, the unique MAC address of the ESP32 has to be sent in
+every command. If the MAC address does not match, the command will be ignored.
 
-Once at startup of the app the adress has to be input. If there is no mac adress currently saved, no command can be send
-and the user receives a popup to let them know, that they have to input the mac adress of the vacuum.
+Once at startup of the app the address has to be input. If there is no mac address currently saved, no command can be send
+and the user receives a popup to let them know, that they have to input the mac address of the vacuum.
 
-\subsubsection{Setup of our mqtt broker}
+\subsubsection{Setup of our MQTT Broker}
 
-For our Server, we are using a custom Server with Mosquitto \nomenclature{Mosquitto}{Open Source MQTT broker} installed.
+For our server, we are using a custom server with Mosquitto \nomenclature{Mosquitto}{Open Source MQTT broker} installed.
 All data that is transmitted through this server is TLS \nomenclature{TLS}{Cryptographic encryption Protocoll} encrypted.
 The benefit of hosting our own MQTT broker is, that we can send unlimited amounts of messages
 between different nodes.
@@ -134,16 +134,16 @@ between different nodes.
 \subsubsection{App implementation}
 The app has three pages the user can interact with.
 
-The home page is displaying the start and stop Button to the user and also displays a timer,
-to let the user know for how long the vacuum has been runnigng, as well as crucial data like the battery capacity
+The home page is displaying the start and stop button to the user and also displays a timer,
+to let the user know for how long the vacuum has been running, as well as crucial data like the battery capacity
 as well as the collector capacity. \autoref{fig:start_screen}
 
 The second page is the stats page, where tertiary statistics are displayed.
-There is a division between live data that is coming from the vacuum itself and Historical data that we are tracking
+There is a division between live data that is coming from the vacuum itself and historical data that we are tracking
 for each user. Historical data includes the total runtime of the vacuum as well as the amount of times the robot has 
 been started or not. \autoref{fig:stats_screen}
 
-The last page is the Settings page, where the Vacuum-ID can be set and the historical data can be reset.
+The last page is the settings page, where the Vacuum-ID can be set and the historical data can be reset.
 \autoref{fig:settings_screen}
 
 \subsection{Mechanical Implementation}
@@ -151,15 +151,15 @@ The last page is the Settings page, where the Vacuum-ID can be set and the histo
 
 \subsubsection{Manufacturing and Fabrication}
 All custom plastic parts were sliced in Bambu Studio and printed in PLA on the university's 3D printers, 
-using roughly 1~kg of filament in total. Because different parts experience different loads, we adjusted the 
+using roughly 1~$kg$ of filament in total. Because different parts experience different loads, we adjusted the 
 print settings depending on their function:
 
 \begin{itemize}
-    \item \textbf{Outer walls and bumper segments:} Printed with 20\% gyroid infill, 4 wall loops, 0.20~mm layer height, and a 5~mm outer brim so they stay light while handling impacts.
-    \item \textbf{Internal component holders:} Printed with 25\% gyroid infill, 2 to 3 wall loops, 0.16~mm layer height, and a 5~mm outer brim to carry component weight and screw forces.
+    \item \textbf{Outer walls and bumper segments:} printed with 20\% gyroid infill, 4 wall loops, 0.20~$mm$ layer height, and a 5~$mm$ outer brim so they stay light while handling impacts.
+    \item \textbf{Internal component holders:} printed with 25\% gyroid infill, 2 to 3 wall loops, 0.16~$mm$ layer height, and a 5~$mm$ outer brim to carry component weight and screw forces.
 \end{itemize}
 
-The baseplate, top cover, and front ToF mount were cut from 3~mm acrylic sheets using the workshop laser cutter. 
+The baseplate, top cover, and front ToF mount were cut from 3~$mm$ acrylic sheets using the workshop laser cutter. 
 Before final assembly, M3 heated inserts were pressed into 3D-printed parts such as the motor holders. 
 For the bumper segments, the return springs were cut to length by hand using a caliper and fixed into 
 the PLA with a soldering iron. On the dust collector, the aluminum grids were fitted onto both the 
@@ -168,19 +168,19 @@ container and its cover, and thin plastic was placed over the inside IR sensor h
 \subsubsection{Design Iterations and Reprints}
 After printing the initial parts and test-fitting them with the real hardware, two main components had to be adjusted and reprinted:
 \begin{itemize}
-    \item \textbf{PCB holder (table):} Even though the mounting hole positions were taken directly from the KiCad files, the PCB manufacturing process introduced small positional offsets. Because the physical board did not line up cleanly with the first print, we updated the hole positions and reprinted the PCB table to match the actual board.
-    \item \textbf{Dust collector:} During initial testing of the vacuuming system, the opening cut into the collector turned out to be too small and partially blocked the airflow from the centrifugal blower. The collector was modified with a larger opening and reprinted to improve suction.
+    \item \textbf{PCB holder (table):} even though the mounting hole positions were taken directly from the KiCad files, the PCB manufacturing process introduced small positional offsets. Because the physical board did not line up cleanly with the first print, we updated the hole positions and reprinted the PCB table to match the actual board.
+    \item \textbf{Dust collector:} during initial testing of the vacuuming system, the opening cut into the collector turned out to be too small and partially blocked the airflow from the centrifugal blower. The collector was modified with a larger opening and reprinted to improve suction.
 \end{itemize}
 
 \subsubsection{Assembly and Realised Prototype}
 To assemble the robot, the six wall segments, motor holders, ball caster, motor drivers, dust collector, and 
 PCB table were fastened onto the acrylic baseplate. The drive motors were clamped into their two-part holders 
-and connected to the 60~mm Mecanum wheels through the 3D-printed adapters. The kill switch was press-fit into 
+and connected to the 60~$mm$ Mecanum wheels through the 3D-printed adapters. The kill switch was press-fit into 
 its bottom cutout, the charging port was secured in the rear wall, and the acrylic cover was placed on top to 
 close the chassis.
 
-The completed prototype meets the physical requirements, measuring 30~cm in diameter, approximately 13.5~cm in 
-height ($R_5$), and weighing 1.7~kg ($R_{12}$). While the stacked layout keeps the robot compact, the high number 
+The completed prototype meets the physical requirements, measuring 30~$cm$ in diameter, approximately 13.5~$cm$ in 
+height ($R_5$), and weighing 1.7~$kg$ ($R_{12}$). While the stacked layout keeps the robot compact, the high number 
 of screws and the placement of the battery underneath the PCB table make taking the robot apart for maintenance 
 slower than ideal.
 An image of the final prototype can be seen in \autoref{fig:proto_final}

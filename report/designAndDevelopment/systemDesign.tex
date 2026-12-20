@@ -3,7 +3,7 @@
 \subsection{Electronic Design}
 
 The electrical system was designed around a dedicated PCB intended to act as the central 
-connection point for the robot's 3.3 V components.
+connection point for the robot's 3.3 $V$ components.
 This board served as the main interface between the different electronic components, 
 allowing their connections to be organized and centralized.
 
@@ -62,13 +62,13 @@ the power supply. It also serves as the main power switch, allowing the user to 
 The second stage consists of a 3.1$A$ fuse. Its purpose is to interrupt the power supply if the current 
 exceeds its rated limit, protecting the electronic components and wiring against excessive current.
 
-The third stage is a current-sensing circuit. It consists of a current sensor called TSC214OICT\cite{TSC214} 
+The third stage is a current-sensing circuit. It consists of a current sensor called TSC214ICT\cite{TSC214} 
 that measures the voltage difference across a shunt resistor connected in series with the load. Since the 
 resistance of the shunt is very small, the resulting voltage drop is also small. The current sensor amplifies 
 this voltage difference, producing a signal that can be read by an ADC\nomenclature{ADC}{Analog to Digital Converter} 
 pin of the microcontroller. This allows the software to monitor the current flowing through the system. 
 Additionally, a passive analogue low-pass filter was included to reduce high-frequency noise and improve the 
-quality of the measured signal. The calculations for te filter can be found in \autoref{subsec:filter_calculations}
+quality of the measured signal. The calculations for the filter can be found in \autoref{subsec:filter_calculations}
 
 Finally, the fourth stage is an electronic switch controlled by the microcontroller. 
 This allows the power supply to the motors and other non-3.3 $V$ loads to be disconnected while keeping the 
@@ -81,7 +81,7 @@ A photograph of the electronic switch schematic is provided in \autoref{fig:elec
 \subsubsection{Current sensing}
 As explained in \autoref{circuit safety}, the current-sensing circuit is not only used for safety purposes but also provides information that can be used to estimate the remaining battery capacity.
 
-The current is measured using the TSC214ICT, a current-sensing amplifier that supports both high-side and low-side current measurement. High-side current sensing measures the current flowing through the positive supply line, placing the sensing resistor between the battery's positive terminal and the load. In contrast, low-side current sensing measures the current through the ground return path, placing the sensing resistor between the load's ground connection and the battery's negative terminal.
+The current is measured using the TSC214ICT, a current-sensing amplifier that supports both high-side and low-side current measurement\cite{Low/High_Side}. High-side current sensing measures the current flowing through the positive supply line, placing the sensing resistor between the battery's positive terminal and the load. In contrast, low-side current sensing measures the current through the ground return path, placing the sensing resistor between the load's ground connection and the battery's negative terminal.
 
 For this project, the sensor was configured for high-side current sensing. This allows the current supplied by the battery to be monitored without introducing an additional voltage drop into the system's ground connection.The electronic switch was also implemented on the high side, following the same principle. Its design and operation are explained in \autoref{circuit safety}.
 
@@ -137,7 +137,7 @@ allowing the sensor to measure distances across the front of the robot.
 
 The three limit switches are integrated into the bumpers described in \autoref{sububsec:bumper}. 
 These switches detect physical contact with obstacles and provide the controller with the signals required to 
-initiate the corresponding recovery manoeuvre.
+initiate the corresponding recovery maneuver.
 
 \subsubsection{Locomotion Electronics}
 Both motors are connected to the main PCB and controlled by a motor driver integrated into the board.
@@ -155,14 +155,14 @@ This sensor provides angular velocity measurements that is used by the control s
 The PCB was designed using KiCad, as mentioned in \autoref{sec:Methods and Tools}. It includes a connector to 
 the battery, which is connected through the fuse and the killswitch. From there, the current flows through the 
 current sensing circuit. Afterwards, it is divided into two paths: one leading to the electronic switch and 
-the other to the 12$V$ to 3.3$V$ regulator. This is shown in \autoref{fig:power schematic}
+the other to the 12$V$ to 3.3$V$ regulator. This is shown in \autoref{fig:power schematic}.
 
 From the electronic switch, the power is distributed to the buck converter and the motors through their respective 
 drivers. The buck converter then supplies power to all the 5$V$ lines.
 
 Regarding the 3.3$V$ line, it supplies the microcontroller, an ESP32-WROOM32 module\cite{ESP}, as well as the 
 other 3.3$V$ components. The PCB includes connections for every ESP32 pin used in the system, as well as 
-connectors for all external electronic components seen in \autoref{fig:shield}.
+connectors for all external electronic components seen in \autoref{fig:shield} and \autoref{fig:pcb_layout}.
  The motors can be seen in \autoref{fig:motor_schematic} and the sensors in \autoref{fig:sensor schematic}.
 
 \subsection{Software Design}
@@ -204,22 +204,22 @@ components.
 The server is an MQTT broker, which allows for efficient and reliable message passing between the app and the vacuum.
 The app sends commands to the vacuum through the server, and the vacuum sends status updates back to
 the app through the server.
-The App and the vacuum are merely nodes that communicate through the server, which is the central point of the system.
-For this to work, both the app and the vacuum must be connected to wifi.
+The app and the vacuum are merely nodes that communicate through the server, which is the central point of the system.
+For this to work, both the app and the vacuum must be connected to Wi-Fi.
 The networking architecture is displayed in \autoref{fig:networkarchitecture}
 
 \subsection{Mechanical Design}
 \label{subsec:mechanical_design}
 
 \subsubsection{Chassis and Overall Layout}
-The robot has an outer diameter of 30~cm and a designed total height of 13.5~cm measured from the bottom 
-of the wheels to the top of the ToF sensor, which keeps it within the 15~cm limit in $R_5$. The baseplate 
-sits approximately 20~mm above the floor, and the built prototype weighs 1.76~kg, staying well under the 2.5~kg 
+The robot has an outer diameter of 30~$cm$ and a designed total height of 13.5~$cm$ measured from the bottom 
+of the wheels to the top of the ToF sensor, which keeps it within the 15~$cm$ limit in $R_5$. The baseplate 
+sits approximately 20~$mm$ above the floor, and the built prototype weighs 1.76~$kg$, staying well under the 2.5~$kg$ 
 limit ($R_{12}$).
 
 
 
-The baseplate and top cover are laser-cut from 3mm acrylic using the workshop laser cutter. Placing most 
+The baseplate and top cover are laser-cut from 3~$mm$ acrylic using the workshop laser cutter. Placing most 
 mounting holes and cutouts on the baseplate keeps component alignment accurate. The baseplate includes rectangular 
 cutouts for the two drive wheels, a front cutout for the ball caster, a circular intake hole at the back for the 
 vacuum duct, and a small rectangular cutout for the kill switch. The top cover sits secured on top of the chassis 
@@ -236,7 +236,7 @@ PLA segments. These wall sections are screwed together from the sides and screwe
 \end{figure}
 
 \subsubsection{Locomotion Mechanics}
-The robot uses a 3-wheel differential layout with two MG16B-120-AB-00 motors, 60~mm Mecanum wheels placed 
+The robot uses a 3-wheel differential layout with two MG16B-120-AB-00 motors, 60~$mm$ Mecanum wheels placed 
 symmetrically on the left and right sides, perfectly centered on the robot, and a metal ball caster mounted 
 in a front cutout on the baseplate for balance.
 
@@ -317,8 +317,8 @@ To save space, we designed a two-layer 3D-printed PLA PCB holder shaped like a s
 
 \begin{itemize}
     \item \textbf{Underneath the holder:} An enclosed compartment holds the battery, secured with a 3D-printed snap-fit mount.
-    \item \textbf{First layer:} Supports the 5~V buck-boost converter using printed retaining tabs and side rails.
-    \item \textbf{Top layer:} Vertical standoffs rising from the table hold the main 3.3~V PCB above the converter.
+    \item \textbf{First layer:} Supports the 5~$V$ buck-boost converter using printed retaining tabs and side rails.
+    \item \textbf{Top layer:} Vertical standoffs rising from the table hold the main 3.3~$V$ PCB above the converter.
 \end{itemize}
 
 The two motor drivers sit directly on the acrylic baseplate. The L298N driver is in a 3D-printed snap-fit 

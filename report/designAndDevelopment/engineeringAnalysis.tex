@@ -90,7 +90,7 @@ Therefore, the battery is capable of supplying the required current without exce
 
 \paragraph{Physical constraints}
 The physical dimensions and weight of the battery are also suitable for the robot. The selected battery 
-measures 55 · 69 · 23 $mm$ and weighs approximately 144 $g$.
+measures 55 x 69 x 23 $mm$ and weighs approximately 144 $g$.
 
 The maximum available space for the battery is inside the 300 $mm$ diameter robot, with a maximum permitted 
 weight of 2.5$kg$. Therefore, the battery fits within the available space and remains well below the weight limitation.
@@ -128,7 +128,7 @@ To determine the filter's behaviour, its cutoff frequency was calculated. This f
 f_c = \frac{1}{2\pi RC}
 \end{equation}
 
-Using a resistance of $R = 1,\text{k}\Omega$ and a capacitance of $C = 100,\text{nF}$, the cutoff frequency is:
+Using a resistance of $R = 1\text{k}\Omega$ and a capacitance of $C = 100\text{nF}$, the cutoff frequency is:
 
 \begin{equation}
 f_c = \frac{1}{2\pi \cdot 1000 \cdot 10^{-7}}
@@ -137,15 +137,15 @@ f_c = \frac{1}{2\pi \cdot 1000 \cdot 10^{-7}}
 Thus:
 
 \begin{equation}
-f_c \approx 1592,\text{Hz} \approx 1.6,\text{kHz}
+f_c \approx 1592\text{Hz} \approx 1.6\text{kHz}
 \end{equation}
 
 \subsection{Motor Speed and Torque Analysis}
 \label{subsec:motor_torque}
 
 To check that the drive motors can move the robot at the target speed, we calculated the minimum wheel speed 
-and torque using our design limits: a maximum mass of $M_{\mathrm{tot}} = 2.5$~kg ($R_{12}$), 60~mm diameter 
-wheels ($r = 0.03$~m), and a driving speed of $v_c = 0.2$~m/s.
+and torque using our design limits: a maximum mass of $M_{\mathrm{tot}} = 2.5$~$kg$ ($R_{12}$), 60~$mm$ diameter 
+wheels ($r = 0.03$~$m$), and a driving speed of $v_c = 0.2$~$m/s$.
 
 \subsubsection{Required Wheel Speed}
 
@@ -159,7 +159,7 @@ Converting this to RPM to compare with motor datasheets:
     \mathrm{RPM} = \frac{v_c \cdot 60}{2\pi r} = \frac{0.2 \cdot 60}{2\pi \cdot 0.03} \approx 63.7~\mathrm{RPM}
 \end{equation}
 
-Each motor needs to spin at least 63.7~RPM under load.
+Each motor needs to spin at least 63.7~$RPM$ under load.
 
 
 \subsubsection{Required Motor Torque}
@@ -175,28 +175,28 @@ where $T$ is the torque per motor and $a$ is the linear acceleration. Plugging i
 \begin{equation}
     T = \frac{M_{\mathrm{tot}} r}{2} a
 \end{equation}
-Assuming the robot accelerates from 0 to $0.2$~m/s in 1~s ($a = 0.2~\mathrm{m/s}^2$), the straight-line torque needed per motor is:
+Assuming the robot accelerates from 0 to $0.2$~$m/s$ in 1~s ($a = 0.2~\mathrm{m/s}^2$), the straight-line torque needed per motor is:
 \begin{equation}
     T = \frac{2.5 \cdot 0.03 \cdot 0.2}{2} = 0.0075~\mathrm{Nm} = 7.5~\mathrm{mNm}
 \end{equation}
 
 \subsubsection{Component Verification}
 
-Since 7.5~mNm only covers straight-line acceleration and does not include floor friction when 
+Since 7.5~$mNm$ only covers straight-line acceleration and does not include floor friction when 
 turning in place, we needed a large margin. The selected 12~V MG16B-120-AB-00 geared motors (1/120 ratio) 
-run at 100~RPM under load and provide 60~mNm of rated torque (with starting torque above 170~mNm). 
+run at 100~$RPM$ under load and provide 60~$mNm$ of rated torque (with starting torque above 170~$mNm$). 
 That is 8 times higher than our straight-line calculation, and the extra speed lets us scale the robot 
-down to 0.2~m/s in code using PWM. The motor starting current also stays below 800~mA, which is well 
-under the 1.2~A continuous limit per channel on the DFRobot TB6612FNG driver.
+down to 0.2~$m/s$ in code using PWM. The motor starting current also stays below 800~$mA$, which is well 
+under the 1.2~$A$ continuous limit per channel on the DFRobot TB6612FNG driver.
 
 \subsection{Algorithm}
 
 Using the simulation we were able to test the algorithm we would eventually implement in the robot.
-The algorithm is the one that's similar to the "random angle algorithm" that is explained over previously in System Design. \ref{subsec:software_design}
+The algorithm is the one that's similar to the "random angle algorithm" that is explained over previously in \autoref{subsec:software_design}.
 
 
 This algorithm was chosen for its ease of implementation and because it fulfilled the requirements for 
-the Area Coverage within the simulation.
+the area coverage within the simulation.
 
 Twenty tests were run in the simulation with this algorithm. 
 The robot had to clean 70\% of a $4.5m^2$ room in under five minutes to pass the test,
@@ -207,7 +207,7 @@ and in all twenty tests the robot was able to fulfil the requirement. The follow
     \hline
     \textbf{Max Time} & \textbf{Min Time} & \textbf{Avg Time to 70\%} & \textbf{Avg Efficiency to 70\%} \\
     \hline
-    214.24 s & 111.53 s & 140.26 & 51.55\% \\
+    214.24 $s$ & 111.53 $s$ & 140.26 & 51.55\% \\
     \hline
     \end{tabular}
     \label{tab:Simulation results}
@@ -219,7 +219,7 @@ This means that even if the real model doesn't perform as well as the simulation
 within a comfortable margin.
 
 Added to this, we can see the behavior of different runs by analysing how the performance 
-(as defined in the Data Collection section) evolved over time. 
+, as defined in the \autoref{sec:data_collection}, evolved over time. 
 The following graph shows the performance of seven runs:
 
 \begin{figure}[H]
