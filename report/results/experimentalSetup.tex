@@ -49,13 +49,15 @@ and one custom PCB. The result is documented with a checklist and photographs
 of the hardware.
 
 \subsection{Pending R7 -- Area coverage.}
-A rectangular test area with a known travelable surface is marked on the
-floor and divided into a grid of equally sized cells using tape. The robot is
-started inside the area and runs for a fixed time while being recorded from
-above. Afterwards, the video is reviewed and every cell that the robot has
-passed over is marked. The coverage is computed as the number of visited
-cells divided by the total number of travelable cells. The requirement is met
-if the coverage is at least 70\,\%.
+A square test area of 2 meters by 2 meters is used as the travelling area. A small square of tape will be attached on all sides of the walls 20 cm apart.
+This number helps standardize the resolution of our grid and it will theoretically give us enough tiles to approximate the area coverage.
+Afterwards, the motion is recorded for 3 minutes, which was hinted by our simulation, and the video is reviewed to get the area covered via a video editor.
+Because of the lack of time, the area coverage was not approximated using physical tiles,
+but instead it is approximated by highlighting the travelling path of the vacuum.
+The cells will be drawn on using the same video editor.
+For simplicity, we will calculate by inspection all the missed areas and then subtract it from our true value of 4 meters square.
+The subtraction of the missed areas will gives us an estimate of the area covered.
+The area covered divided by the total area must be equal to or beyond 70%.
 
 \subsection{R8 -- Collector accessibility.}
 The robot is placed on the floor. A stopwatch
@@ -98,10 +100,13 @@ correctly executed commands divided by the total number of commands sent, and
 the requirement is met if it is at least 90\,\%.
 
 \subsection{Pending R14 -- Battery indication}
-The robot is operated starting from a fully charged battery while the battery
-state is monitored, for example by logging the battery voltage with a
+The robot is operated starting from a 90\% charged battery which will be approximated using
+the characteristic curve in the datasheet. While the battery discharges, the
+state is monitored using coulomb counting and checking with a
 multimeter and converting it to a remaining capacity using the battery
 discharge characteristic. The moment at which the vehicle signals the low
 battery warning to the user is noted, together with the corresponding battery
-capacity. The requirement is met if the signal is given at a remaining
+capacity. 
+
+The requirement is met if the signal is given at a remaining
 capacity of $20\,\% \pm 5\,\%$, i.e.\ between 15\,\% and 25\,\%.

@@ -1,0 +1,46 @@
+\section{Comparison with existing values}
+
+Table~\ref{tab:comparison} compares the results of the vehicle with typical values of existing robot vacuums.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Comparison of the results with existing robot vacuums.}
+\label{tab:comparison}
+\makebox[\textwidth][c]{%
+\begin{tabular}{|c|p{0.16\textwidth}|p{0.20\textwidth}|p{0.31\textwidth}|p{0.10\textwidth}|}
+\hline
+\textbf{Req.} & \textbf{Specification} & \textbf{Our result} & \textbf{Existing robot vacuums} & \textbf{Source} \\
+\hline
+R1 & Autonomous driving & More than 10 minutes without glitches & Typically 60 to 120 minutes per charge (up to 180 minutes or more); at least 90 minutes for one common series & \cite{anker_runtime,eufy_runtime,irobot_runtime} \\
+\hline
+R2 & Response to obstacles & 10/10 attempts (100\%) with one $10 \times 10$~cm obstacle & Lab course with six obstacles: only 9 of 24 robots avoided at least 3 of 6 while reaching $\geq 40$\% pickup & \cite{techwalla_tests} \\
+\hline
+R3 & Speed criteria & 0.213051~m/s (encoder), 0.2049~m/s (video) & 0.20 to 0.28~m/s (two models of one manufacturer) & \cite{vorwerk_speed} \\
+\hline
+R4 & Cleaning effectiveness & 25.0\% of the rice collected (average of 5 attempts) & Average pickup from about 20\% (weakest) to above 60\% (best) in lab tests; about 98\% on hardwood for one mid-range model & \cite{techwalla_tests,moderncastle_ilife,tomsguide_roborock} \\
+\hline
+R5 & Traversability & 133.76~mm & Average about 100 to 105~mm; one tested model 93~mm & \cite{dreame_size,rtings_wyze} \\
+\hline
+R6 & Course technology & 4 analogue sensors, 1 analogue filter, 1 custom PCB & Not comparable (course-specific requirement) & -- \\
+\hline
+R7 & Area coverage & 69\% & Nothing  found & - \\
+\hline
+R8 & Collector accessibility & Less than 30~s in 5/5 attempts & Removed in a few simple steps; no published times found & \cite{dyson_empty,tplink_dustbin} \\
+\hline
+R9 & Notifying collector maintenance & Detected at approx.\ 89\% (82~g of 92~g) & Bins of about 335 to 400~ml; some robots have no full-bin alert, others alert through the app & \cite{eufy_x8_dustbin,dreame_empty,ifttt_binfull,ctrlblog_roomba} \\
+\hline
+R10 & Notifying vehicle assistance & Notification sent in 5/5 attempts & Stuck alerts exist; no published time thresholds found & \cite{ifttt_stuck} \\
+\hline
+R11 & Noise limitation & Average 51.9~dB, maximum 61.5~dB (moving) & Typically 55 to 70~dB; 50 to 58~dB in quiet mode, 65 to 72~dB in maximum mode & \cite{ecovacs_noise,eureka_noise} \\
+\hline
+R12 & Transportation & 1.76~kg & About 2.9 to 3.4~kg; one larger model 4.1~kg & \cite{domino_weight,eufy_x8_weight} \\
+\hline
+R13 & Remote activation & 100\% (20/20 commands) & Start, stop and pause through an app; no published success rates found & \cite{neato_app,ifttt_irobot} \\
+\hline
+R14 & Battery indication & Failed & Return to base at 20\% battery (one model), recharge below 15\% (another) & \cite{woot_iclebo,tcl_battery} \\
+\hline
+\end{tabular}%
+}
+\end{table}

@@ -133,7 +133,37 @@ Custom PCB & 1 \\
 \end{table}
 
 \subsection{R7 -- Area coverage}
-The results for this requirement are pending.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{images/AreaCoverage.jpeg}
+  \caption{Marked regions ($A_1$--$A_5$) inside the $2\text{ m} \times 2\text{ m}$ arena.}
+  \label{fig:arena_regions}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \caption{Estimated blue area inside the $2\text{ m} \times 2\text{ m}$ ($4.00\text{ m}^2$) arena using grid overlay.}
+  \label{tab:blue_area_grid}
+  \begin{tabular}{|l|l|r|r|}
+    \hline
+    Region & Description & Area ($\text{m}^2$) & \% of Total ($4\text{ m}^2$) \\
+    \hline
+    $A_1$ & Bottom-left excluded triangle & $0.25$ & $6.17\%$ \\
+    \hline
+    $A_2$ & Top-left excluded L-shaped strips & $0.15$ & $3.70\%$ \\
+    \hline
+    $A_3$ & Center excluded triangle & $0.15$ & $3.70\%$ \\
+    \hline
+    $A_4$ & Top-right excluded triangle & $0.10$ & $2.47\%$ \\
+    \hline
+    $A_5$ & Bottom-right excluded triangle & $0.59$ & $14.81\%$ \\
+    \hline
+    \textbf{Total Excluded} & $A_1 + A_2 + A_3 + A_4 + A_5$ & $\mathbf{1.23}$ & $\mathbf{30.86\%}$ \\
+    \hline
+    \textbf{Blue Area} & $4.00 - 1.23$ & $\mathbf{2.77}$ & $\mathbf{69.14\%}$ \\
+    \hline
+  \end{tabular}
+\end{table}
 
 \subsection{R8 -- Collector accessibility}
 The collector was detached 5 times. In every attempt the collector was detached in less than 30~seconds, as shown in Table~\ref{tab:r8}.
@@ -265,4 +295,21 @@ The vehicle was started and stopped through the app 10 times each. All 20 comman
 \end{table}
 
 \subsection{R14 -- Battery Indication}
-The results for this requirement are pending.
+The battery indication experiment has not been excuted as originally intended due to time constraints.
+Therefore, we are not aware if the battery reading system can accurately reach the 20\% goal.
+Instead we stopped at 73\% and read the voltage value:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+      \hline
+        \textbf{Battery Percentage (\%)} & \textbf{Voltage (V)} \\
+        \hline
+        90\% & 11.93 \\
+        \hline
+        73\% & 11.50 \\
+        \hline
+    \end{tabular}
+    \caption{Battery percentage and corresponding voltage.}
+    \label{tab:battery_voltage}
+\end{table}
